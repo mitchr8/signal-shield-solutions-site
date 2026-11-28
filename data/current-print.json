@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-28T00:44:04.2698241-08:00",
+  "updatedAt": "2026-11-28T00:47:32.0376241-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 72,
+  "progress": 73,
   "title": "Mug/Cup Stacker, Compact Mug Shelf, No Supports",
   "projectId": "1495959936",
   "streamPlatform": "cloudflare",
