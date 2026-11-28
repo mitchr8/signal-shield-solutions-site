@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-27T17:58:03.8320050-08:00",
-  "active": false,
+  "updatedAt": "2026-11-27T20:42:54.9151305-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "FINISH",
-  "progress": 100,
-  "title": "Honda Civic EK9 Type R",
-  "projectId": "1492049408",
+  "gcodeState": "PREPARE",
+  "progress": 0,
+  "title": "Mug/Cup Stacker, Compact Mug Shelf, No Supports",
+  "projectId": "1495959936",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
