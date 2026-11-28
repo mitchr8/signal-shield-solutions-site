@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-28T10:06:04.4778270-08:00",
-  "active": false,
+  "updatedAt": "2026-11-28T10:06:16.6434348-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "SLICING",
-  "progress": 100,
-  "title": "/data/Metadata/plate_1.gcode",
-  "projectId": "1495959936",
+  "gcodeState": "RUNNING",
+  "progress": 0,
+  "title": "10.5 Inch Paper Plate Dispenser",
+  "projectId": "1498266970",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
