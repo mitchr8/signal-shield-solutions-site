@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-28T16:11:53.5456278-08:00",
+  "updatedAt": "2026-11-28T21:09:00.0376844-08:00",
   "active": false,
   "cameraAvailable": true,
-  "gcodeState": "PAUSE",
+  "gcodeState": "FAILED",
   "progress": 51,
   "title": "10.5 Inch Paper Plate Dispenser",
   "projectId": "1498266970",
