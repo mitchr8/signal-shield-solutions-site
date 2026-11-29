@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-28T15:56:01.9880362-08:00",
-  "active": true,
+  "updatedAt": "2026-11-28T16:01:12.8710684-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
+  "gcodeState": "PAUSE",
   "progress": 51,
   "title": "10.5 Inch Paper Plate Dispenser",
   "projectId": "1498266970",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Active Bambu print detected. Preview image is not available for this job yet."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
