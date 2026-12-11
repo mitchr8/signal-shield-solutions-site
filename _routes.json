@@ -2,7 +2,8 @@
   "version": 1,
   "include": [
     "/live-stream/*",
-    "/print-alerts/*"
+    "/print-alerts/*",
+    "/api/ultusb/*"
   ],
   "exclude": []
 }
