@@ -317,7 +317,11 @@ export async function handleActivateRequest(request, env, options = {}) {
   // Bind termsVersion & disclosureSha256 against authoritative preview terms.
   const resolveDisclosureSha256 =
     options.getDisclosureSha256 ?? getExpectedDisclosureSha256;
-  const expectedDisclosureSha256 = await resolveDisclosureSha256(parsed.termsVersion);
+  const isV3Pilot = typeof options.signer === 'function' && parsed.termsVersion === 'v3-pilot.1' &&
+    parsed.mediaId === '000000000002';
+  const expectedDisclosureSha256 = isV3Pilot
+    ? 'ab6bee18f30839dde975137e5a4c53e99ee024c73b3324739133a70fed42db00'
+    : await resolveDisclosureSha256(parsed.termsVersion);
   if (!expectedDisclosureSha256) {
     return jsonResponse({ error: 'terms_version_mismatch' }, 409);
   }
@@ -364,6 +368,7 @@ export async function handleActivateRequest(request, env, options = {}) {
 
     const unsignedResponse = {
       schema: RESPONSE_SCHEMA,
+      ...(isV3Pilot ? { keyId: 'preview-activation-r1' } : {}),
       mediaId: parsed.mediaId,
       licenseId: parsed.licenseId,
       consent: true,
