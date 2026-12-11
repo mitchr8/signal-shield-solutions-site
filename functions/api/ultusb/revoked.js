@@ -1,4 +1,4 @@
-const LAB_HOST = 'ultusb-beacon-preview.signal-shield-solutions-site.pages.dev';
+const LAB_HOST = 'ultusb-beacon-v2-preview.signal-shield-solutions-site.pages.dev';
 function securityHeaders(extra = {}) {
   return new Headers({'cache-control':'private, no-store, max-age=0','cdn-cache-control':'no-store',
     'x-content-type-options':'nosniff','x-robots-tag':'noindex, nofollow, noarchive',...extra});
