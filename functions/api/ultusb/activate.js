@@ -179,7 +179,8 @@ function validateActivationRequest(payload, nowMs, maxClockSkewMs) {
   if (typeof termsVersion !== 'string' || termsVersion.length === 0 || termsVersion.length > 64) {
     return { ok: false, status: 400, error: 'invalid_terms_version' };
   }
-  if (typeof disclosureSha256 !== 'string' || !SHA256_LOWER_HEX_RE.test(disclosureSha256)) {
+  if (typeof disclosureSha256 !== 'string' || !(SHA256_LOWER_HEX_RE.test(disclosureSha256) ||
+      (termsVersion === 'v3-pilot.1' && /^[A-F0-9]{64}$/.test(disclosureSha256)))) {
     return { ok: false, status: 400, error: 'invalid_disclosure_sha256' };
   }
   if (!isValidNonce128Base64Url(nonce)) {
@@ -325,7 +326,7 @@ export async function handleActivateRequest(request, env, options = {}) {
   if (!expectedDisclosureSha256) {
     return jsonResponse({ error: 'terms_version_mismatch' }, 409);
   }
-  if (!constantTimeEqual(parsed.disclosureSha256, expectedDisclosureSha256)) {
+  if (!constantTimeEqual(isV3Pilot ? parsed.disclosureSha256.toLowerCase() : parsed.disclosureSha256, expectedDisclosureSha256)) {
     return jsonResponse({ error: 'disclosure_mismatch' }, 403);
   }
 
@@ -374,7 +375,7 @@ export async function handleActivateRequest(request, env, options = {}) {
       consent: true,
       consentUtc: parsed.consentUtc,
       termsVersion: parsed.termsVersion,
-      disclosureSha256: parsed.disclosureSha256,
+      disclosureSha256: isV3Pilot ? parsed.disclosureSha256.toLowerCase() : parsed.disclosureSha256,
       source: 'issuer',
       issuedUtc: formatCanonicalUtc(nowMs),
       nonce: parsed.nonce,
