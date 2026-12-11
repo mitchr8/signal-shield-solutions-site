@@ -7,7 +7,7 @@
 // - Strict schema, canonical UTC timestamps with skew window, 128-bit base64url nonce
 // - Zero machine/host data accepted; zero server retention; no CORS headers
 // - NO PRIVATE KEY in website code or env:
-//   * Hosted preview serves ONLY a pre-signed synthetic fixture bound to the
+//   * Without a private service binding, hosted preview serves a pre-signed synthetic fixture bound to the
 //     exact fixture request (verified with synthetic public key), or fails closed (503).
 //   * Local/automated tests may inject a separate disposable signer via options.signer
 //     to exercise arbitrary nonces end-to-end.
@@ -272,7 +272,7 @@ function matchesBoundFixtureRequest(parsed, boundRequest) {
  * - `verifyPublicKeyPem`: SPKI PEM for verifying pre-signed fixture or signer output
  * - `preSignedFixture`: { boundRequest, rawResponseJson }
  * - `signer`: OPTIONAL separate local disposable signer `async (unsignedPayload, canonicalBytes) => base64Sig`
- *             (NEVER passed by Cloudflare Pages runtime `onRequest`).
+ *             (`onRequest` passes only the private synthetic preview service binding).
  */
 export async function handleActivateRequest(request, env, options = {}) {
   const denied = enforcePreviewGate(request, env);
@@ -356,7 +356,7 @@ export async function handleActivateRequest(request, env, options = {}) {
   const verifyPublicKeyPem =
     options.verifyPublicKeyPem ?? SYNTHETIC_PREVIEW_BUNDLE.publicKeyPem;
 
-  // Path 1: Separate injected local disposable signer (tests/local harness ONLY).
+  // Path 1: Separate synthetic preview signer, through the private service binding or test harness.
   if (typeof options.signer === 'function') {
     if (typeof verifyPublicKeyPem !== 'string' || verifyPublicKeyPem.length === 0) {
       return jsonResponse({ error: 'verify_key_missing' }, 503);
@@ -416,10 +416,15 @@ export async function handleActivateRequest(request, env, options = {}) {
   return rawJsonResponse(fixture.rawResponseJson, 200);
 }
 
-/**
- * Catch-all Cloudflare Pages Function handler.
- * Passes NO signer option: hosted preview can never dynamically sign.
- */
+// Public verification key for the isolated preview activation signer.
+// The fixture signing key still verifies policy/revocation separately.
+const PREVIEW_ACTIVATION_PUBLIC_KEY_PEM = "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7KqvJcPGr2hlfDzMzvbc\nZcxJ7cL/ppgP+hRTk0ptBZ4lekyTqfLS/FULxZ2MOgJ6F4nDXJQDWzwRY8MaDjxS\nPvUqxF6YvruzOWU+jIa/OQnt7/GNLDckr9ySCCQQ9bi211/3scETlbw/AJiFhdXU\nvCRGdFOLMc9lgj7EPI30bh4pvUQa7YP7hXXIb6KpplUjhTTUZtkKq8Z8Ssb6T3MO\nrv3gSlvZWSWW4rrKTyoImjeyZvY8cXMIje3acEA6zC3/VJbPcreCtf6yWy2oTLa2\nY3hpM7YucN4rr4LTn0PnLDPQNZ667cDVO0wJHaHGFjSILBGK/uki1YgyoDrirLGx\nBwIDAQAB\n-----END PUBLIC KEY-----";
+
 export async function onRequest(context) {
-  return handleActivateRequest(context.request, context.env);
+  const binding = context.env?.ULTUSB_PREVIEW_SIGNER;
+  if (!binding) return handleActivateRequest(context.request, context.env);
+  return handleActivateRequest(context.request, context.env, {
+    verifyPublicKeyPem: PREVIEW_ACTIVATION_PUBLIC_KEY_PEM,
+    signer: async (unsignedPayload) => binding.signActivation(unsignedPayload),
+  });
 }
