@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ultimate USB — Evaluation Preview | Signal &amp; Shield Solutions</title>
+  <meta name="description" content="Evaluation preview of Ultimate USB from Signal &amp; Shield Solutions: one USB for authorized Windows bench work, portable WinPE access, hardware diagnostics, and repeatable deployment with customer-supplied images.">
+  <style>
+    :root {
+      --bg-base: #060d17;
+      --bg-surface: #091321;
+      --bg-elevated: #0d1a2d;
+      --text-primary: #f4f7fb;
+      --text-muted: #a9b8cf;
+      --accent-blue: #4d87d0;
+      --accent-blue-hover: #6fa3e3;
+      --accent-gold: #d9b24c;
+      --border-subtle: rgba(169, 184, 207, 0.16);
+      --border-strong: rgba(169, 184, 207, 0.28);
+      --border-blue: rgba(77, 135, 208, 0.42);
+      --border-gold: rgba(217, 178, 76, 0.42);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --container-max: 72rem;
+      --font-sans: "Aptos", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(64rem 34rem at 78% -4rem, rgba(77, 135, 208, 0.14), transparent 62%),
+        radial-gradient(42rem 24rem at 12% 10%, rgba(217, 178, 76, 0.05), transparent 60%);
+      color: var(--text-primary);
+      overflow-x: clip;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent-blue-hover);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: 0.75rem 1rem;
+      background-color: var(--accent-gold);
+      color: var(--bg-base);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(6, 13, 23, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 0.9rem;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      min-height: 2.75rem;
+    }
+
+    .brand-link:hover {
+      color: var(--accent-blue-hover);
+    }
+
+    .brand-mark {
+      flex-shrink: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .brand-divider {
+      color: var(--border-strong);
+      font-weight: 400;
+      user-select: none;
+    }
+
+    .product-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      background-color: rgba(217, 178, 76, 0.07);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1.15rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .site-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4.25rem);
+      border-bottom: 1px solid var(--border-subtle);
+      background-image:
+        linear-gradient(to right, rgba(169, 184, 207, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(169, 184, 207, 0.035) 1px, transparent 1px);
+      background-size: 2.75rem 2.75rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 1rem;
+      padding: 0.32rem 0.7rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .eyebrow-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background-color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.05rem;
+      font-size: clamp(1.85rem, 4.2vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--text-primary);
+      max-width: 19ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 1.5rem;
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.9rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: var(--bg-base);
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+      color: var(--bg-base);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .hero-disclaimer {
+      margin: 0 0 1.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+    }
+
+    .hero-disclaimer strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      margin: 0;
+    }
+
+    .spec-item {
+      min-width: 0;
+    }
+
+    .spec-item dt {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold);
+      margin: 0 0 0.2rem;
+    }
+
+    .spec-item dd {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Schematic Panel */
+    .schematic-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+      margin: 0;
+    }
+
+    .schematic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .schematic-badge {
+      color: var(--accent-gold);
+    }
+
+    .schematic-viewport {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .schematic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .schematic-legend {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.95rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .legend-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .legend-key {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background-color: rgba(77, 135, 208, 0.12);
+      border: 1px solid var(--border-blue);
+      border-radius: 4px;
+      padding: 0.1rem 0.42rem;
+      line-height: 1.4;
+    }
+
+    .legend-entry strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(2.75rem, 6vw, 4.5rem);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+    }
+
+    .section-head {
+      max-width: 44rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Feature Cards */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      min-width: 0;
+    }
+
+    .feature-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(77, 135, 208, 0.12);
+      border: 1px solid var(--border-blue);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      margin: auto 0 0;
+      padding: 0.9rem 0 0;
+      border-top: 1px solid var(--border-subtle);
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 0.36rem;
+      height: 0.36rem;
+      border-radius: 1px;
+      background-color: var(--accent-gold);
+    }
+
+    /* Workflow Steps */
+    .workflow-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+    }
+
+    .workflow-step {
+      position: relative;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      min-width: 0;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      padding: 0.16rem 0.48rem;
+      background-color: rgba(217, 178, 76, 0.09);
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+    }
+
+    .workflow-step h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--text-primary);
+    }
+
+    .workflow-step p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Compatibility & Availability */
+    .compat-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .compat-list {
+      display: grid;
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .compat-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.3rem;
+    }
+
+    .compat-item h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.04rem;
+      color: var(--text-primary);
+    }
+
+    .compat-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .availability-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      min-width: 0;
+    }
+
+    .availability-panel h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .availability-panel p {
+      margin: 0 0 1rem;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .availability-facts {
+      margin: 0 0 1.25rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .availability-facts strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .inline-link-wrap {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 54rem;
+    }
+
+    .faq-item {
+      background-color: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-blue);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.25rem;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      color: var(--accent-gold);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+      border-color: var(--border-blue);
+      color: var(--accent-blue);
+    }
+
+    .faq-item summary:hover {
+      background-color: rgba(77, 135, 208, 0.06);
+    }
+
+    .faq-body {
+      padding: 0 1.25rem 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .faq-body p {
+      margin: 0.9rem 0 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-base);
+      padding-block: 2.25rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+    }
+
+    .footer-brand {
+      max-width: 34rem;
+    }
+
+    .footer-brand a {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-brand a:hover {
+      color: var(--accent-blue-hover);
+      text-decoration: underline;
+    }
+
+    .footer-note {
+      margin: 0.45rem 0 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .footer-support {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .footer-support-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 34rem) {
+      .spec-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .schematic-legend {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 52rem) {
+      .feature-grid,
+      .workflow-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .compat-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      }
+    }
+
+    @media (min-width: 60rem) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+        gap: 2.75rem;
+      }
+    }
+
+    @media (max-width: 30rem) {
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="https://signalshieldsolutions.com/">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M14 2.5L24 6.2V13.4C24 19.3 19.8 23.8 14 25.5C8.2 23.8 4 19.3 4 13.4V6.2L14 2.5Z" fill="#091321" stroke="#4d87d0" stroke-width="1.6"/>
+            <path d="M9.5 14.5H12.2L13.7 11L15.8 17L17.2 14.5H19.2" stroke="#d9b24c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Signal &amp; Shield Solutions</span>
+        </a>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="product-tag">Ultimate USB</span>
+      </div>
+
+      <nav class="site-nav" aria-label="Ultimate USB page sections">
+        <a href="#features">Capabilities</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Evaluation preview &middot; Not a purchase or download</span>
+          </p>
+          <h1 id="hero-heading">One USB for Windows bench work</h1>
+          <p class="hero-lead">
+            Ultimate USB is a portable Windows bench environment concept from Signal &amp; Shield Solutions for IT technicians, field-service teams, and managed-service providers preparing authorized PCs. Boot into a WinPE workspace on compatible hardware, verify system health, and deploy your organization&rsquo;s authorized Windows images from one stick.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20pilot%20inquiry&amp;body=Company%3A%0AYour%20role%3A%0AApproximate%20Windows%20PCs%20you%20support%3A%0AWhat%20would%20you%20like%20to%20use%20Ultimate%20USB%20for%3F%0A%0APlease%20do%20not%20include%20passwords%2C%20license%20keys%2C%20device%20serials%2C%20disk%20images%2C%20or%20customer%20data.">Request pilot access</a>
+            <a class="btn btn-secondary" href="#features">Review capabilities</a>
+          </div>
+
+          <p class="hero-disclaimer">
+            <strong>Scope notice:</strong> Boot support depends on target firmware and hardware. This page is for technical evaluation only and does not offer downloads, physical USB media, or Windows images.
+          </p>
+
+          <dl class="spec-strip">
+            <div class="spec-item">
+              <dt>Environment</dt>
+              <dd>Portable WinPE workspace on supported PCs</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Intended use</dt>
+              <dd>Authorized Windows bench prep &amp; imaging</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Image source</dt>
+              <dd>Customer-supplied authorized Windows media</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="schematic-card">
+          <div class="schematic-bar">
+            <span>Conceptual bench layout</span>
+            <span class="schematic-badge">Preview schematic</span>
+          </div>
+          <div class="schematic-viewport">
+            <svg class="schematic-svg" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="usb-svg-title usb-svg-desc">
+              <title id="usb-svg-title">Conceptual Ultimate USB drive and three-stage Windows bench architecture</title>
+              <desc id="usb-svg-desc">A technical illustration of a dark USB drive with gold contact pins connected by three signal lines to conceptual nodes representing portable WinPE boot, hardware inventory and diagnostics, and authorized Windows image deployment.</desc>
+
+              <!-- Subtle technical frame grid -->
+              <rect x="8" y="8" width="464" height="254" rx="8" fill="#060d17" stroke="#4d87d0" stroke-opacity="0.22" stroke-width="1"/>
+              <path d="M20 26H32M26 20V32M448 26H460M454 20V32M20 244H32M26 238V250M448 244H460M454 238V250" stroke="#a9b8cf" stroke-opacity="0.28" stroke-width="1"/>
+
+              <!-- USB-A Connector Plug -->
+              <rect x="34" y="102" width="56" height="66" rx="4" fill="#0d1a2d" stroke="#a9b8cf" stroke-opacity="0.55" stroke-width="1.5"/>
+              <rect x="44" y="113" width="14" height="16" rx="2" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.4" stroke-width="1.2"/>
+              <rect x="44" y="141" width="14" height="16" rx="2" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.4" stroke-width="1.2"/>
+              <!-- Gold contact pins -->
+              <rect x="66" y="111" width="18" height="6" rx="1.5" fill="#d9b24c"/>
+              <rect x="66" y="124" width="18" height="6" rx="1.5" fill="#d9b24c"/>
+              <rect x="66" y="137" width="18" height="6" rx="1.5" fill="#d9b24c"/>
+              <rect x="66" y="150" width="18" height="6" rx="1.5" fill="#d9b24c"/>
+
+              <!-- USB Drive Chassis -->
+              <rect x="90" y="82" width="166" height="106" rx="12" fill="#091321" stroke="#4d87d0" stroke-width="1.8"/>
+              <rect x="100" y="92" width="146" height="86" rx="7" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.22" stroke-width="1"/>
+
+              <!-- Chassis Shoulder / Grip Notches -->
+              <path d="M108 106V164M114 106V164" stroke="#4d87d0" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Internal Modular Storage / Workspace Blocks -->
+              <rect x="128" y="104" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#4d87d0" stroke-opacity="0.7" stroke-width="1.2"/>
+              <rect x="134" y="109" width="38" height="6" rx="1.5" fill="#4d87d0"/>
+              <rect x="178" y="109" width="22" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
+
+              <rect x="128" y="127" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#d9b24c" stroke-opacity="0.7" stroke-width="1.2"/>
+              <rect x="134" y="132" width="54" height="6" rx="1.5" fill="#d9b24c"/>
+              <rect x="194" y="132" width="18" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
+
+              <rect x="128" y="150" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#4d87d0" stroke-opacity="0.7" stroke-width="1.2"/>
+              <rect x="134" y="155" width="72" height="6" rx="1.5" fill="#4d87d0" fill-opacity="0.85"/>
+              <rect x="212" y="155" width="12" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
+
+              <!-- Status Indicator LED -->
+              <circle cx="244" cy="135" r="4" fill="#d9b24c"/>
+              <circle cx="244" cy="135" r="8" stroke="#d9b24c" stroke-opacity="0.32" stroke-width="1.2"/>
+
+              <!-- Signal Routing Traces to 3 Bench Stages -->
+              <path d="M256 112H292L312 64H344" stroke="#4d87d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M256 135H344" stroke="#d9b24c" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M256 158H292L312 206H344" stroke="#4d87d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Trace Junction Dots -->
+              <circle cx="292" cy="112" r="3" fill="#4d87d0"/>
+              <circle cx="292" cy="135" r="3" fill="#d9b24c"/>
+              <circle cx="292" cy="158" r="3" fill="#4d87d0"/>
+
+              <!-- Node 01: Boot / WinPE -->
+              <rect x="344" y="38" width="104" height="52" rx="8" fill="#091321" stroke="#4d87d0" stroke-width="1.5"/>
+              <rect x="358" y="51" width="30" height="24" rx="3" fill="#060d17" stroke="#4d87d0" stroke-width="1.4"/>
+              <path d="M366 60L371 63L366 66M375 66H381" stroke="#f4f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="426" cy="64" r="11" fill="#060d17" stroke="#4d87d0" stroke-opacity="0.65" stroke-width="1.2"/>
+              <path d="M423 59L431 64L423 69V59Z" fill="#4d87d0"/>
+
+              <!-- Node 02: Inventory & Diagnostics -->
+              <rect x="344" y="109" width="104" height="52" rx="8" fill="#091321" stroke="#d9b24c" stroke-width="1.5"/>
+              <rect x="358" y="122" width="30" height="24" rx="3" fill="#060d17" stroke="#d9b24c" stroke-width="1.4"/>
+              <path d="M362 135H368L371 128L375 140L378 135H384" stroke="#d9b24c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M402 127H434M402 135H426M402 143H430" stroke="#a9b8cf" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Node 03: Authorized Deployment -->
+              <rect x="344" y="180" width="104" height="52" rx="8" fill="#091321" stroke="#4d87d0" stroke-width="1.5"/>
+              <rect x="358" y="193" width="30" height="24" rx="3" fill="#060d17" stroke="#4d87d0" stroke-width="1.4"/>
+              <rect x="363" y="198" width="9" height="6" rx="1" fill="#4d87d0"/>
+              <rect x="374" y="198" width="9" height="6" rx="1" fill="#4d87d0"/>
+              <rect x="363" y="206" width="9" height="6" rx="1" fill="#4d87d0"/>
+              <rect x="374" y="206" width="9" height="6" rx="1" fill="#d9b24c"/>
+              <path d="M402 200H434M402 208H422M402 216H430" stroke="#a9b8cf" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <figcaption class="schematic-legend">
+            <div class="legend-entry">
+              <span class="legend-key">01</span>
+              <span><strong>WinPE Boot</strong> Portable preinstallation workspace</span>
+            </div>
+            <div class="legend-entry">
+              <span class="legend-key">02</span>
+              <span><strong>Hardware Check</strong> Inventory &amp; pre-imaging diagnostics</span>
+            </div>
+            <div class="legend-entry">
+              <span class="legend-key">03</span>
+              <span><strong>Image Deploy</strong> Customer-authorized Windows media</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Core capabilities</p>
+          <h2 id="features-heading">Three bench functions consolidated onto one portable workflow</h2>
+          <p>
+            Built around routine Windows workstation preparation tasks so technicians spend less time rotating separate boot sticks during intake, testing, and deployment.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="14" rx="2" stroke="#4d87d0" stroke-width="1.8"/>
+                <path d="M8 9L11 11.5L8 14M13 14H16.5M8 20H16" stroke="#f4f7fb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Portable WinPE Workspace</h3>
+            <p>
+              Boot compatible, supported PCs directly into a portable Windows Preinstallation Environment (WinPE) for offline bench preparation without relying on an existing desktop OS.
+            </p>
+            <ul class="feature-list">
+              <li>Offline workstation prep before OS installation</li>
+              <li>Consistent technician interface across supported models</li>
+              <li>Boot availability depends on target firmware and hardware</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke="#4d87d0" stroke-width="1.8"/>
+                <path d="M7 13H10L11.6 9.5L13.6 15.5L15 13H17" stroke="#d9b24c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Hardware Inventory &amp; Diagnostics</h3>
+            <p>
+              Inspect core machine components and run baseline hardware checks before committing time to imaging or handing a workstation off to an end user.
+            </p>
+            <ul class="feature-list">
+              <li>Review CPU, memory, storage, and adapter details</li>
+              <li>Verify basic component health prior to deployment</li>
+              <li>Supports repeatable intake checks on authorized PCs</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="7" height="7" rx="1.2" stroke="#4d87d0" stroke-width="1.8"/>
+                <rect x="13" y="4" width="7" height="7" rx="1.2" stroke="#4d87d0" stroke-width="1.8"/>
+                <rect x="4" y="13" width="7" height="7" rx="1.2" stroke="#4d87d0" stroke-width="1.8"/>
+                <rect x="13" y="13" width="7" height="7" rx="1.2" stroke="#d9b24c" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>Repeatable Windows Imaging &amp; Deployment</h3>
+            <p>
+              Apply standardized Windows images across authorized PCs using a predictable bench sequence, relying strictly on images and licenses supplied by your organization.
+            </p>
+            <ul class="feature-list">
+              <li>Uses customer-provided, authorized Windows media</li>
+              <li>Structured deployment steps for small teams and MSPs</li>
+              <li>Reduces manual media switching between machines</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-surface" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Bench workflow</p>
+          <h2 id="workflow-heading">Boot, check, and deploy where authorized</h2>
+          <p>
+            A straightforward three-step sequence designed for standard workstation preparation on PCs your team owns or is authorized to service.
+          </p>
+        </div>
+
+        <ol class="workflow-list">
+          <li class="workflow-step">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <h3>Boot</h3>
+            </div>
+            <p>
+              Start a compatible, authorized PC from the USB into the portable WinPE workspace, subject to local firmware settings and hardware support.
+            </p>
+          </li>
+
+          <li class="workflow-step">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Check</h3>
+            </div>
+            <p>
+              Review hardware inventory and run baseline diagnostics to confirm storage, memory, and system readiness before modifying disk partitions.
+            </p>
+          </li>
+
+          <li class="workflow-step">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <h3>Deploy</h3>
+            </div>
+            <p>
+              Apply your organization&rsquo;s authorized Windows image using repeatable bench steps, then hand off the workstation for normal configuration.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="compatibility" class="section" aria-labelledby="compatibility-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Compatibility &amp; availability</p>
+          <h2 id="compatibility-heading">Practical requirements and preview status</h2>
+          <p>
+            Clear boundaries help IT teams evaluate whether Ultimate USB fits their bench procedures before any formal testing.
+          </p>
+        </div>
+
+        <div class="compat-grid">
+          <div class="compat-list">
+            <article class="compat-item">
+              <h3>Firmware and hardware dependence</h3>
+              <p>
+                Boot support and device detection depend on each target PC&rsquo;s firmware configuration, system architecture, and storage or network drivers. Compatibility is not claimed across every machine model.
+              </p>
+            </article>
+
+            <article class="compat-item">
+              <h3>Authorized Windows bench use only</h3>
+              <p>
+                Intended strictly for IT technicians, small IT teams, and managed-service providers working on systems with explicit administrative authorization. Ultimate USB is not designed to bypass firmware locks, encryption, authentication, or other security controls.
+              </p>
+            </article>
+
+            <article class="compat-item">
+              <h3>Customer-supplied media and hardware</h3>
+              <p>
+                This evaluation preview does not include a physical USB drive, Windows installation images, or Microsoft licensing. Teams supply their own authorized Windows media and appropriate licenses.
+              </p>
+            </article>
+          </div>
+
+          <aside class="availability-panel" aria-labelledby="availability-heading">
+            <h3 id="availability-heading">Evaluation preview status</h3>
+            <p>
+              Ultimate USB is currently presented as an informational preview for technical evaluation. It is not offered here as a public release, purchase, or download.
+            </p>
+            <ul class="availability-facts">
+              <li><strong>Access:</strong> Preview information only; no files are hosted on this page.</li>
+              <li><strong>Commercial terms:</strong> No pricing or public release schedule is published here.</li>
+              <li><strong>Inquiries:</strong> Tell us about your team, the Windows PCs you support, and what you’d like to evaluate. Pilot access is by request and is not guaranteed.</li>
+            </ul>
+            <p class="inline-link-wrap">
+              <a class="btn btn-primary" href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20pilot%20inquiry&amp;body=Company%3A%0AYour%20role%3A%0AApproximate%20Windows%20PCs%20you%20support%3A%0AWhat%20would%20you%20like%20to%20use%20Ultimate%20USB%20for%3F%0A%0APlease%20do%20not%20include%20passwords%2C%20license%20keys%2C%20device%20serials%2C%20disk%20images%2C%20or%20customer%20data.">Request pilot access</a>
+            </p>
+            <p class="footer-note">
+              Looking for company information? Visit <a href="https://signalshieldsolutions.com/">signalshieldsolutions.com</a>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-surface" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Frequently asked questions</p>
+          <h2 id="faq-heading">Common evaluation questions</h2>
+          <p>
+            Direct answers on preview scope, hardware support, and authorized Windows deployment boundaries.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is Ultimate USB available to buy or download right now?</summary>
+            <div class="faq-body">
+              <p>
+                No. This page is an evaluation preview only. No downloads, purchases, pricing, or public release dates are offered here. To ask about evaluation, email <a class="inline-link-wrap" href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20pilot%20inquiry&amp;body=Company%3A%0AYour%20role%3A%0AApproximate%20Windows%20PCs%20you%20support%3A%0AWhat%20would%20you%20like%20to%20use%20Ultimate%20USB%20for%3F%0A%0APlease%20do%20not%20include%20passwords%2C%20license%20keys%2C%20device%20serials%2C%20disk%20images%2C%20or%20customer%20data.">support@signalshieldsolutions.com</a>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does this include a USB drive or Windows installation images?</summary>
+            <div class="faq-body">
+              <p>
+                No. Neither physical USB media nor Windows installation images are included. Any Windows imaging or deployment workflow relies on your organization&rsquo;s own authorized Windows images and valid licensing.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will Ultimate USB boot on every PC?</summary>
+            <div class="faq-body">
+              <p>
+                No. Booting a portable WinPE workspace depends on target firmware settings, hardware architecture, and driver support for the specific machine. Teams should verify compatibility against their target PC models rather than assuming universal support.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does it bypass Secure Boot, BitLocker, passwords, or device security controls?</summary>
+            <div class="faq-body">
+              <p>
+                No. Ultimate USB is intended strictly for authorized IT bench preparation and maintenance on systems where the technician has legitimate administrative access. It does not bypass firmware, encryption, credential, or operating-system security controls.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Who is Ultimate USB designed for?</summary>
+            <div class="faq-body">
+              <p>
+                IT technicians, internal endpoint teams, and managed-service providers who prepare, check, and image authorized Windows workstations and want fewer tool swaps at the bench.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="https://signalshieldsolutions.com/">Signal &amp; Shield Solutions</a>
+        <p class="footer-note">
+          Ultimate USB &mdash; Evaluation preview page. Pre-release information; not a public release, purchase, or download.
+        </p>
+      </div>
+
+      <div class="footer-support inline-link-wrap">
+        <span class="footer-support-label">Support &amp; Evaluation Inquiries</span>
+        <a href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20pilot%20inquiry&amp;body=Company%3A%0AYour%20role%3A%0AApproximate%20Windows%20PCs%20you%20support%3A%0AWhat%20would%20you%20like%20to%20use%20Ultimate%20USB%20for%3F%0A%0APlease%20do%20not%20include%20passwords%2C%20license%20keys%2C%20device%20serials%2C%20disk%20images%2C%20or%20customer%20data.">support@signalshieldsolutions.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
