@@ -17,6 +17,46 @@
 <meta name="color-scheme" content="dark light" />
 <link rel="stylesheet" href="/styles.css?v=20261009g" />
 <style>
+
+.ult-demo-section{margin-top:8px}
+.ult-demo-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ult-demo-label{display:inline-flex;align-items:center;gap:8px;color:#b9c9df;font-size:.8rem;letter-spacing:.055em}
+.ult-demo-label::before{content:"";width:8px;height:8px;border-radius:50%;background:#e7bb61}
+.ult-demo-shell{margin-top:24px;border:1px solid rgba(151,181,219,.28);border-radius:20px;overflow:hidden;background:#0b1524;box-shadow:0 22px 60px rgba(0,0,0,.28)}
+.ult-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#101f32;border-bottom:1px solid rgba(151,181,219,.19);flex-wrap:wrap}
+.ult-demo-bar strong{font-family:var(--font-heading);font-size:1rem;color:#fff}.ult-demo-bar small{font-size:.75rem;color:#aebed5}
+.ult-demo-body{display:grid;grid-template-columns:minmax(175px,.85fr) minmax(0,2fr);min-height:430px}
+.ult-demo-rail{padding:15px;display:flex;flex-direction:column;gap:8px;border-right:1px solid rgba(151,181,219,.18);background:rgba(7,16,28,.56)}
+.ult-demo-tab,.ult-demo-choice{border:1px solid transparent;background:transparent;color:#cbd7e9;font:inherit;border-radius:9px;text-align:left;padding:12px 10px;cursor:pointer;min-width:0}
+.ult-demo-tab small{display:block;font-size:.74rem;color:#a5b8cf;margin-top:3px}
+.ult-demo-tab[aria-pressed="true"],.ult-demo-choice[aria-pressed="true"]{border-color:#719fe2;background:rgba(74,130,210,.19);color:#fff}
+.ult-demo-tab:hover,.ult-demo-choice:hover{border-color:rgba(151,181,219,.45)}
+.ult-demo-work{padding:clamp(16px,3vw,34px);min-width:0}
+.ult-demo-work h3{font-family:var(--font-heading);font-size:clamp(1.3rem,2.5vw,1.8rem);margin:0;color:#f5f8ff}
+.ult-demo-work p{margin:.55rem 0 1rem;color:#b6c5d9;font-size:.95rem}
+.ult-demo-panel[hidden]{display:none!important}
+.ult-demo-choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ult-demo-choice{border-color:rgba(151,181,219,.24);padding:8px 12px;font-size:.84rem}
+.ult-demo-action{margin-top:15px;font-size:.9rem;max-width:100%;white-space:normal}
+.ult-demo-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ult-demo-metric{background:rgba(255,255,255,.035);border:1px solid rgba(151,181,219,.2);border-radius:10px;padding:12px;min-width:0}
+.ult-demo-metric span{display:block;font-size:.74rem;color:#a6bad2}.ult-demo-metric strong{display:block;color:#f5f8ff;margin-top:4px;font-size:clamp(.95rem,2vw,1.45rem);overflow-wrap:anywhere}
+.ult-demo-state{border-left:3px solid #74c7a0;padding:9px 11px;color:#d2f4e2;background:rgba(93,181,134,.11);margin:12px 0;font-size:.9rem;border-radius:4px}
+.ult-demo-state[data-level="warn"]{border-color:#eac06f;background:rgba(234,192,111,.12);color:#f9e2b8}
+.ult-demo-step-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.ult-demo-step-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid rgba(151,181,219,.18);border-radius:8px;color:#c3d4e9;font-size:.87rem}
+.ult-demo-step-list li span:last-child{color:#9fb1c6;font-size:.75rem;white-space:nowrap}
+.ult-demo-step-list li[data-done="true"] span:last-child{color:#8cdbb6}.ult-demo-step-list li[data-active="true"]{border-color:#80aae6;background:rgba(80,130,190,.13)}
+.ult-demo-progress{width:100%;height:12px;accent-color:#78adea;margin:9px 0 0}
+.ult-demo-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ult-demo-reset{font:inherit;font-size:.84rem;background:transparent;border:1px solid rgba(151,181,219,.25);padding:8px 12px;color:#c7d6eb;border-radius:8px;cursor:pointer;margin-top:15px}
+.ult-demo-flow{margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ult-demo-flow article{position:relative;min-width:0;padding:16px;border:1px solid rgba(151,181,219,.24);border-radius:13px;background:linear-gradient(145deg,rgba(78,128,199,.13),rgba(255,255,255,.025))}
+.ult-demo-flow article b{display:block;color:#e4b864;font-size:.74rem;letter-spacing:.12em}.ult-demo-flow article strong{display:block;color:#f4f7ff;margin:6px 0;font-size:1rem}.ult-demo-flow article p{margin:0;color:#b9c8dc;font-size:.86rem}
+.ult-demo-flow article[data-current="true"]{border-color:#85b5f8;box-shadow:0 0 16px rgba(94,157,233,.18)}
+.ult-demo-tab:focus-visible,.ult-demo-choice:focus-visible,.ult-demo-reset:focus-visible{outline:2px solid #e7bb61;outline-offset:3px}
+@media(max-width:760px){.ult-demo-body{grid-template-columns:1fr;min-height:0}.ult-demo-rail{display:grid;grid-template-columns:1fr 1fr;padding:10px;border-right:0;border-bottom:1px solid rgba(151,181,219,.18)}.ult-demo-tab{padding:9px 8px;font-size:.82rem}.ult-demo-tab small{display:none}.ult-demo-work{padding:16px}.ult-demo-metric-grid{gap:6px}.ult-demo-metric{padding:8px}.ult-demo-flow{grid-template-columns:1fr}.ult-demo-bar{padding:13px}.ult-demo-step-list li{font-size:.8rem}.ult-demo-section .section-head h2{font-size:clamp(1.7rem,7vw,2.4rem)}}
+@media(prefers-reduced-motion:reduce){.ult-demo-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .ult-tagline{font-family:var(--font-heading);font-weight:800;font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.18;color:#f4f7ff!important;margin:.55rem 0!important}
 .ult-feature-grid{margin-top:22px;gap:16px}
 .ult-feature-card{min-width:0;position:relative;overflow:hidden;padding:clamp(18px,2.6vw,30px)}
@@ -88,7 +128,7 @@
           <a class="btn primary" href="#request-information" data-usb-request="information">Request information</a>
           <a class="btn secondary" href="#preorder-interest" data-usb-request="preorder">Express preorder interest</a>
         </div>
-        <p class="ult-see"><a class="text-link" href="#features">See what’s inside</a></p>
+        <p class="ult-see"><a class="text-link" href="#try-ultimate-usb">Try the interactive demo</a> · <a class="text-link" href="#features">See what’s inside</a></p>
       </div>
       <div class="hero-visual">
         <figure class="hero-art ult-art">
@@ -169,6 +209,51 @@
           <figcaption class="hero-caption">Check hardware &middot; Recover systems &middot; Image and deploy</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+
+  <section class="wrap section-shell section-anchor ult-demo-section" id="try-ultimate-usb" aria-labelledby="usb-demo-title">
+    <div class="ult-demo-top">
+      <div class="section-head"><div class="eyebrow">Try it on the bench</div><h2 id="usb-demo-title">Take Ultimate USB for a spin.</h2><p>Explore a simulated technician workspace. Pick a job and see the kind of information you could get back.</p></div>
+      <span class="ult-demo-label">Interactive concept · fictional device data</span>
+    </div>
+    <div class="ult-demo-shell" id="usb-demo">
+      <div class="ult-demo-bar"><strong>Ultimate USB <span style="color:#e4b864">/</span> Technician workspace</strong><small>DEMO DEVICE &nbsp;•&nbsp; 1 TB NVMe</small></div>
+      <div class="ult-demo-body">
+        <nav class="ult-demo-rail" aria-label="Demo modules">
+          <button type="button" class="ult-demo-tab" data-demo-tab="health" aria-pressed="true">01 · Drive health<small>Read diagnostics</small></button>
+          <button type="button" class="ult-demo-tab" data-demo-tab="preview" aria-pressed="false">02 · Media preview<small>Check before writing</small></button>
+          <button type="button" class="ult-demo-tab" data-demo-tab="image" aria-pressed="false">03 · Image &amp; restore<small>Example workflow</small></button>
+        </nav>
+        <div class="ult-demo-work">
+          <div class="ult-demo-panel" data-demo-panel="health">
+            <h3>NVMe drive health</h3><p>Switch between example drives to see how the results inform a technician's next decision.</p>
+            <div class="ult-demo-choices"><button type="button" class="ult-demo-choice" data-demo-drive="healthy" aria-pressed="true">Healthy drive</button><button type="button" class="ult-demo-choice" data-demo-drive="caution" aria-pressed="false">Needs attention</button></div>
+            <div class="ult-demo-metric-grid"><div class="ult-demo-metric"><span>Temperature</span><strong id="ud-temp">36°C</strong></div><div class="ult-demo-metric"><span>Available spare</span><strong id="ud-spare">100%</strong></div><div class="ult-demo-metric"><span>Media errors</span><strong id="ud-errors">0</strong></div></div>
+            <div class="ult-demo-state" id="ud-health-state" aria-live="polite">No warning indicators in this example.</div>
+            <p id="ud-health-advice">Review the source and destination before choosing your next workflow.</p>
+          </div>
+          <div class="ult-demo-panel" data-demo-panel="preview" hidden>
+            <h3>Media preparation preview</h3><p>See a dry-run report before making any changes to a destination.</p>
+            <ul class="ult-demo-step-list" id="ud-preview-steps"><li><span>Destination identity</span><span>Not checked</span></li><li><span>Available capacity</span><span>Not checked</span></li><li><span>Source media integrity</span><span>Not checked</span></li></ul>
+            <div class="ult-demo-toolbar"><button type="button" class="btn primary ult-demo-action" id="ud-preview-run">Run simulated check</button></div>
+            <div class="ult-demo-state" id="ud-preview-state" aria-live="polite">Preview ready. No device changes.</div>
+          </div>
+          <div class="ult-demo-panel" data-demo-panel="image" hidden>
+            <h3>Image &amp; restore workflow</h3><p>Walk through a fictional imaging job and see the completion report. This is a simulation, not a disk operation.</p>
+            <ul class="ult-demo-step-list" id="ud-image-steps"><li><span>Capture example image</span><span>Waiting</span></li><li><span>Restore to example spare</span><span>Waiting</span></li><li><span>Review verification report</span><span>Waiting</span></li></ul>
+            <progress class="ult-demo-progress" id="ud-image-progress" max="100" value="0" aria-label="Simulated imaging progress"></progress>
+            <div class="ult-demo-toolbar"><button type="button" class="btn primary ult-demo-action" id="ud-image-run">Play simulated workflow</button><button type="button" class="ult-demo-reset" id="ud-image-reset">Reset</button></div>
+            <div class="ult-demo-state" id="ud-image-state" aria-live="polite">Waiting to start.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ult-demo-flow" aria-label="How the toolkit brings jobs together">
+      <article data-demo-stage="health" data-current="true"><b>01 / INSPECT</b><strong>Know the condition.</strong><p>Check hardware and review the information available before deciding what to do.</p></article>
+      <article data-demo-stage="preview"><b>02 / PREPARE</b><strong>Check the plan.</strong><p>Preview your media and inspect the intended destination before making changes.</p></article>
+      <article data-demo-stage="image"><b>03 / RECOVER</b><strong>Review the outcome.</strong><p>Bring imaging, restore and verification into a repeatable workflow.</p></article>
     </div>
   </section>
 
@@ -343,6 +428,61 @@
   form.addEventListener("submit",sync);
   window.addEventListener("hashchange",applyHash);
   applyHash();
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.getElementById("usb-demo"); if(!root){return;}
+  function by(id){return document.getElementById(id);}
+  var panels=root.querySelectorAll("[data-demo-panel]");
+  var tabs=root.querySelectorAll("[data-demo-tab]");
+  function select(tab){
+    tabs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.demoTab===tab));});
+    panels.forEach(function(p){p.hidden=p.dataset.demoPanel!==tab;});
+    document.querySelectorAll("[data-demo-stage]").forEach(function(x){x.dataset.current=String(x.dataset.demoStage===tab);});
+  }
+  tabs.forEach(function(b){b.addEventListener("click",function(){select(b.dataset.demoTab);});});
+  root.querySelectorAll("[data-demo-drive]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var healthy=b.dataset.demoDrive==="healthy";
+      root.querySelectorAll("[data-demo-drive]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+      by("ud-temp").textContent=healthy?"36°C":"57°C";
+      by("ud-spare").textContent=healthy?"100%":"8%";
+      by("ud-errors").textContent=healthy?"0":"24";
+      by("ud-health-state").dataset.level=healthy?"ok":"warn";
+      by("ud-health-state").textContent=healthy?"No warning indicators in this example.":"Warning indicators are present in this example.";
+      by("ud-health-advice").textContent=healthy?"Review the source and destination before choosing your next workflow.":"Consider data preservation before attempting a repair; do not treat health indicators as a complete diagnosis.";
+    });
+  });
+  by("ud-preview-run").addEventListener("click",function(){
+    var checks=["Identified","Sufficient","Verified"];
+    by("ud-preview-steps").querySelectorAll("li").forEach(function(li,i){li.dataset.done="true";li.lastElementChild.textContent=checks[i];});
+    by("ud-preview-state").textContent="Simulated preflight passed. Destination unchanged.";
+  });
+  var timer=null,run=by("ud-image-run"),progress=by("ud-image-progress");
+  var steps=by("ud-image-steps").querySelectorAll("li");
+  var messages=["Example image captured.","Example spare restored.","Example report: verification recorded. Simulation complete."];
+  function reset(){
+    if(timer!==null){clearTimeout(timer);timer=null;}
+    run.disabled=false;progress.value=0;
+    steps.forEach(function(li){delete li.dataset.done;delete li.dataset.active;li.lastElementChild.textContent="Waiting";});
+    by("ud-image-state").textContent="Waiting to start.";
+  }
+  run.addEventListener("click",function(){
+    reset();run.disabled=true;
+    function step(i){
+      steps[i].dataset.active="true";steps[i].lastElementChild.textContent="Simulating";
+      by("ud-image-state").textContent="Simulating step "+(i+1)+" of 3…";
+      timer=setTimeout(function(){
+        delete steps[i].dataset.active;steps[i].dataset.done="true";steps[i].lastElementChild.textContent="Complete";
+        progress.value=[33,67,100][i];by("ud-image-state").textContent=messages[i];
+        if(i<2){step(i+1);}else{timer=null;run.disabled=false;}
+      },window.matchMedia("(prefers-reduced-motion: reduce)").matches?100:760);
+    }
+    step(0);
+  });
+  by("ud-image-reset").addEventListener("click",reset);
 })();
 </script>
 <script src="/site.js?v=20261221qc"></script>
