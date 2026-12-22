@@ -17,6 +17,8 @@
 <meta name="color-scheme" content="dark light" />
 <link rel="stylesheet" href="/styles.css?v=20261009g" />
 <style>
+#request-information,#preorder-interest{display:block}
+#usb-quantity-field[hidden]{display:none}
 .ult-diagram{display:block;width:100%;height:auto;max-width:580px;margin:auto}
 .ult-art{display:grid;place-items:center;min-height:0;padding:clamp(2rem,6vw,5rem) clamp(.75rem,3vw,2rem)}
 .ult-art .hero-caption{max-width:38ch;text-align:center;margin:.8rem auto 0;color:var(--muted)}
@@ -66,8 +68,8 @@
         <h1 id="product-title" class="hero-title">Ultimate USB</h1>
         <p>Check hardware, run recovery tools, and prepare devices for deployment from one portable toolkit. For technicians working at the bench or in the field.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#contact">Request information</a>
-          <a class="btn secondary" href="#preorder-interest">Preorder interest</a>
+          <a class="btn primary" href="#request-information" data-usb-request="information">Request information</a>
+          <a class="btn secondary" href="#preorder-interest" data-usb-request="preorder">Express preorder interest</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -175,16 +177,52 @@
   </section>
 
   <section class="wrap section-shell section-anchor" id="contact" aria-labelledby="interest-title">
-    <div class="section-slab">
-      <div class="section-head">
-        <div class="eyebrow">Talk with us</div>
-        <h2 id="interest-title">Get information or register interest.</h2>
-        <p>Tell us what systems you support and which jobs you want to handle.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20information%20request&amp;body=Name%20or%20team%3A%0AEnvironments%20and%20devices%20you%20support%3A%0AWhat%20recovery%2C%20maintenance%2C%20or%20deployment%20work%20would%20you%20like%20to%20discuss%3F%0A%0ADo%20not%20send%20passwords%2C%20license%20keys%2C%20disk%20images%2C%20device%20serials%2C%20or%20customer%20data.">Request information</a>
-          <a class="btn secondary" id="preorder-interest" href="mailto:support@signalshieldsolutions.com?subject=Ultimate%20USB%20preorder%20interest%20%28nonbinding%29&amp;body=Name%20or%20team%3A%0AApproximate%20quantity%20%28optional%29%3A%0AWhat%20would%20you%20use%20Ultimate%20USB%20for%3F%0A%0AI%20am%20registering%20nonbinding%20interest%2C%20not%20placing%20an%20order.%0A%0ADo%20not%20send%20passwords%2C%20license%20keys%2C%20disk%20images%2C%20device%20serials%2C%20or%20customer%20data.">Register preorder interest</a>
+    <div class="contact-panel">
+      <div class="contact-layout">
+        <div>
+          <div class="eyebrow">Ultimate USB</div>
+          <h2 id="interest-title">Get information or express interest.</h2>
+          <p>Tell us which systems you support and what you need Ultimate USB to do.</p>
+          <p class="microcopy">Preorder interest is nonbinding. No payment is taken.</p>
         </div>
-        <p class="ult-note">Both links open email. Preorder interest is nonbinding; no payment is taken.</p>
+        <div>
+          <span id="request-information" class="section-anchor" aria-hidden="true"></span>
+          <span id="preorder-interest" class="section-anchor" aria-hidden="true"></span>
+          <form id="usb-request-form" class="form-shell" action="https://formsubmit.co/support@signalshieldsolutions.com" method="POST">
+            <input type="hidden" name="_subject" id="usb-subject" value="Ultimate USB information request" />
+            <input type="hidden" name="_captcha" value="true" />
+            <div class="form-grid">
+              <div class="field">
+                <label for="usb-name">Name</label>
+                <input id="usb-name" name="name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="usb-email">Email</label>
+                <input id="usb-email" type="email" name="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="usb-request-type">Request type</label>
+                <select id="usb-request-type" name="type" required>
+                  <option value="Ultimate USB information request">Request information</option>
+                  <option value="Ultimate USB preorder interest">Express preorder interest</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="usb-company">Company or team (optional)</label>
+                <input id="usb-company" name="company_or_team" autocomplete="organization" />
+              </div>
+              <div class="field full" id="usb-quantity-field" hidden>
+                <label for="usb-quantity">Estimated quantity (optional)</label>
+                <input id="usb-quantity" name="estimated_quantity" type="number" min="1" step="1" disabled />
+              </div>
+              <div class="field full">
+                <label for="usb-message">Message</label>
+                <textarea id="usb-message" name="message" required placeholder="What would you like to know or use it for?"></textarea>
+              </div>
+            </div>
+            <button class="btn primary" type="submit" id="usb-submit">Send request</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -226,6 +264,45 @@
     <span>&copy; 2026 Signal &amp; Shield Solutions. Veteran-owned and operated.</span>
   </div>
 </footer>
+<script>
+(function(){
+  var form=document.getElementById("usb-request-form");
+  var type=document.getElementById("usb-request-type");
+  var subject=document.getElementById("usb-subject");
+  var quantity=document.getElementById("usb-quantity");
+  var quantityField=document.getElementById("usb-quantity-field");
+  var submit=document.getElementById("usb-submit");
+  if(!form || !type){return;}
+  function sync(){
+    var preorder=type.selectedIndex===1;
+    quantityField.hidden=!preorder;
+    quantity.disabled=!preorder;
+    subject.value=type.value;
+    submit.textContent=preorder?"Send preorder interest":"Send request";
+  }
+  function applyHash(){
+    if(location.hash==="#preorder-interest"){type.selectedIndex=1;}
+    else if(location.hash==="#request-information"){type.selectedIndex=0;}
+    sync();
+  }
+  document.querySelectorAll("[data-usb-request]").forEach(function(link){
+    link.addEventListener("click",function(event){
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey){return;}
+      event.preventDefault();
+      type.selectedIndex=link.dataset.usbRequest==="preorder"?1:0;
+      sync();
+      if(location.hash!==link.hash){history.pushState(null,"",link.hash);}
+      var anchor=document.getElementById(link.hash.slice(1));
+      if(anchor){anchor.scrollIntoView({block:"start"});}
+      document.getElementById("usb-name").focus({preventScroll:true});
+    });
+  });
+  type.addEventListener("change",sync);
+  form.addEventListener("submit",sync);
+  window.addEventListener("hashchange",applyHash);
+  applyHash();
+})();
+</script>
 <script src="/site.js?v=20261221qc"></script>
 </body>
 </html>
