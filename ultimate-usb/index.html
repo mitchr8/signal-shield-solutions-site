@@ -2,84 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<title>Ultimate USB | Signal &amp; Shield Solutions</title>
-<meta name="description" content="A USB workbench with NVMe health checks, offline imaging and restore, a no-write media preview, and USB self-test." />
+<title>Ultimate USB: try the technician toolkit in your browser | Signal &amp; Shield Solutions</title>
+<meta name="description" content="Start a PC that won't start, check its drives, and capture or restore Windows from one USB stick. Try the whole desktop in your browser, with sample data." />
 <link rel="canonical" href="https://signalshieldsolutions.com/ultimate-usb/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Ultimate USB | Signal &amp; Shield Solutions" />
-<meta property="og:description" content="One portable toolkit for hardware checks, recovery, imaging, and deployment." />
+<meta property="og:title" content="Ultimate USB: a recovery bench in your pocket" />
+<meta property="og:description" content="Try the technician toolkit in your browser. Check drives, capture and restore an image, read the Secure Boot report. All simulated." />
 <meta property="og:url" content="https://signalshieldsolutions.com/ultimate-usb/" />
-<meta property="og:image" content="https://signalshieldsolutions.com/logo.png" />
+<meta property="og:site_name" content="Signal &amp; Shield Solutions" />
+<meta property="og:image" content="https://signalshieldsolutions.com/ultimate-usb/img/share-1200x630.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ultimate USB: a simulated technician desktop showing a drive health report" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="color-scheme" content="dark light" />
+<link rel="preload" as="image" type="image/webp" href="/ultimate-usb/img/desktop-1200.webp" imagesrcset="/ultimate-usb/img/desktop-640.webp 640w, /ultimate-usb/img/desktop-1200.webp 1200w" imagesizes="(max-width: 900px) 92vw, 620px" />
 <link rel="stylesheet" href="/styles.css?v=20261009g" />
 <style>
-
-.ult-demo-section{margin-top:8px}.ult-demo-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.ult-demo-label{color:#b9c9df;font-size:.8rem}
-.ult-win-launchbar{padding:20px 24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(46,108,187,.17),rgba(255,255,255,.025));border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ult-win-launchbar strong{color:#f4f7fb}.ult-win-demofoot{font-size:.84rem;color:var(--muted);margin-top:12px}
-html.ult-preview-expanded,body.ult-preview-expanded{overflow:hidden!important}
-#usb-demo[hidden],#usb-demo [hidden]{display:none!important}
-#usb-demo{position:fixed;inset:0;width:100%;height:100dvh;margin:0;z-index:2147483647;background:#060d17;color:#f4f7fb;overflow:hidden;font:13px/1.35 "Segoe UI",Arial,sans-serif;color-scheme:dark;letter-spacing:normal;text-transform:none}
-#usb-demo *{box-sizing:border-box}
-#usb-demo button,#usb-demo input{font-family:inherit;text-transform:none;letter-spacing:normal}
-#usb-demo button{cursor:pointer;border-radius:0;box-shadow:none;min-height:0;min-width:0;font-size:inherit;line-height:normal;transform:none;margin:0}
-#usb-demo button:focus-visible,#usb-demo input:focus-visible{outline:2px solid #9cc5ff;outline-offset:1px}
-#uw-workspace{height:100%;display:flex;flex-direction:column;overflow:hidden}
-.ucr-header{height:114px;flex:none;padding:12px 22px 0;border-bottom:1px solid #22334a;display:flex;flex-direction:column;gap:4px}
-.ucr-headtop{display:flex;align-items:center;gap:10px;min-width:0}
-.ucr-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.ucr-mark{width:48px;height:48px;object-fit:contain;flex:none}
-.ucr-wordmark{white-space:nowrap;color:#f4f7fb;font:600 28px/1 "Segoe UI",Arial,sans-serif}.ucr-wordmark b{color:#5b9bff;font-weight:600}.ucr-wordmark small{font:300 19px/1 "Segoe UI",Arial,sans-serif;color:#9fb0c4;margin-left:10px}
-.ucr-edition{background:#e0e5ec;color:#172539;font-size:12px;padding:3px 12px;border-radius:30px;white-space:nowrap;font-weight:600}
-.ucr-header-buttons{display:flex;align-items:center;gap:9px;flex:none}
-.ucr-company{display:inline-flex;align-items:center;color:#9fb0c4;font-size:12px;white-space:nowrap}.ucr-company img{width:32px;height:32px;vertical-align:middle;margin-left:8px;display:inline-block}
-.ucr-header-buttons button{height:34px;padding:0 21px;border:1px solid #cdd5df;background:#12213a;color:white}
-.ucr-header-buttons .ucr-guide{background:#fff;color:#17202c}
-.ucr-header-buttons .ucr-exit{padding:0 9px;background:transparent;border:0;color:#a9bad0;font-size:18px}
-.ucr-env{color:#9fb0c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ucr-main{min-height:0;flex:1;display:grid;grid-template-columns:minmax(440px,38%) minmax(0,1fr);gap:20px;padding:10px 24px 10px}
-.ucr-left{min-width:0;min-height:0;display:grid;grid-template-rows:22px 34px 32px 32px minmax(0,1fr);}
-.ucr-search-label{color:#f4f7fb;align-self:center;margin:0}
-#uw-search{height:25px;width:100%;border:1px solid #a4a7ae;border-radius:1px;background:#fff;color:#111;padding:2px 6px;margin:0}
-.ucr-folder{position:relative;min-width:0;z-index:2}
-#uw-category-trigger{height:25px;width:100%;background:#fff;border:1px solid #a4a7ae;border-radius:1px;color:#111;padding:2px 5px;display:flex;align-items:center;justify-content:space-between;text-align:left}
-#uw-category-menu{position:absolute;left:0;right:0;top:25px;border:1px solid #888;background:#fff;color:#111;max-height:min(320px,55vh);overflow:auto;box-shadow:0 3px 6px #0007}
-#uw-category-menu button{display:block;width:100%;text-align:left;color:#111;background:#fff;border:0;padding:4px 7px}
-#uw-category-menu button[aria-selected=true],#uw-category-menu button:hover{background:#0078d7;color:#fff}
-.ucr-check{display:flex;align-items:center;gap:5px;color:#f4f7fb;align-self:start;min-height:24px;margin:0}.ucr-check input{accent-color:#0078d7;width:13px;height:13px;margin:0}
-.ucr-list{background:#0b1626;border:1px solid #60666c;overflow:auto;min-width:0;min-height:0}
-.ucr-colhead,.ucr-row{display:grid;grid-template-columns:minmax(0,1fr) 148px}
-.ucr-colhead{background:#fff;color:#111;position:sticky;top:0;z-index:1;height:24px}.ucr-colhead span{padding:3px 5px;border-right:1px solid #ddd}
-.ucr-row{background:transparent;color:#f4f7fb;border:0;text-align:left;width:100%;min-height:22px;padding:0;align-items:center;line-height:1.35!important}
-.ucr-row>span{padding:2px 5px;min-width:0;display:flex;align-items:center;gap:4px}.ucr-row img{width:16px;height:16px;flex:none}.ucr-row .ucr-state{color:inherit;display:block}.ucr-row[aria-selected=true],.ucr-row[aria-selected=true]:hover{background:#0078d7;color:#fff}.ucr-row:hover{background:#18314d}.ucr-row[data-ready=false]:not([aria-selected=true]){color:#a0b0c4}
-.ucr-right{min-width:0;min-height:0;display:grid;grid-template-rows:50px minmax(0,1fr) 49px 66px;gap:6px}
-#uw-detail-title{font:700 23px/1.2 "Segoe UI",Arial,sans-serif;color:#f4f7fb;margin:0;align-self:start;letter-spacing:normal;text-transform:none}
-#uw-detail{min-height:0;margin:0;white-space:pre-line;overflow:auto;color:#c3cfde;font:13px/1.45 "Segoe UI",Arial,sans-serif}
-#usb-demo #uw-open{color:#fff;background:#5b9bff;border:1px solid #e4e7ee;font:700 16px "Segoe UI",Arial,sans-serif;padding:6px}
-#usb-demo #uw-open:disabled{background:#24364b;color:#aab7c9}
-.ucr-note{color:#9fb0c4;font-size:12px;line-height:1.45;padding:1px 4px}
-.ucr-status{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 15px 8px 26px;background:#0b1626;color:#f4f7fb}
-.ucr-power{display:flex;gap:10px;flex:none}.ucr-power button{height:42px;padding:0 25px;background:#46505f;color:#101722;font-weight:700;border:1px solid #d0d5df;opacity:.85;cursor:default!important}.ucr-power button+button{background:#963c3c}
-.ucr-screen{position:absolute;inset:0;background:#060d17;display:flex;flex-direction:column;color:#f4f7fb}
-.ucr-screen-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:18px 24px;border-bottom:1px solid #22334a}.ucr-screen-title h3{margin:0;color:#f4f7fb;font:600 23px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:normal;text-transform:none}.ucr-screen-title button,.ucr-back{background:#1f2835;color:#fff;border:1px solid #77869b;padding:9px 24px}
-.ucr-page{padding:12px;max-width:620px;width:100%;flex:1;overflow:auto;margin:auto}.ucr-page p{color:#f4f7fb;font:13px/1.5 "Segoe UI",Arial,sans-serif;margin:0 0 12px}
-.ucr-choice{display:block;width:100%;min-height:58px!important;margin:0 0 7px;padding:8px 12px;text-align:left;background:#2c78d2;color:white;border:1px solid #a9b9cb}.ucr-choice span{display:block;font-size:12px;line-height:1.4}.ucr-choice b{font-weight:600}
-.ucr-output{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 24px;flex:1;overflow:auto;font:14px/1.6 Consolas,monospace;color:#e3edf9;background:#0b1626}
-.ucr-screen-footer{background:#0b1626;padding:12px 24px;color:#9fb0c4}
-@media(max-width:900px){.ucr-company{display:none}.ucr-main{grid-template-columns:minmax(270px,42%) minmax(0,1fr)}.ucr-edition{display:none}.ucr-header{height:100px;padding:9px 16px}.ucr-wordmark{font-size:25px}.ucr-wordmark small{font-size:16px}.ucr-colhead,.ucr-row{grid-template-columns:minmax(0,1fr) 102px}.ucr-main{padding:9px 14px;gap:12px}}
-@media(max-width:520px){#usb-demo{font-size:11px}.ucr-header{height:90px;padding:8px 8px}.ucr-headtop{gap:4px}.ucr-brand{gap:5px}.ucr-mark{height:31px;width:31px}.ucr-wordmark{font-size:19px}.ucr-wordmark small{display:block;font-size:11px;margin-left:0;margin-top:3px}.ucr-header-buttons{gap:3px}.ucr-header-buttons button{padding:0 8px;height:29px;font-size:10px}.ucr-header-buttons .ucr-exit{font-size:20px;padding:0 4px}.ucr-env{white-space:normal;font-size:10px;line-height:1.35}.ucr-main{padding:7px 6px;gap:8px;grid-template-columns:minmax(0,47%) minmax(0,1fr)}.ucr-left{grid-template-rows:20px 30px 34px 31px minmax(0,1fr)}#uw-category-trigger{height:30px;font-size:10px;line-height:1.15}#uw-category-menu{top:30px;min-width:185px}.ucr-colhead,.ucr-row{grid-template-columns:minmax(0,1fr) 55px}.ucr-colhead{height:auto;min-height:23px;line-height:1.15;font-size:9px}.ucr-colhead span{padding:4px 2px}.ucr-row{min-height:35px}.ucr-row>span{padding:3px 2px;gap:2px;overflow-wrap:anywhere}.ucr-row img{height:12px;width:12px}.ucr-row .ucr-state{font-size:9px}.ucr-right{grid-template-rows:auto minmax(0,1fr) 53px auto;gap:8px}#uw-detail-title{font-size:17px}#uw-detail{font-size:11px}.ucr-note{font-size:9px;line-height:1.35}#uw-open{font-size:12px}.ucr-status{height:58px;gap:5px;padding:5px 8px;font-size:10px}.ucr-power{gap:4px}.ucr-power button{font-size:9px;height:34px;padding:0 5px}.ucr-screen-title{padding:12px 10px}.ucr-screen-title h3{font-size:18px}.ucr-screen-title button{padding:6px 12px}.ucr-output{font-size:12px;padding:12px}}
-@media(max-height:440px) and (min-width:521px){.ucr-header{height:72px;padding-top:4px}.ucr-mark{width:36px;height:36px}.ucr-main{padding-top:5px;padding-bottom:5px}.ucr-left{grid-template-rows:18px 29px 28px 26px minmax(0,1fr)}.ucr-right{grid-template-rows:28px minmax(0,1fr) 36px 39px;gap:3px}#uw-detail-title{font-size:19px}.ucr-note{font-size:9px;line-height:1.2}.ucr-status{height:40px}.ucr-power button{height:30px}}
-
-.ult-diagram{display:block;width:100%;height:auto;max-width:580px;margin:auto}
-.ult-art{display:grid;place-items:center;min-height:0;padding:clamp(2rem,6vw,5rem) clamp(.75rem,3vw,2rem)}
-.ult-art .hero-caption{max-width:38ch;text-align:center;margin:.8rem auto 0;color:var(--muted)}
-.ult-layout .surface h3{margin-top:.55rem}
-.ult-note{margin:.75rem 0 0;color:var(--muted);font-size:.94rem}
+.ult-screen{position:relative;display:block;width:100%;padding:0;border:1px solid #3d5f94;border-radius:14px;overflow:hidden;background:#060d17;color:#f4f7fb;text-align:left;cursor:pointer}
+.ult-screen img{width:100%;height:auto;aspect-ratio:1200/750;display:block}
+.ult-screen span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:rgba(6,13,23,.9);border-top:1px solid #3d5f94;font-weight:700}
+.ult-screen:hover span{background:#1f4f8b}
+.ult-screen:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.ult-visual{min-width:0}.ult-visual p{margin:.7rem 0 0;color:var(--muted);font-size:.92rem}
 .ult-layout .hero-actions{flex-wrap:wrap}
-.ult-layout a:focus-visible,.ult-layout summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ult-layout a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ult-steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.ult-steps li{min-width:0}
+.ult-steps img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
+.ult-who{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ult-who ul{margin:0;padding-left:1.1em;display:grid;gap:.55em}
+.ult-layout .section-head{margin-bottom:26px}
+.ult-who p{color:var(--muted);line-height:1.6}.ult-who h3{margin:0 0 .7rem}
+#contact .eyebrow{color:#425166}
+.ult-more{margin:24px 0 0}.ult-more a{color:var(--text);text-underline-offset:4px}
+.ult-demo-err{color:#ffd28a;min-height:1.4em}
+@media(max-width:760px){.ult-who{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="page-home page-ultimate-usb">
@@ -115,171 +77,72 @@ html.ult-preview-expanded,body.ult-preview-expanded{overflow:hidden!important}
   </div>
 </header>
 <main class="ult-layout" id="main">
-  <section class="hero-band" aria-labelledby="product-title">
+  <section class="hero-band section-anchor" id="try-ultimate-usb" aria-labelledby="product-title">
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="hero-kicker">Portable technician toolkit</span>
         <h1 id="product-title" class="hero-title">Ultimate USB</h1>
         <p class="ult-tagline">A recovery bench in your pocket.</p>
-        <p>Check an NVMe drive, capture and restore a system image, or get your recovery media ready before you touch the target disk.</p>
+        <p>When a PC won&rsquo;t start, plug in one stick and boot into a full set of tools. Find out if the drive is failing, get an image of it, and put Windows back.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#request-information" data-usb-request="information">Request information</a>
-          <a class="btn secondary" href="#preorder-interest" data-usb-request="preorder">Express preorder interest</a>
+          <button type="button" tabindex="0" class="btn primary" data-demo-open>Connect to the demo PC</button>
+          <a class="btn secondary" href="#request-information" data-usb-request="information">Request information</a>
         </div>
-        <p class="ult-see"><a class="text-link" href="#try-ultimate-usb">Try the interactive demo</a> · <a class="text-link" href="#features">See what’s inside</a></p>
+        <p class="ult-see"><button type="button" tabindex="0" class="text-link" data-demo-open="tour" style="background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;cursor:pointer">Or watch the 60-second tour</button><br><button type="button" tabindex="0" class="text-link" data-demo-open="windows" style="background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;cursor:pointer">Windows still runs? See it there</button></p>
+        <p class="ult-demo-err" id="demo-status" role="status"></p>
+        <noscript><p>The demo needs JavaScript. You can still use the form below.</p></noscript>
       </div>
-      <div class="hero-visual">
-        <figure class="hero-art ult-art">
-          <svg class="ult-diagram" viewBox="0 0 480 270" fill="none" role="img" aria-labelledby="usb-svg-title usb-svg-desc">
-              <title id="usb-svg-title">Conceptual Ultimate USB bench workflow</title>
-              <desc id="usb-svg-desc">Illustration of a portable USB toolkit connecting preparation, recovery and deployment tasks.</desc>
-
-              <!-- Subtle technical frame grid -->
-              <rect x="8" y="8" width="464" height="254" rx="8" fill="#060d17" stroke="#4d87d0" stroke-opacity="0.22" stroke-width="1"/>
-              <path d="M20 26H32M26 20V32M448 26H460M454 20V32M20 244H32M26 238V250M448 244H460M454 238V250" stroke="#a9b8cf" stroke-opacity="0.28" stroke-width="1"/>
-
-              <!-- USB-A Connector Plug -->
-              <rect x="34" y="102" width="56" height="66" rx="4" fill="#0d1a2d" stroke="#a9b8cf" stroke-opacity="0.55" stroke-width="1.5"/>
-              <rect x="44" y="113" width="14" height="16" rx="2" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.4" stroke-width="1.2"/>
-              <rect x="44" y="141" width="14" height="16" rx="2" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.4" stroke-width="1.2"/>
-              <!-- Gold contact pins -->
-              <rect x="66" y="111" width="18" height="6" rx="1.5" fill="#d9b24c"/>
-              <rect x="66" y="124" width="18" height="6" rx="1.5" fill="#d9b24c"/>
-              <rect x="66" y="137" width="18" height="6" rx="1.5" fill="#d9b24c"/>
-              <rect x="66" y="150" width="18" height="6" rx="1.5" fill="#d9b24c"/>
-
-              <!-- USB Drive Chassis -->
-              <rect x="90" y="82" width="166" height="106" rx="12" fill="#091321" stroke="#4d87d0" stroke-width="1.8"/>
-              <rect x="100" y="92" width="146" height="86" rx="7" fill="#060d17" stroke="#a9b8cf" stroke-opacity="0.22" stroke-width="1"/>
-
-              <!-- Chassis Shoulder / Grip Notches -->
-              <path d="M108 106V164M114 106V164" stroke="#4d87d0" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Internal Modular Storage / Workspace Blocks -->
-              <rect x="128" y="104" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#4d87d0" stroke-opacity="0.7" stroke-width="1.2"/>
-              <rect x="134" y="109" width="38" height="6" rx="1.5" fill="#4d87d0"/>
-              <rect x="178" y="109" width="22" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
-
-              <rect x="128" y="127" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#d9b24c" stroke-opacity="0.7" stroke-width="1.2"/>
-              <rect x="134" y="132" width="54" height="6" rx="1.5" fill="#d9b24c"/>
-              <rect x="194" y="132" width="18" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
-
-              <rect x="128" y="150" width="104" height="16" rx="3" fill="#0d1a2d" stroke="#4d87d0" stroke-opacity="0.7" stroke-width="1.2"/>
-              <rect x="134" y="155" width="72" height="6" rx="1.5" fill="#4d87d0" fill-opacity="0.85"/>
-              <rect x="212" y="155" width="12" height="6" rx="1.5" fill="#a9b8cf" fill-opacity="0.35"/>
-
-              <!-- Status Indicator LED -->
-              <circle cx="244" cy="135" r="4" fill="#d9b24c"/>
-              <circle cx="244" cy="135" r="8" stroke="#d9b24c" stroke-opacity="0.32" stroke-width="1.2"/>
-
-              <!-- Signal Routing Traces to 3 Bench Stages -->
-              <path d="M256 112H292L312 64H344" stroke="#4d87d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M256 135H344" stroke="#d9b24c" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M256 158H292L312 206H344" stroke="#4d87d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-              <!-- Trace Junction Dots -->
-              <circle cx="292" cy="112" r="3" fill="#4d87d0"/>
-              <circle cx="292" cy="135" r="3" fill="#d9b24c"/>
-              <circle cx="292" cy="158" r="3" fill="#4d87d0"/>
-
-              <!-- Node 01: Boot / WinPE -->
-              <rect x="344" y="38" width="104" height="52" rx="8" fill="#091321" stroke="#4d87d0" stroke-width="1.5"/>
-              <rect x="358" y="51" width="30" height="24" rx="3" fill="#060d17" stroke="#4d87d0" stroke-width="1.4"/>
-              <path d="M366 60L371 63L366 66M375 66H381" stroke="#f4f7fb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="426" cy="64" r="11" fill="#060d17" stroke="#4d87d0" stroke-opacity="0.65" stroke-width="1.2"/>
-              <path d="M423 59L431 64L423 69V59Z" fill="#4d87d0"/>
-
-              <!-- Node 02: Inventory & Diagnostics -->
-              <rect x="344" y="109" width="104" height="52" rx="8" fill="#091321" stroke="#d9b24c" stroke-width="1.5"/>
-              <rect x="358" y="122" width="30" height="24" rx="3" fill="#060d17" stroke="#d9b24c" stroke-width="1.4"/>
-              <path d="M362 135H368L371 128L375 140L378 135H384" stroke="#d9b24c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M402 127H434M402 135H426M402 143H430" stroke="#a9b8cf" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-
-              <!-- Node 03: Authorized Deployment -->
-              <rect x="344" y="180" width="104" height="52" rx="8" fill="#091321" stroke="#4d87d0" stroke-width="1.5"/>
-              <rect x="358" y="193" width="30" height="24" rx="3" fill="#060d17" stroke="#4d87d0" stroke-width="1.4"/>
-              <rect x="363" y="198" width="9" height="6" rx="1" fill="#4d87d0"/>
-              <rect x="374" y="198" width="9" height="6" rx="1" fill="#4d87d0"/>
-              <rect x="363" y="206" width="9" height="6" rx="1" fill="#4d87d0"/>
-              <rect x="374" y="206" width="9" height="6" rx="1" fill="#d9b24c"/>
-              <path d="M402 200H434M402 208H422M402 216H430" stroke="#a9b8cf" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          <figcaption class="hero-caption">Check hardware &middot; Recover systems &middot; Image and deploy</figcaption>
-        </figure>
+      <div class="ult-visual">
+        <button type="button" tabindex="0" class="ult-screen" data-demo-open aria-label="Open the Ultimate USB demo desktop">
+          <img src="/ultimate-usb/img/desktop-1200.webp" srcset="/ultimate-usb/img/desktop-640.webp 640w, /ultimate-usb/img/desktop-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 620px" width="1200" height="750" alt="" decoding="async" fetchpriority="high" />
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Take over this screen</span>
+        </button>
+        <p>It runs in this page with a sample computer. Nothing is installed and nothing touches your PC.</p>
       </div>
     </div>
-  </section>
-
-
-
-  <section class="wrap section-shell section-anchor ult-demo-section" id="try-ultimate-usb" aria-labelledby="usb-demo-title">
-    <div class="ult-demo-top"><div class="section-head"><div class="eyebrow">Explore the toolkit</div><h2 id="usb-demo-title">Experience Ultimate USB.</h2><p>Search, browse task folders, and explore the tools just as you would in the launcher.</p></div><span class="ult-demo-label">Interactive development preview · sample data</span></div>
-    <div class="ult-win-launchbar"><div><strong>ULTUSB Technician Tools</strong><p class="microcopy">Open the full workspace. On phones, landscape gives you the most room.</p></div><button type="button" class="btn primary" id="uw-expand" aria-expanded="false">Launch interactive preview</button></div>
-    <div id="usb-demo" hidden role="dialog" aria-modal="true" aria-label="ULTUSB Technician Tools preview">
-      <div id="uw-workspace">
-        <div class="ucr-header"><div class="ucr-headtop">
-          <div class="ucr-brand"><img class="ucr-mark" src="data:image/png;base64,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" alt=""><span class="ucr-wordmark">ULT<b>USB</b><small>Technician Tools</small></span><span class="ucr-edition">ULT-FULL</span></div>
-          <div class="ucr-header-buttons"><span class="ucr-company">Signal &amp; Shield Solutions <img src="data:image/png;base64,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" alt=""></span><button id="uw-about" type="button">About</button><button id="uw-guide" class="ucr-guide" type="button">Quick guide</button><button id="uw-collapse" class="ucr-exit" type="button" aria-label="Exit preview" title="Exit preview">×</button></div>
-        </div><div class="ucr-env">Windows PE &nbsp;|&nbsp; Edition: ULT-FULL &nbsp;|&nbsp; Data: Demo &nbsp;|&nbsp; Interactive preview</div></div>
-        <div class="ucr-main">
-          <div class="ucr-left">
-            <label class="ucr-search-label" for="uw-search">Search tools</label><input id="uw-search" type="search" autocomplete="off" spellcheck="false">
-            <div class="ucr-folder" id="uw-category-group"><button type="button" id="uw-category-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="uw-category-menu"><span id="uw-category-label">Secure Boot &amp; firmware</span><span aria-hidden="true">⌄</span></button><div id="uw-category-menu" role="listbox" aria-label="Task folder" hidden></div></div>
-            <label class="ucr-check"><input id="uw-working" type="checkbox">Show only what works here</label>
-            <div class="ucr-list"><div class="ucr-colhead" aria-hidden="true"><span>Action / file</span><span>Availability</span></div><div id="uw-rows" role="listbox" aria-label="Tools"></div></div>
-          </div>
-          <div class="ucr-right"><h3 id="uw-detail-title">Choose a tool</h3><div id="uw-detail"></div><button type="button" id="uw-open" disabled>Select an action</button><div class="ucr-note">Ctrl+F search | Esc clear | Ctrl+1..9, Ctrl+0 folders<br>Up/Down select | Enter open | Tab move focus | F1 guide<br>Verify the target before deployment or recovery. Logs: Logs&#92;Toolkit</div></div>
-        </div>
-        <div class="ucr-status"><span id="uw-status" aria-live="polite">Ready. Launching an application does not confirm that its operation completed.</span><div class="ucr-power"><button type="button" disabled>Restart PC</button><button type="button" disabled>Shut down PC</button></div></div>
-      </div>
-      <section id="uw-tool-screen" class="ucr-screen" aria-labelledby="uw-tool-title" hidden><div class="ucr-screen-title"><h3 id="uw-tool-title">ULTUSB</h3><button id="uw-back" type="button">Back</button></div><div id="uw-page" class="ucr-page" hidden><p id="uw-page-desc"></p><div id="uw-choices"></div></div><pre id="uw-output" class="ucr-output" hidden></pre><div class="ucr-screen-footer">Interactive preview · sample device · no real operations</div></section>
-    </div>
-    <p class="ult-win-demofoot">Based on the current ULTUSB Technician Tools development interface. Selected workflows use simulated results.</p>
   </section>
 
   <section class="wrap section-shell section-anchor" id="features" aria-labelledby="work-title">
     <div class="section-head">
-      <div class="eyebrow">What&rsquo;s inside</div>
-      <h2 id="work-title">More than a boot drive.</h2>
-      <p>Find out what you&rsquo;re working with, then choose the right job: check the drive, recover the system, or prepare it to go back into service.</p>
+      <div class="eyebrow">A job, start to finish</div>
+      <h2 id="work-title">Three things to try in the demo.</h2>
     </div>
-    <div class="process-grid ult-feature-grid">
-      <article class="surface service-cluster ult-feature-card ult-feature-a">
-        <span class="cluster-tag">Diagnose</span>
-        <h3>Drive health at a glance</h3>
-        <p>Read NVMe SMART health indicators before you commit to imaging a drive.</p>
-        <div class="ult-feature-path"><span>Detect drive</span><b aria-hidden="true">→</b><span>Check health</span></div>
-      </article>
-      <article class="surface service-cluster ult-feature-card ult-feature-b">
-        <span class="cluster-tag">Recover</span>
-        <h3>Capture and restore offline</h3>
-        <p>Capture a Windows system image and restore it to a separate drive. In an offline pilot, the restored system was checked on spare hardware.</p>
-        <div class="ult-feature-path"><span>Capture</span><b aria-hidden="true">→</b><span>Restore</span><b aria-hidden="true">→</b><span>Check</span></div>
-      </article>
-      <article class="surface service-cluster ult-feature-card ult-feature-a">
-        <span class="cluster-tag">Prepare</span>
-        <h3>Preview before you write</h3>
-        <p>Run a dry check of the selected USB and source files without changing the destination.</p>
-        <div class="ult-feature-path"><span>Check target</span><b aria-hidden="true">→</b><span>Check source</span></div>
-      </article>
-      <article class="surface service-cluster ult-feature-card">
-        <span class="cluster-tag">Boot</span>
-        <h3>A dedicated recovery workspace</h3>
-        <p>Start a recovery environment when the installed system won&rsquo;t boot, with inspection, recovery, and imaging tools in one menu.</p>
-      </article>
-      <article class="surface service-cluster ult-feature-card">
-        <span class="cluster-tag">Verify</span>
-        <h3>Self-test before field use</h3>
-        <p>Check the finished USB for missing files or tools, then review the build log and verification results before handing it to another technician.</p>
-      </article>
-      <article class="surface service-cluster ult-feature-card ult-feature-b ult-feature-preview">
-        <span class="cluster-tag">In development</span>
-        <h3>Match drivers to the hardware</h3>
-        <p>Prepare the right manufacturer-sourced drivers for a model ahead of time, so they&rsquo;re available on the bench.</p>
-      </article>
-    </div>
-    <div class="surface ult-evidence">
-      <p><strong>Tested so far:</strong> NVMe health checks, an offline Windows capture-and-restore pilot, and a physical USB self-test. Independent validation is still underway.</p>
+    <ol class="ult-steps">
+      <li class="surface">
+        <img src="/ultimate-usb/img/health-800.webp" width="800" height="500" loading="lazy" alt="Drive health report marking a sample hard drive REPLACE" />
+        <h3>See which drive is dying</h3>
+        <p>One report covers every disk and gives each a plain verdict. In the demo, one of them is failing.</p>
+      </li>
+      <li class="surface">
+        <img src="/ultimate-usb/img/confirm-800.webp" width="800" height="500" loading="lazy" alt="Restore confirmation naming the target disk, its serial and size" />
+        <h3>Try to pick the wrong disk</h3>
+        <p>Disks that must not be erased can&rsquo;t be selected, and it tells you why. The right one still gets a clear warning.</p>
+      </li>
+      <li class="surface">
+        <img src="/ultimate-usb/img/restore-800.webp" width="800" height="500" loading="lazy" alt="Restore finished, with the copy read back and verified" />
+        <h3>Restore and check the copy</h3>
+        <p>It checks the image, writes it, then reads the disk back. A copy that doesn&rsquo;t match is reported as failed.</p>
+      </li>
+    </ol>
+    <p class="ult-more"><a href="/ultimate-usb/how-it-works">See how a repair goes, step by step</a></p>
+  </section>
+
+  <section class="wrap section-shell" aria-labelledby="who-title">
+    <div class="ult-who">
+      <div>
+        <div class="eyebrow">Who it&rsquo;s for</div>
+        <h2 id="who-title">People who fix other people&rsquo;s computers.</h2>
+        <p>Repair shops, in-house IT and field technicians usually carry a drawer of sticks, each with one tool on it. Ultimate USB puts the checks, the recovery tools and the imaging in one menu, sorted by the problem in front of you.</p>
+      </div>
+      <div class="surface">
+        <h3>Tested so far</h3>
+        <ul>
+          <li><strong>Drive health checks</strong> on NVMe drives.</li>
+          <li><strong>Offline Windows capture and restore</strong>, in a pilot. The restored system was checked on spare hardware.</li>
+          <li><strong>A self-test on a physical USB stick</strong> that looks for missing files and tools.</li>
+        </ul>
+        <p class="microcopy">Still in development. Independent validation is underway, and the demo uses simulated results.</p>
+      </div>
     </div>
   </section>
 
@@ -410,40 +273,25 @@ html.ult-preview-expanded,body.ult-preview-expanded{overflow:hidden!important}
   applyHash();
 })();
 </script>
-
-
 <script>
 (function(){
-"use strict";
-const folders=["Secure Boot & firmware","Deploy Windows","Windows won't start","Accounts & BitLocker","Rescue data & disks","Security & investigation","Hardware & drivers","Network & remote","Tools & this USB","Media library"], catalog=[[{"name":"Secure Boot","desc":"Check trust and firmware, or open the guided repair.","choices":[{"name":"Check","desc":"Choose the summary, full report or related checks.","choices":[{"name":"Trust report summary","desc":"Read certificate names and counts from the firmware.","out":"Firmware: UEFI\nSecure Boot: enabled\nTrust database: present\nReport: sample only","state":"Ready","words":""},{"name":"Show full detail","desc":"Open the certificate report with expiry and a boot verdict.","out":"Sample firmware trust report\nBoot state: UEFI\nReview: complete","state":"Ready","words":""},{"name":"Firmware information","desc":"See BIOS version, boot mode, Secure Boot state and TPM.","out":"Model: Example Workstation\nBIOS: sample 1.0\nUEFI: Yes\nTPM: Present\nSecure Boot: Enabled","state":"Ready","words":""}],"state":"Ready"},{"name":"Repair","desc":"Open the Secure Boot Repair Wizard.","out":"Guided repair preview. Review firmware state before making any changes. No real firmware access.","state":"Ready","words":""}],"state":"Ready"},{"name":"This USB's boot files","desc":"Check, switch or restore the toolkit USB boot files.","choices":[{"name":"Check / restore startup","desc":"Check the startup loader.","out":"Startup files: present\nExample integrity check: complete","state":"Ready","words":""},{"name":"Secure Boot Compatibility","desc":"Review the USB boot profile.","out":"Sample boot profile: UEFI","state":"Ready","words":""}],"state":"Ready"},{"name":"BIOS / UEFI update (model-matched)","desc":"Review the firmware update selection.","out":"Sample firmware selection. No firmware changes.","state":"Needs full Windows","words":""}],[{"name":"Windows 11 installation","desc":"Open the Windows installation workflow.","out":"Installation preview\nImage: Windows 11 (example)\nTarget: sample spare disk\nNo installation started","state":"Ready","words":""},{"name":"Windows 11 readiness check","desc":"Check hardware readiness for Windows 11.","out":"Processor: compatible sample\nTPM: present\nRAM: 16 GB\nUEFI: yes","state":"Ready","words":""},{"name":"Console service menu","desc":"Open the fleet console or go to Secure Boot service.","choices":[{"name":"Fleet / PXE","desc":"Review the deployment console.","out":"Example deployment menu. No network connection or deployment performed.","state":"Ready","words":""}],"state":"Ready"}],[{"name":"Windows won't start","desc":"Find the cause of a startup failure and choose a repair.","choices":[{"name":"Boot advisor","desc":"Check Windows and get a recommendation for the next repair.","out":"Boot advisor\nWindows installation: detected\nStartup check: review recommended\nNo changes made","state":"Ready","words":""},{"name":"Blue-screen analyzer","desc":"Read crash dumps and explain the stop code.","out":"Sample crash report\nStop code: example\nReview recommended","state":"Ready","words":""},{"name":"Repair Windows startup","desc":"Review startup repair options.","out":"Sample startup report\nWindows: detected\nNo repair executed","state":"Ready","words":""},{"name":"Undo a bad Windows update","desc":"Review offline maintenance options.","out":"Sample update review\nNo changes performed","state":"Ready","words":""}],"state":"Ready"}],[],[{"name":"Drive health","desc":"Choose a quick overview or a detailed drive check.","choices":[{"name":"Quick (all disks)","desc":"See an overview of SMART and reliability for all drives.","out":"Drive health (SMART)\nSample NVMe SSD   1 TB     Healthy\nTemperature: 36 °C\nAvailable spare: 100%\nMedia errors: 0","state":"Ready","words":""},{"name":"Deep (one disk)","desc":"Read vendor SMART data or run a short self-test.","out":"Detailed drive health\nSample NVMe 1 TB\nTemperature: 36 °C\nHealth: Good\nSelf-test: example result","state":"Ready","words":""}],"state":"Ready"},{"name":"Get files off","desc":"Choose a recovery tool for user files, a failing drive or a lost partition.","choices":[{"name":"Copy user files","desc":"Copy profiles from an offline Windows installation.","out":"Sample recovery selection\nExample files: 12\nNo files accessed","state":"Ready","words":""},{"name":"Image a failing drive","desc":"Review a resumable recovery image.","out":"Example recovery imaging preview","state":"Ready","words":""},{"name":"Recover deleted files","desc":"Review file recovery options.","out":"Example recovery listing","state":"Ready","words":""},{"name":"Find a lost partition","desc":"Inspect partition recovery options.","out":"Example disk layout","state":"Ready","words":""}],"state":"Ready"},{"name":"Copy or image a disk","desc":"Choose a whole-disk clone or recovery image.","choices":[{"name":"Clone a drive","desc":"Review the source and destination selections.","out":"Example drive clone setup\nSource: sample 512 GB\nDestination: sample spare drive\nNo copy performed","state":"Ready","words":""}],"state":"Ready"},{"name":"Recovery workspace","desc":"Open the recovery workspace.","out":"Sample recovery environment","state":"Ready","words":""},{"name":"WizTree","desc":"Review disk space usage.","out":"Sample disk usage: 350 GB used / 650 GB free","state":"Needs full Windows","words":""}],[{"name":"Scan event logs","desc":"Choose an engine for Windows event logs.","choices":[{"name":"Chainsaw","desc":"Review Windows event log detections.","out":"Example event review\nNo real logs collected","state":"Ready","words":""},{"name":"Hayabusa timeline","desc":"Review an event timeline.","out":"Sample timeline\n08:00 Startup\n08:03 Service initialized","state":"Ready","words":""}],"state":"Ready"},{"name":"Investigate","desc":"Review threats and endpoint health.","choices":[{"name":"Malware scan","desc":"Open Microsoft Safety Scanner in full Windows.","out":"Sample scan report\nNo real scan performed","state":"Needs full Windows","words":""}],"state":"Ready"},{"name":"Autoruns (startup entries)","desc":"Review startup entries.","out":"Sample startup inventory","state":"Needs full Windows","words":""}],[{"name":"This computer","desc":"See the system inventory, firmware and battery health.","choices":[{"name":"System summary","desc":"See CPU, memory, disks, networking and firmware.","out":"System summary\nCPU: Example 8-core\nMemory: 16 GB\nDisk: NVMe 1 TB\nFirmware: UEFI","state":"Ready","words":""},{"name":"Firmware","desc":"Review firmware information.","out":"Firmware: UEFI\nTPM: Present","state":"Ready","words":""},{"name":"Battery health","desc":"See battery capacity, charge and wear.","out":"Design capacity: 55 Wh\nFull charge capacity: 49 Wh\nEstimated health: 89%","state":"Ready","words":""}],"state":"Ready"},{"name":"Drivers","desc":"Load a driver now or add it to installed Windows. Find SDIO in Media library.","choices":[{"name":"Load now","desc":"Review matching hardware drivers.","out":"Sample driver match\nAdapter: example network device\nNo driver loaded","state":"Ready","words":""},{"name":"Add to installed Windows","desc":"Review an offline driver selection.","out":"Sample driver selection\nNo changes performed","state":"Ready","words":""}],"state":"Ready"},{"name":"HWiNFO (hardware & sensors)","desc":"Review hardware and sensors.","out":"Sample CPU temperature: 42 °C","state":"Needs full Windows","words":""},{"name":"Prime95 (CPU stress test)","desc":"Review the CPU stress-test entry.","out":"Sample test status","state":"Needs full Windows","words":""}],[{"name":"Network","desc":"Check connectivity, repair an adapter or connect to a deployment share.","choices":[{"name":"Status and diagnostics","desc":"Check adapter status, addresses, DNS and reachability.","out":"Network diagnostics\nAdapter: detected\nLink: Up\nAddress: assigned (sample)\nDNS: example","state":"Ready","words":""},{"name":"Adapter repair","desc":"Review missing adapters and matching drivers.","out":"Example adapter report\nNo network settings changed","state":"Ready","words":""}],"state":"Ready"},{"name":"PuTTY","desc":"Review the serial and network client entry.","out":"Sample entry","state":"Needs full Windows","words":""},{"name":"AnyDesk (remote support)","desc":"Review the remote support entry.","out":"Sample entry","state":"Needs full Windows","words":""}],[{"name":"Collect diagnostics","desc":"Review a summary of the device's hardware and environment.","out":"System inventory: sample\nStorage summary: sample\nNetwork summary: sample","state":"Ready","words":""},{"name":"Logs","desc":"Read saved toolkit logs.","choices":[{"name":"View logs","desc":"List and read recent logs or open the Logs folder.","out":"Example log\nStart: 08:00\nMedia check: recorded\nDiagnostics: recorded","state":"Ready","words":""}],"state":"Ready"},{"name":"Check this USB's files","desc":"Check the toolkit manifest and file integrity.","out":"Example integrity report\nRequired files: present\nNo files modified","state":"Ready","words":""},{"name":"File hash / verify","desc":"Review the file integrity tool.","out":"Sample file integrity result","state":"Ready","words":""},{"name":"Explorer++ (file manager)","desc":"Review the file manager entry.","out":"Example file view\nNo actual files accessed","state":"Ready","words":""},{"name":"Notepad++","desc":"Review the editor entry.","out":"Example text view","state":"Needs full Windows","words":""},{"name":"Process Explorer","desc":"Review the process inventory entry.","out":"Example process inventory","state":"Needs full Windows","words":""}],[{"name":"MemTest86 (bootable RAM test image)","desc":"Review the bootable memory-test media.","out":"Bootable memory diagnostics sample","state":"Library only","words":""},{"name":"Rufus (create bootable USB)","desc":"Review the bootable-media utility.","out":"Sample media library entry","state":"Library only","words":""},{"name":"SDIO (driver installer)","desc":"Review the driver installer package.","out":"Sample media library entry","state":"Library only","words":""}]], glyphs={"Ready":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABqElEQVR42q2TsWtTYRTFf/droDExEWKlqIMECkJFZ7FDVwehLm9oBJdgWjpU105f8x9olsJ7uAguTQcLDm6dKs4RC0Lh4aAOomA0L0mRdxzSJ7FDB+OZ7nfvPRfuOd+Fk5Bs0St3Mr3olUMyToP3cuPveqRKPVLltB4bLzSblt7xKpy7wiMH94Grx+X3KTz7/oHHL5uWZL1/BmSJoKVqvsSLYoUbP7/wOU15DeAct85e4GLvG53BD+621y3OOIZkbGKNS+STHG+mi1wfdFn/2id89dCGALefaPr8GRr5Mq1hj7eFX9wMPzFgE+H3RoLVIm2s7krLW1o7VtOCbU0F25qCkXjLW1pb3ZVqkTYA/J5ylil7L+IQR2GuzuWDNjb/DmV7ei93cA2bD9DhUz6Skjx/wByAw0xBSNkcVaXsN21EysjjcdMsVcq+OapBSBmzvy35FzgkazfoKiU2x4LXaOi431nsJWeOBaXE7QZdJPtPIk5go8NMHghXLBn2WDrq0ynN0popEtdC7dRC7cwUiUuztI76dIY9lsIVSzyAmSb+yhMfE5Oe828xphNlS7X0IwAAAABJRU5ErkJggg==","Needs full Windows":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB+0lEQVR42q2Tv2oUURTGv+/OnZldd2cTUGx1WRvdYBsiibEQbEWZ4J8HEFsbu80MiIU+hQgh7DQ+wgrBF5A0KYJNSkl2JNmdO/feY7EEE41B0dOeczg/fh8H+Mfi7xoiIIpUAQDSwpOQs+bUmcvDNCAhJfZelG4vIyEyTIM/IhABkYH7/buJlsmOIpse6CXbW18zAHkOfz5BkSrm8HRHL5NL8eXWxShx1g+Yw2f9lOcSyDoUMsjB5uKVRhxti/NDJ4CO1BNj3M1O+mkHAMkfFKcJ+ilJiIJ+1ZgLL0ysGhinBo12GInHaxKC4jSFOiVurXDjjeXFOOJjHFoJabshbdcfWmlGwYNyc+k21wp3UuivDpS8DQIqkNSKtVasVUCSAMA3ImDxM8Hx9XLz1sNOK1g5mjrjCNQOy7XDsgMwqZxJ2uHieLj0aO0EBWexrRNXR9G3pv0cx6o3rbyQUBCpZqoZC+AboWJl3JdE+T6271XIclEYrQbMc7/fMM/areDatHIVCRdrWm/8gjd+Ida0BNzUuKrd0t3SqefMc4/RakAAmAxXuqJkt9nSgJVZuAFRluYDAHQ60X04AQSAJiaHFqZCb/7p1q4GAAN7o9MM348PjFWcefGzwOcBYDw2745te4Gf62hd+/o6gF38l28UATFaDf5q885HR0K+A2gA4+xmemCTAAAAAElFTkSuQmCC","Library only":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACPElEQVR42qWT30uTYRTHP+d9Nm1LFEEhhBCEiIQgEG+6Mgr/g2VsayiKA/vxL7zbRbcRlYO9M5S1Rep/EEXphTd1EUQXEQgSLBFhTOdWvnvf08VcaikEncvD93ue85zzOXAkbFstUOHUUGlqDkOOmtNp8QFiczpqDGO+z0UAy+KL57FYnJJXf2rlaCKa0QET5lm4i5G9bTyF9QPRwNkeTK3CO6/G5IsZWW95xLbVSqfQsQX6zxjWgHOey72fDQrLSakARLLa1R4gboI8ATZ/eFxdHGfDTiG//xNskBdDr1tluDAps4MldmOOrsRyujJYYrcwKbNulWEx9AYb5I/NIDan1zt6eF0pcffljMxGbG3r7iNQFT4gSIfPULlEYzkt+7cyeqerj6fVbW4Up+RNswMlUS9T7zTM27ZaW+A7SakhPEJ46CSltgW+bavVaZivl6mrkgAIHHRywdvnm5OUmqqKiDQiS2qkwgNVgtNZXXCS4o7YajlJqcUc3UC4BGCdtvHlm+IpVERwy938zYY2c60CX00b56ezGk6lkBZMAoIe901nNWyC9GPx+bCAkA91E9rxmEinxY8sEbRttRREFSu8h2W/1UA6Lf6Ox0Som5DA80N8VSWe09XxorrRjA61Xos6+j3q6Faro2hGh8aL6sZzuoo2sW4NETdAwnisBTt4H8/pfVOlsK9ca4JEZ7ult007j9Vj0w00N/AvKH88EF05FeWTjikxp6O+YQyPywAYPlkei/kTjon/Pedfe5kkTaJHaEQAAAAASUVORK5CYII="};
-const $=id=>document.getElementById(id), shell=$("usb-demo"), workspace=$("uw-workspace"), screen=$("uw-tool-screen"), rows=$("uw-rows"), search=$("uw-search"), menu=$("uw-category-menu"), trigger=$("uw-category-trigger"), working=$("uw-working"), open=$("uw-open");
-document.body.append(shell); // Keep the simulated screen above the marketing page, outside its stacking contexts.
-let folder=0, selected=-1, shown=[], stack=[], current=null, originalFocus=null;
-const ready=x=>x.state==="Ready"||x.state==="Library only";
-const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-const all=catalog.flatMap((group,i)=>group.map(item=>({item,folder:i})));
-function textMatch(item,q){return [item.name,item.desc,item.words||"",...(item.choices||[]).flatMap(v=>[v.name,v.desc,...(v.choices||[]).map(x=>x.name)])].join(" ").toLowerCase().includes(q)}
-function menuToggle(on,focus=true){menu.hidden=!on;trigger.setAttribute("aria-expanded",String(on));if(on&&focus)menu.children[folder]?.focus();else if(!on&&focus)trigger.focus()}
-function setFolder(i,focus=true){folder=i;$("uw-category-label").textContent=folders[i];Array.from(menu.children).forEach((b,n)=>b.setAttribute("aria-selected",String(n===i)));search.value="";menuToggle(false,focus);populate()}
-folders.forEach((name,i)=>{const b=node("button","",name);b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected",String(i===0));b.addEventListener("click",()=>setFolder(i));b.addEventListener("keydown",e=>{if(["ArrowDown","ArrowUp","Home","End"].includes(e.key)){e.preventDefault();const j=e.key==="Home"?0:e.key==="End"?folders.length-1:(i+(e.key==="ArrowDown"?1:-1)+folders.length)%folders.length;menu.children[j].focus()}if(e.key==="Escape"){e.preventDefault();e.stopPropagation();menuToggle(false)}});menu.append(b)});
-trigger.addEventListener("click",()=>menuToggle(menu.hidden));trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();menuToggle(true)}});
-function select(i,focus=false){if(!shown[i])return;selected=i;const {item,folder:f}=shown[i];Array.from(rows.children).forEach((b,n)=>{b.setAttribute("aria-selected",String(n===i));b.tabIndex=n===i?0:-1});$("uw-detail-title").textContent=item.name;$("uw-detail").textContent=item.desc+"\n\nAvailability: "+item.state+"\nFolder: "+folders[f];open.disabled=!ready(item);open.textContent=ready(item)?"Open "+item.name:item.state;if(focus){rows.children[i].focus();rows.children[i].scrollIntoView({block:"nearest"})}}
-function populate(){const q=search.value.trim().toLowerCase();shown=(q?all.filter(x=>textMatch(x.item,q)):all.filter(x=>x.folder===folder)).filter(x=>!working.checked||ready(x.item));rows.replaceChildren();selected=-1;$("uw-detail-title").textContent=q?"Search results":folders[folder];$("uw-detail").textContent=shown.length?"Select an item to view its details.":folder===3&&!q?"This folder is not included in the public preview.":"No tools match the current selection.";open.disabled=true;open.textContent="Select an action";shown.forEach(({item},i)=>{const b=node("button","ucr-row");b.type="button";b.setAttribute("role","option");b.setAttribute("aria-selected","false");b.dataset.ready=String(ready(item));b.tabIndex=i===0?0:-1;const n=node("span"),im=node("img");im.alt="";im.src=glyphs[item.state]||glyphs.Ready;n.append(im,document.createTextNode(item.name));b.append(n,node("span","ucr-state",item.state));b.addEventListener("click",()=>select(i,true));b.addEventListener("dblclick",()=>launch());b.addEventListener("keydown",e=>{if(["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();select(Math.max(0,Math.min(shown.length-1,i+(e.key==="ArrowDown"?1:-1))),true)}else if(e.key==="Enter"){e.preventDefault();select(i);launch()}});rows.append(b)});if(shown.length)select(0)}
-search.addEventListener("input",populate);working.addEventListener("change",populate);
-function panel(item,push=true){if(push&&current)stack.push(current);current=item;menuToggle(false,false);workspace.hidden=true;screen.hidden=false;$("uw-tool-title").textContent=item.name;$("uw-back").textContent=stack.length?"Back":"Close";$("uw-page").hidden=!item.choices;$("uw-output").hidden=!!item.choices;if(item.choices){$("uw-page-desc").textContent=item.desc;const box=$("uw-choices");box.replaceChildren();item.choices.forEach(c=>{if(working.checked&&!ready(c))return;const b=node("button","ucr-choice");b.type="button";b.disabled=!ready(c);b.append(node("b","",c.name+(c.state!=="Ready"?" ("+c.state+")":"")),node("span","",c.desc));b.addEventListener("click",()=>panel(c));box.append(b)})}else{$("uw-output").textContent=item.out||"Sample workflow";}$("uw-back").focus()}
-function launch(){if(selected<0||!ready(shown[selected].item))return;stack=[];current=null;panel(shown[selected].item,false)}
-function back(){if(stack.length){panel(stack.pop(),false);return}screen.hidden=true;workspace.hidden=false;current=null;open.disabled?trigger.focus():open.focus()}
-$("uw-back").addEventListener("click",back);open.addEventListener("click",launch);
-$("uw-guide").addEventListener("click",()=>{stack=[];current=null;panel({name:"Toolkit quick guide",out:"Choose a task folder or use Search tools.\n\nSelect a tool to see its description and availability. Open a group to explore its choices.\n\nKeyboard: Ctrl+F search; Ctrl+1–9 / Ctrl+0 folders; Up/Down select; Enter open; F1 guide; Esc back.\n\nThis public session uses sample data."},false)});
-$("uw-about").addEventListener("click",()=>{stack=[];current=null;panel({name:"About ULTUSB",out:"ULTUSB Technician Tools\nSignal & Shield Solutions\n\nInteractive development preview\nSelected tools are represented with sample data."},false)});
-function toggle(on){shell.hidden=!on;$("uw-expand").setAttribute("aria-expanded",String(on));document.body.classList.toggle("ult-preview-expanded",on);document.documentElement.classList.toggle("ult-preview-expanded",on);if(on){originalFocus=document.activeElement;stack=[];current=null;screen.hidden=true;workspace.hidden=false;working.checked=false;setFolder(0,false);trigger.focus()}else{menuToggle(false,false);originalFocus?.focus()}}
-$("uw-expand").addEventListener("click",()=>toggle(true));$("uw-collapse").addEventListener("click",()=>toggle(false));
-shell.addEventListener("click",e=>{if(!menu.hidden&&!$("uw-category-group").contains(e.target))menuToggle(false,false)});
-shell.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();if(!screen.hidden)back();else if(!menu.hidden)menuToggle(false);else if(search.value){search.value="";populate();search.focus()}else toggle(false)}else if(e.ctrlKey&&e.key.toLowerCase()==="f"&&screen.hidden){e.preventDefault();search.focus()}else if(e.ctrlKey&&/^[0-9]$/.test(e.key)&&screen.hidden){e.preventDefault();setFolder(e.key==="0"?9:Number(e.key)-1)}else if(e.key==="F1"&&screen.hidden){e.preventDefault();$("uw-guide").click()}else if(e.key==="Tab"){const els=Array.from(shell.querySelectorAll("button:not(:disabled),input:not(:disabled)")).filter(x=>x.getClientRects().length&&x.tabIndex>=0);if(els.length&&((!e.shiftKey&&document.activeElement===els.at(-1))||(e.shiftKey&&document.activeElement===els[0]))){e.preventDefault();(e.shiftKey?els.at(-1):els[0]).focus()}}});
-populate();
+  var B="/ultimate-usb/",V="?v=2",ready,note=document.getElementById("demo-status");
+  function tag(n,a){return new Promise(function(ok,no){var e=document.createElement(n);for(var k in a)e[k]=a[k];e.onload=ok;e.onerror=no;document.head.append(e);});}
+  function load(){
+    if(!ready){ready=Promise.all([tag("link",{rel:"stylesheet",href:B+"demo.css"+V}),tag("script",{src:B+"demo.js"+V}),tag("script",{src:B+"demo-tools.js"+V}),tag("script",{src:B+"demo-windows.js"+V}),fetch(B+"demo-data.json"+V).then(function(r){if(!r.ok)throw r.status;return r.json();})]).then(function(r){return r[4];});ready.catch(function(){ready=null;});}
+    return ready;
+  }
+  function open(how){
+    note.textContent="Connecting\u2026";
+    load().then(function(d){note.textContent="";window.UltusbDemo.open(d,{tour:how==="tour",side:how==="windows"?"win":"pe"});},function(){note.textContent="The demo could not load. Check your connection and try again.";});
+  }
+  document.querySelectorAll("[data-demo-open]").forEach(function(b){
+    b.addEventListener("click",function(){open(b.dataset.demoOpen);});
+    b.addEventListener("pointerenter",load,{once:true});
+  });
+  if(location.hash==="#demo"){open("");}if(location.hash==="#demo-windows"){open("windows");}
 })();
 </script>
-
 <script src="/site.js?v=20261221qc"></script>
 </body>
 </html>
