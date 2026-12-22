@@ -67,7 +67,7 @@
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
       },
       body: payload.toString(),
-      signal: AbortSignal.timeout(15000)
+      signal: AbortSignal.timeout(90000)
     });
 
     if(!response.ok){
