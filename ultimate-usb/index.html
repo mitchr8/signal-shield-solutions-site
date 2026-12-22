@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>Ultimate USB | Signal &amp; Shield Solutions</title>
-<meta name="description" content="A portable technician toolkit for recovery, hardware diagnostics, disk imaging, and field maintenance." />
+<meta name="description" content="A USB workbench with NVMe health checks, offline imaging and restore, a no-write media preview, and USB self-test." />
 <link rel="canonical" href="https://signalshieldsolutions.com/ultimate-usb/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Ultimate USB | Signal &amp; Shield Solutions" />
@@ -17,6 +17,22 @@
 <meta name="color-scheme" content="dark light" />
 <link rel="stylesheet" href="/styles.css?v=20261009g" />
 <style>
+.ult-tagline{font-family:var(--font-heading);font-weight:800;font-size:clamp(1.35rem,3vw,2.1rem);line-height:1.18;color:#f4f7ff!important;margin:.55rem 0!important}
+.ult-feature-grid{margin-top:22px;gap:16px}
+.ult-feature-card{min-width:0;position:relative;overflow:hidden;padding:clamp(18px,2.6vw,30px)}
+.ult-feature-card strong{font-weight:700}
+.ult-feature-card .cluster-tag{margin-bottom:8px}
+.ult-feature-card h3{font-size:clamp(1.12rem,1.9vw,1.45rem);line-height:1.15}
+.ult-feature-card p{margin-bottom:0}
+.ult-feature-a{background:linear-gradient(150deg,rgba(45,114,210,.19),rgba(255,255,255,.025) 72%)}
+.ult-feature-b{background:linear-gradient(150deg,rgba(226,171,82,.13),rgba(255,255,255,.025) 72%)}
+.ult-feature-preview .cluster-tag{border-color:rgba(230,184,86,.48)}
+.ult-feature-path{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:.78rem;color:#cdd9ee}
+.ult-feature-path span{border:1px solid rgba(183,208,246,.23);border-radius:8px;padding:.25rem .48rem}
+.ult-feature-path b{color:#e8bc60;font-weight:600}
+.ult-evidence{margin-top:20px;padding:15px 18px}
+.ult-evidence p{margin:0}
+.ult-see{margin-top:.8rem}
 #request-information,#preorder-interest{display:block}
 #usb-quantity-field[hidden]{display:none}
 .ult-diagram{display:block;width:100%;height:auto;max-width:580px;margin:auto}
@@ -66,11 +82,13 @@
       <div class="hero-copy">
         <span class="hero-kicker">Portable technician toolkit</span>
         <h1 id="product-title" class="hero-title">Ultimate USB</h1>
-        <p>Check hardware, run recovery tools, and prepare devices for deployment from one portable toolkit. For technicians working at the bench or in the field.</p>
+        <p class="ult-tagline">A recovery bench in your pocket.</p>
+        <p>Check an NVMe drive, capture and restore a system image, or get your recovery media ready before you touch the target disk.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#request-information" data-usb-request="information">Request information</a>
           <a class="btn secondary" href="#preorder-interest" data-usb-request="preorder">Express preorder interest</a>
         </div>
+        <p class="ult-see"><a class="text-link" href="#features">See what’s inside</a></p>
       </div>
       <div class="hero-visual">
         <figure class="hero-art ult-art">
@@ -154,26 +172,50 @@
     </div>
   </section>
 
-  <section class="wrap section-shell" aria-labelledby="work-title">
+  <section class="wrap section-shell section-anchor" id="features" aria-labelledby="work-title">
     <div class="section-head">
-      <div class="eyebrow">The toolkit</div>
-      <h2 id="work-title">Diagnose, recover, and deploy.</h2>
+      <div class="eyebrow">What&rsquo;s inside</div>
+      <h2 id="work-title">More than a boot drive.</h2>
+      <p>Find out what you&rsquo;re working with, then choose the right job: check the drive, recover the system, or prepare it to go back into service.</p>
     </div>
-    <div class="process-grid">
-      <article class="surface service-cluster">
-        <h3>Check the hardware</h3>
-        <p>Identify storage, memory, and other hardware before choosing a repair or imaging workflow.</p>
+    <div class="process-grid ult-feature-grid">
+      <article class="surface service-cluster ult-feature-card ult-feature-a">
+        <span class="cluster-tag">Diagnose</span>
+        <h3>Drive health at a glance</h3>
+        <p>Read NVMe SMART health indicators before you commit to imaging a drive.</p>
+        <div class="ult-feature-path"><span>Detect drive</span><b aria-hidden="true">→</b><span>Check health</span></div>
       </article>
-      <article class="surface service-cluster">
-        <h3>Boot into recovery</h3>
-        <p>Start a recovery environment when the installed system won&rsquo;t boot, then diagnose and service the device.</p>
+      <article class="surface service-cluster ult-feature-card ult-feature-b">
+        <span class="cluster-tag">Recover</span>
+        <h3>Capture and restore offline</h3>
+        <p>Capture a Windows system image and restore it to a separate drive. In an offline pilot, the restored system was checked on spare hardware.</p>
+        <div class="ult-feature-path"><span>Capture</span><b aria-hidden="true">→</b><span>Restore</span><b aria-hidden="true">→</b><span>Check</span></div>
       </article>
-      <article class="surface service-cluster">
-        <h3>Image and deploy</h3>
-        <p>Prepare deployment media and apply your organization&rsquo;s approved images.</p>
+      <article class="surface service-cluster ult-feature-card ult-feature-a">
+        <span class="cluster-tag">Prepare</span>
+        <h3>Preview before you write</h3>
+        <p>Run a dry check of the selected USB and source files without changing the destination.</p>
+        <div class="ult-feature-path"><span>Check target</span><b aria-hidden="true">→</b><span>Check source</span></div>
+      </article>
+      <article class="surface service-cluster ult-feature-card">
+        <span class="cluster-tag">Boot</span>
+        <h3>A dedicated recovery workspace</h3>
+        <p>Start a recovery environment when the installed system won&rsquo;t boot, with inspection, recovery, and imaging tools in one menu.</p>
+      </article>
+      <article class="surface service-cluster ult-feature-card">
+        <span class="cluster-tag">Verify</span>
+        <h3>Self-test before field use</h3>
+        <p>Check the finished USB for missing files or tools, then review the build log and verification results before handing it to another technician.</p>
+      </article>
+      <article class="surface service-cluster ult-feature-card ult-feature-b ult-feature-preview">
+        <span class="cluster-tag">In development</span>
+        <h3>Match drivers to the hardware</h3>
+        <p>Prepare the right manufacturer-sourced drivers for a model ahead of time, so they&rsquo;re available on the bench.</p>
       </article>
     </div>
-    <p class="ult-note"><strong>Current status:</strong> In development. Windows recovery media passed a physical USB self-test; independent testing is next.</p>
+    <div class="surface ult-evidence">
+      <p><strong>Tested so far:</strong> NVMe health checks, an offline Windows capture-and-restore pilot, and a physical USB self-test. Independent validation is still underway.</p>
+    </div>
   </section>
 
   <section class="wrap section-shell section-anchor" id="contact" aria-labelledby="interest-title">
