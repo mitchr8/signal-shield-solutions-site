@@ -66,14 +66,19 @@
         "Accept": "application/json",
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
       },
-      body: payload.toString()
+      body: payload.toString(),
+      signal: AbortSignal.timeout(15000)
     });
 
     if(!response.ok){
       throw new Error("send failed");
     }
 
-    return response.json().catch(() => ({}));
+    const result = await response.json().catch(() => ({}));
+    if(String(result.success) !== "true"){
+      throw new Error("not accepted");
+    }
+    return result;
   }
 
   function prettifyFieldName(name){
