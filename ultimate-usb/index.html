@@ -102,6 +102,28 @@ body.ult-preview-expanded{overflow:hidden}
 .uw-category-trigger:focus-visible,.uw-category-option:focus-visible{outline:2px solid #e7bb61;outline-offset:-2px}
 @media(max-width:700px){.ult-win[data-full="true"]{inset:0;max-width:none;width:100%;height:100dvh;border-radius:0;border:0;margin:0;overflow:auto}.ult-win[data-full="true"] .ult-win-main{min-height:0;display:grid;grid-template-columns:1fr;flex:0 0 auto;padding:0 12px 15px}.ult-win-header{padding:14px 12px}.ult-win-main{gap:16px}.ult-win-left{grid-template-rows:42px auto}.ult-win-right{grid-template-rows:auto minmax(86px,auto) 48px auto}.ult-win-detail{min-height:86px}.ult-win-row{font-size:13px}.ult-win-titlebar{padding:8px 12px}.ult-win-status{margin-top:auto}.ult-win-close{min-width:42px;min-height:33px}.ult-win-list{min-height:160px}.ult-win-header h3{font-size:23px}}
 
+
+/* A single simulated remote screen, not a stack of floating windows. */
+.ult-win[data-full="true"]{position:fixed;inset:0;z-index:100000;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:#060d17;overflow:auto;display:flex;flex-direction:column}
+#uw-workspace[hidden],#uw-tool-screen[hidden]{display:none!important}
+#uw-workspace{min-height:100%;display:flex;flex-direction:column}
+.ult-win[data-full="true"] .ult-win-main{flex:1;min-height:0;grid-template-columns:minmax(230px,38%) minmax(0,1fr);padding:0 clamp(18px,2.2vw,36px) 18px}
+.ult-win-header{padding:19px clamp(18px,2.2vw,36px) 20px;min-height:0}
+.ult-win-header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ult-win-header .ult-win-close{background:transparent;color:#b7c9e1;border:1px solid #3a5474;padding:8px 12px;border-radius:5px;font:600 13px "Segoe UI",Arial,sans-serif}
+.ult-win-right{grid-template-rows:45px minmax(220px,1fr) 50px auto}
+.ult-win-status{margin-top:auto}
+html.ult-preview-expanded,body.ult-preview-expanded{overflow:hidden!important}
+.uw-tool-screen{display:flex;flex-direction:column;flex:1;min-height:100%;background:#060d17}
+.uw-tool-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px clamp(18px,2.2vw,36px);border-bottom:1px solid #28415a}
+.uw-tool-top h3{margin:0;font:700 clamp(1.3rem,2.6vw,1.8rem)/1.2 "Segoe UI",Arial,sans-serif;color:#eef5ff}
+.uw-tool-back{background:#10233c;color:#e2edff;border:1px solid #527aaa;border-radius:5px;padding:9px 14px;cursor:pointer;font:600 14px "Segoe UI",Arial,sans-serif}
+.uw-tool-content{flex:1;padding:20px clamp(18px,2.2vw,36px);display:flex;flex-direction:column;min-height:60vh}
+.uw-tool-output{font:14px/1.65 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dcecff;background:#0b1626;padding:18px;border:1px solid #253c56;border-radius:4px;flex:1;margin:0}
+.uw-tool-status{margin-top:auto;padding:12px 22px;background:#0b1626;border-top:1px solid #28415a;color:#b1c2d7;font-size:12px}
+.uw-tool-back:focus-visible{outline:2px solid #e7bb61;outline-offset:3px}
+@media(max-width:700px){.ult-win[data-full="true"] .ult-win-main{grid-template-columns:1fr;min-height:0;flex:0 0 auto;padding:0 12px 16px}.ult-win-header{padding:14px 12px}.ult-win-header-actions{gap:6px}.ult-win-header .ult-win-close{padding:7px 9px}.ult-win-right{grid-template-rows:auto minmax(95px,auto) 48px auto}.uw-tool-top{padding:14px 12px}.uw-tool-content{padding:12px}.uw-tool-output{font-size:12px;padding:12px}.ult-win-status{margin-top:auto}}
+
 .ult-diagram{display:block;width:100%;height:auto;max-width:580px;margin:auto}
 .ult-art{display:grid;place-items:center;min-height:0;padding:clamp(2rem,6vw,5rem) clamp(.75rem,3vw,2rem)}
 .ult-art .hero-caption{max-width:38ch;text-align:center;margin:.8rem auto 0;color:var(--muted)}
@@ -244,8 +266,8 @@ body.ult-preview-expanded{overflow:hidden}
     <div class="ult-demo-top"><div class="section-head"><div class="eyebrow">Explore the toolkit</div><h2 id="usb-demo-title">Try the launcher.</h2><p>Choose a category, select a tool and open an example result.</p></div><span class="ult-demo-label">Recreated from a first-boot test · simulated data</span></div>
     <div class="ult-win-launchbar"><div><strong>Explore the workspace</strong><p class="microcopy">Open the launcher in its own interactive window.</p></div><button type="button" class="btn primary" id="uw-expand" aria-expanded="false">Launch interactive preview</button></div>
     <div class="ult-win" id="usb-demo" data-full="false" aria-label="Ultimate USB launcher preview" hidden>
-      <div class="ult-win-titlebar"><span>IT Recovery &amp; Deployment Toolkit – Preview</span><button type="button" class="ult-win-close" id="uw-collapse" aria-label="Close large preview" hidden>×</button></div>
-      <div class="ult-win-header"><div><h3>IT RECOVERY TOOLKIT</h3><div class="ult-win-env">Windows PE &nbsp;|&nbsp; Edition: Preview &nbsp;|&nbsp; VIRTUAL TEST MEDIA &nbsp;|&nbsp; Choose an action</div></div><button type="button" class="ult-win-guide" id="uw-guide">Quick guide</button></div>
+      <div id="uw-workspace">
+      <div class="ult-win-header"><div><h3>IT RECOVERY TOOLKIT</h3><div class="ult-win-env">Windows PE &nbsp;|&nbsp; Edition: Preview &nbsp;|&nbsp; VIRTUAL TEST MEDIA &nbsp;|&nbsp; Choose an action</div></div><div class="ult-win-header-actions"><button type="button" class="ult-win-guide" id="uw-guide">Quick guide</button><button type="button" class="ult-win-close" id="uw-collapse" hidden>Exit preview</button></div></div>
       <div class="ult-win-main">
         <div class="ult-win-left">
           <div class="uw-category-group" id="uw-category-group">
@@ -264,9 +286,14 @@ body.ult-preview-expanded{overflow:hidden}
         <div class="ult-win-right"><h4 id="uw-detail-title">Choose a tool</h4><div class="ult-win-detail" id="uw-detail">Select an item to see its purpose and example availability.</div><button type="button" class="ult-win-open" id="uw-open" disabled>Select an action</button><div class="ult-win-note">KEYBOARD: Ctrl+1..5 category &nbsp;|&nbsp; Up/Down select &nbsp;|&nbsp; Enter open<br />Tab / Shift+Tab move focus &nbsp;|&nbsp; F1 guide &nbsp;|&nbsp; Esc closes guide<br />Web preview – no real device operations.</div></div>
       </div>
       <div class="ult-win-status"><span id="uw-status" aria-live="polite">Ready. Select a preview tool.</span><div class="ult-win-power" aria-label="Illustrative power controls"><button type="button" disabled>Restart PC</button><button type="button" disabled>Shut down PC</button></div></div>
+      </div>
+      <section class="uw-tool-screen" id="uw-tool-screen" aria-labelledby="uw-tool-title" hidden>
+        <div class="uw-tool-top"><h3 id="uw-tool-title">Ultimate USB</h3><button type="button" class="uw-tool-back" id="uw-back">← Return to toolkit</button></div>
+        <div class="uw-tool-content"><pre class="uw-tool-output" id="uw-output"></pre></div>
+        <div class="uw-tool-status">Preview session · fictional device data</div>
+      </section>
     </div>
     <p class="ult-win-demofoot">Recreated from an actual boot-test screen. This public preview shows selected tools with simulated output.</p>
-    <dialog class="ult-win-dialog" id="uw-dialog" aria-labelledby="uw-dialog-title"><div class="ult-win-dialog-header"><h4 id="uw-dialog-title">Example result</h4><button type="button" class="ult-win-modal-close" id="uw-close">Close ×</button></div><div class="ult-win-output" id="uw-output"></div></dialog>
   </section>
 
   <section class="wrap section-shell section-anchor" id="features" aria-labelledby="work-title">
@@ -447,7 +474,7 @@ body.ult-preview-expanded{overflow:hidden}
 (function(){
  var by=function(id){return document.getElementById(id);},cat=by("uw-category"),list=by("uw-rows");if(!cat||!list)return;
  var data={"Diagnostics":[["Collect diagnostics","Review a summary of the device's hardware and environment.","System inventory: collected\nStorage summary: collected\nNetwork summary: collected"],["Drive health (SMART)","Review drive health indicators.","NVMe SMART sample\nTemperature: 36 C\nAvailable spare: 100%\nMedia errors: 0"],["Network diagnostics","Review adapter, connection and address information.","Adapter: detected\nLink: up\nAddress: assigned"],["Battery health","Review battery condition information.","Design capacity: 55 Wh\nFull charge capacity: 49 Wh"],["Windows 11 readiness check","Review hardware readiness for a Windows installation.","Firmware mode: UEFI\nMemory: 16 GB\nStorage: 1 TB"],["View toolkit logs","Read example diagnostic and preparation reports.","EXAMPLE LOG SUMMARY\nSource check: recorded\nMedia check: recorded"]],"Recovery":[["Recovery workspace","Open the recovery environment.","Recovery tools available in this demonstration."],["Rescue user files (copy off)","Prepare to preserve files on an authorized system.","Sample files reviewed: 12\nExample export: complete"],["Repair Windows startup","Inspect an authorized startup recovery workflow.","EXAMPLE STARTUP REPORT\nSystem: sample\nStatus: review recommended"],["Undo a bad Windows update","Review an offline maintenance option.","EXAMPLE MAINTENANCE REPORT\nNo operating system changes performed."]],"Deployment":[["Windows 11 installation","Launch an authorized Windows installation workflow.","Example destination: spare disk\nExample image: selected"],["Secure Boot guidance","Review supported boot-readiness guidance.","EXAMPLE READOUT\nFirmware review: available\nNo firmware settings changed."]],"Utilities":[["Browse all tools...","Browse technician utilities.","Illustrative subset only."],["Explorer++ (file manager)","View the file-management entry in the launcher.","EXAMPLE FILE VIEW\nNo device files accessed."]],"Media library":[["Bootable RAM test image","Review the bootable media library.","Sample memory diagnostics image."]]};
- var selected=-1,dialog=by("uw-dialog"),open=by("uw-open"),status=by("uw-status");
+ var selected=-1,workspace=by("uw-workspace"),tool=by("uw-tool-screen"),open=by("uw-open"),status=by("uw-status");
  function choose(i,focus){
   var rows=Array.from(list.children);if(!rows[i])return;selected=i;
   rows.forEach(function(b,j){b.setAttribute("aria-selected",String(j===i));b.tabIndex=j===i?0:-1;});
@@ -457,9 +484,7 @@ body.ult-preview-expanded{overflow:hidden}
  }
  function launch(){
   if(selected<0)return;var item=data[cat.value][selected];
-  by("uw-dialog-title").textContent=item[0]+" – sample result";
-  by("uw-output").textContent="EXAMPLE OUTPUT\n\n"+item[2]+"\n\nSimulated output. No action ran on this device.";
-  dialog.showModal();status.textContent="Opened "+item[0]+".";
+  showTool(item[0],"EXAMPLE OUTPUT\n\n"+item[2]);status.textContent="Opened "+item[0]+".";
  }
  function populate(){
   selected=-1;list.replaceChildren();open.disabled=true;open.textContent="Select an action";by("uw-detail-title").textContent="Choose a tool";by("uw-detail").textContent="Select an item to see its purpose and example availability.";status.textContent="Ready. Select a preview tool.";
@@ -473,8 +498,10 @@ body.ult-preview-expanded{overflow:hidden}
   if(list.children.length){choose(0,false);}
  }
  cat.addEventListener("change",populate);open.addEventListener("click",launch);
- by("uw-guide").addEventListener("click",function(){by("uw-dialog-title").textContent="Toolkit quick guide";by("uw-output").textContent="Choose a category. Select a sample tool. Open its fictional output.\n\nThis recreation follows the current launcher layout; no programs are run here.";dialog.showModal();});
- by("uw-close").addEventListener("click",function(){dialog.close();});dialog.addEventListener("close",function(){status.textContent="Returned to the toolkit.";});
+ function showTool(title,output){menuOpen(false,false);by("uw-tool-title").textContent=title;by("uw-output").textContent=output;workspace.hidden=true;tool.hidden=false;by("uw-back").focus();}
+ function returnToToolkit(){tool.hidden=true;workspace.hidden=false;status.textContent="Returned to the toolkit.";if(!open.disabled){open.focus();}else{trigger.focus();}}
+ by("uw-guide").addEventListener("click",function(){showTool("Toolkit quick guide","Choose a category. Select a sample tool. Open its fictional output.\n\nUse Return to toolkit to go back.");});
+ by("uw-back").addEventListener("click",returnToToolkit);
  var shell=by("usb-demo"),expand=by("uw-expand"),collapse=by("uw-collapse");
  var trigger=by("uw-category-trigger"),menu=by("uw-category-menu"),group=by("uw-category-group");
  var choices=Array.from(menu.querySelectorAll("[data-category]"));
@@ -501,16 +528,16 @@ body.ult-preview-expanded{overflow:hidden}
  shell.addEventListener("click",function(e){if(!menu.hidden&&!group.contains(e.target))menuOpen(false,false);});
  function full(on){
    shell.hidden=!on;shell.dataset.full=String(on);collapse.hidden=!on;
-   expand.setAttribute("aria-expanded",String(on));document.body.classList.toggle("ult-preview-expanded",on);
-   if(on){shell.setAttribute("role","dialog");shell.setAttribute("aria-modal","true");trigger.focus();}
+   expand.setAttribute("aria-expanded",String(on));document.body.classList.toggle("ult-preview-expanded",on);document.documentElement.classList.toggle("ult-preview-expanded",on);
+   if(on){tool.hidden=true;workspace.hidden=false;shell.setAttribute("role","dialog");shell.setAttribute("aria-modal","true");trigger.focus();}
    else{menuOpen(false,false);shell.removeAttribute("role");shell.removeAttribute("aria-modal");expand.focus();}
  }
  expand.addEventListener("click",function(){full(true);});collapse.addEventListener("click",function(){full(false);});
  shell.addEventListener("keydown",function(e){
-   if(e.key==="Escape"&&!dialog.open&&shell.dataset.full==="true"){e.preventDefault();if(!menu.hidden)menuOpen(false,true);else full(false);}
-   if(e.ctrlKey&&/^[1-5]$/.test(e.key)){e.preventDefault();chooseCategory(choices[Number(e.key)-1].dataset.category);}
-   if(e.key==="F1"){e.preventDefault();by("uw-guide").click();}
-   if(e.key==="Tab"&&shell.dataset.full==="true"&&!dialog.open){
+   if(e.key==="Escape"&&shell.dataset.full==="true"){e.preventDefault();if(!tool.hidden){returnToToolkit();return;}if(!menu.hidden)menuOpen(false,true);else full(false);}
+   if(tool.hidden&&e.ctrlKey&&/^[1-5]$/.test(e.key)){e.preventDefault();chooseCategory(choices[Number(e.key)-1].dataset.category);}
+   if(tool.hidden&&e.key==="F1"){e.preventDefault();by("uw-guide").click();}
+   if(e.key==="Tab"&&shell.dataset.full==="true"){
      var active=Array.from(shell.querySelectorAll("button:not([disabled])")).filter(function(x){return x.getClientRects().length&&x.tabIndex>=0;});
      if(active.length&&((e.shiftKey&&document.activeElement===active[0])||(!e.shiftKey&&document.activeElement===active[active.length-1]))){e.preventDefault();(e.shiftKey?active[active.length-1]:active[0]).focus();}
    }
