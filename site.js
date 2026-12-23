@@ -59,15 +59,15 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   }
 
-  async function submitFormSubmit(payload){
-    const response = await fetch("https://formsubmit.co/ajax/support@signalshieldsolutions.com", {
+  async function sendRequest(payload){
+    const response = await fetch("/requests/submit", {
       method: "POST",
       headers: {
         "Accept": "application/json",
         "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
       },
       body: payload.toString(),
-      signal: AbortSignal.timeout(90000)
+      signal: AbortSignal.timeout(20000)
     });
 
     if(!response.ok){
@@ -134,6 +134,13 @@
       }
       form.dataset.ajaxBound = "true";
 
+      const trap = document.createElement("input");
+      trap.name = "_hp";
+      trap.tabIndex = -1;
+      trap.autocomplete = "off";
+      trap.hidden = true;
+      form.appendChild(trap);
+
       const submitButton = form.querySelector("button[type='submit'], input[type='submit']");
       if(!submitButton){
         return;
@@ -183,7 +190,7 @@
         setFormResponse(responseNode, "pending", "Sending your message now.");
 
         try{
-          await submitFormSubmit(payload);
+          await sendRequest(payload);
           form.reset();
           setFormResponse(responseNode, "success", "Thanks. Your message is on the way.");
         }catch(error){
@@ -336,7 +343,7 @@
       });
 
       try{
-        await submitFormSubmit(payload);
+        await sendRequest(payload);
         addMessage("bot", "Thanks, " + state.data.name + ". Your message is on the way, and we will reply at " + state.data.email + ".");
         state.step = "done";
         setChoices([{ label: "Start a new chat", value: "__reset__" }]);
