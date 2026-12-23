@@ -41,7 +41,9 @@
 #contact .eyebrow{color:#425166}
 .ult-more{margin:24px 0 0}.ult-more a{color:var(--text);text-underline-offset:4px}
 .ult-demo-err{color:#ffd28a;min-height:1.4em}
-@media(max-width:760px){.ult-who{grid-template-columns:minmax(0,1fr)}}
+.ult-keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.ult-keep>div:last-child{display:grid;gap:18px}
+.ult-keep h3{margin:0 0 .7rem}.ult-keep p{margin:0;color:var(--muted);line-height:1.6}
+@media(max-width:760px){.ult-who,.ult-keep{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="page-home page-ultimate-usb">
@@ -142,6 +144,29 @@
           <li><strong>A self-test on a physical USB stick</strong> that looks for missing files and tools.</li>
         </ul>
         <p class="microcopy">Still in development. Independent validation is underway, and the demo uses simulated results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section-shell section-anchor" id="activation-privacy" aria-labelledby="keep-title">
+    <div class="section-head">
+      <div class="eyebrow">Ultimate USB</div>
+      <h2 id="keep-title">Activation and privacy</h2>
+    </div>
+    <div class="ult-keep">
+      <div class="surface">
+        <h3>What we keep</h3>
+        <p>For each toolkit we keep its license record: who it was issued to, the organization, a contact, the edition, its dates, and whether it was renewed or turned off. We write that record when we issue the toolkit. It does not come from your computer. When a toolkit checks in, we also keep the time of its first check-in, the time of its latest one, and how many there have been. We do not store your network address, and we never receive your computer&rsquo;s name, your user name, your files or what you ran.</p>
+      </div>
+      <div>
+        <div class="surface">
+          <h3>Activation</h3>
+          <p>You activate the toolkit by agreeing to its terms. If it is activated through our website, we check its license and send back a signed answer. We do not keep a log of activations.</p>
+        </div>
+        <div class="surface">
+          <h3>Activating again</h3>
+          <p>A toolkit with a valid license can be activated again at any time, at no charge. There is no limit. You will be asked to agree again if the toolkit is rebuilt, if its license is renewed on the drive, if its activation record is deleted, if website activation becomes required, or if these terms change. A toolkit whose license has expired or was turned off cannot be activated. Ask us for a renewal.</p>
+        </div>
       </div>
     </div>
   </section>
