@@ -23,7 +23,7 @@ async function readBody(request){
 }
 
 // The sender is the one the live-print signup mail already uses, read from its Brevo template.
-async function brevo(env, path, init = {}){
+export async function brevo(env, path, init = {}){
   const response = await fetch('https://api.brevo.com/v3/smtp/' + path,
     {...init, headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'}, signal:AbortSignal.timeout(12000)});
   if(!response.ok) throw new Error('mail service refused');
