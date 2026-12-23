@@ -80,7 +80,7 @@
   }
   function problem(text, base){
     if(!text.trim()) return "Type a name first.";
-    if(!base) return "Use letters and numbers, like highdesertplumbing.";
+    if(!base) return "Use letters and numbers, like drywashplumbing.";
     if(base.length < 3) return "Use at least 3 letters or numbers.";
     if(base.length > 63) return "That name is too long for a web address. Try a shorter one.";
     if(base.slice(2, 4) === "--") return "A web address can't have two dashes there. Try it without them.";

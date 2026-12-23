@@ -167,13 +167,13 @@ function draw(how) {
   if (how === "page") sc.scrollTop = 0;
   if (how) enter();
   watch(); if (S.page === "contact" && S.act === "order") tally();
-  $("demo-url").textContent = slug() + ".com";
+  $("demo-url").textContent = slug() + ".com"; $("demo-tag").hidden = !!S.name.trim();
   if (S.old) drawOld();
 }
 function enter() { if (S.move && site.animate) site.animate([{ opacity: .15, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); }
 var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { root: sc, threshold: .12 }) : null;
 function watch() { if (io) io.disconnect(); [].forEach.call(site.querySelectorAll(".rv"), function (e) { if (io && S.move) io.observe(e); else e.classList.add("in"); }); }
-function sync() { [["name", name()], ["town", town()], ["label", T.label]].forEach(function (r) { [].forEach.call(root.querySelectorAll('[data-n="' + r[0] + '"]'), function (e) { e.textContent = r[1]; }); }); $("demo-url").textContent = slug() + ".com"; box.setAttribute("aria-label", "Sample website for " + name()); }
+function sync() { [["name", name()], ["town", town()], ["label", T.label]].forEach(function (r) { [].forEach.call(root.querySelectorAll('[data-n="' + r[0] + '"]'), function (e) { e.textContent = r[1]; }); }); $("demo-url").textContent = slug() + ".com"; $("demo-tag").hidden = !!S.name.trim(); box.setAttribute("aria-label", "Sample website for " + name()); }
 function tally() { var x = total(), e = site.querySelector("[data-tot]"); if (e) e.textContent = x.text; T.sv.forEach(function (v, i) { var o = site.querySelector('[data-q="' + i + '"]'); if (o) o.textContent = cart[i] || 0; }); }
 function go(p) { S.page = p; shut(); draw("page"); }
 function row(i) { S.pick = i; go("services"); var r = site.querySelector('[data-row="' + i + '"]'); if (r) sc.scrollTop = Math.max(0, r.offsetTop - 90); }
