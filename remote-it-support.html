@@ -42,6 +42,33 @@
   ]
 }
 </script>
+<style>
+.pp{--rule:1px solid var(--line)}
+.pp a:not(.btn){color:var(--text);text-underline-offset:4px}
+.pp :is(a,button,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,76px) 0}
+.pp h1{margin:0;font-family:var(--font-heading);font-size:clamp(2.5rem,4.8vw,4.3rem);line-height:1.03;letter-spacing:-.04em;text-wrap:balance}
+.pp h2{margin:0 0 .9rem;font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.pp h3{margin:0 0 .5rem;font-size:1.12rem}
+.pp p,.pp li{line-height:1.6}.pp p{color:var(--muted);margin:.9rem 0 0}.pp .contact-panel p{color:var(--ink-soft)}.pp .contact-panel a{color:var(--brand-strong)}.pp-hero>div>p{font-size:1.1rem}
+.pp section.wrap{padding:clamp(34px,5vw,60px) 0;border-top:var(--rule)}.pp section.wrap.pp-hero{border:0}
+.pp section#contact{border:0}
+.pp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.pp ul.pp-l{margin:0;padding-left:1.1em;display:grid;gap:.5em;color:var(--muted)}.pp ul.pp-l b{color:var(--text)}
+.pp-t{width:100%;border-collapse:collapse}.pp-t th,.pp-t td{text-align:left;vertical-align:top;padding:15px 16px 15px 0;border-top:var(--rule);line-height:1.5}.pp-t tr:first-child>*{border-top:0}
+.pp-t th{font-weight:700;width:30%}.pp-t td:nth-child(2){white-space:nowrap;font-weight:700;color:#f0cf7a}.pp-t td:last-child{color:var(--muted)}
+.pp-panel{background:#0c1727;border:1px solid #3d5f94;border-radius:18px;padding:clamp(18px,2.4vw,28px);min-width:0}
+.pp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.pp-pick button{min-height:50px;padding:9px 13px;border:1px solid #35496a;border-radius:10px;background:#111f34;color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.pp-pick button:hover{border-color:#7fa9e2}.pp-pick button[aria-pressed=true]{background:#1f4f8b;border-color:#8fb8ee}
+.pp-a{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px 14px;margin:0 0 20px}.pp-a dt{color:var(--muted)}.pp-a dd{margin:0;line-height:1.5}
+@media(min-width:900px){.pp-a{min-height:13.4em;align-content:start}}
+.pp .btn{cursor:pointer;font-family:inherit}
+@media(max-width:860px){.pp-hero,.pp-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pp-a{grid-template-columns:1fr;gap:2px}.pp-a dd{margin-bottom:10px}.pp-t tr{display:block;border-top:var(--rule);padding:12px 0}.pp-t tr>*,.pp-t th{display:block;width:auto;border:0;padding:2px 0}.pp-t td:nth-child(2){white-space:normal}}
+.rs-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}.rs-tabs button{min-height:46px;border:1px solid #35496a;border-radius:9px;background:#111f34;color:var(--text);font:inherit;font-weight:600;font-size:.94rem;cursor:pointer;padding:6px}.rs-tabs button[aria-pressed=true]{background:#1f4f8b;border-color:#8fb8ee}
+.rs-pc{background:linear-gradient(135deg,#16406f,#0d2340);border-radius:12px;border:1px solid #58708f;min-height:236px;display:grid;place-items:center;padding:20px}.rs-w{background:#f6f8fb;color:#17202e;border-radius:10px;padding:18px 20px;width:min(100%,340px);min-height:136px}.pp .rs-w p{color:#17202e;margin:6px 0 0;font-size:1.05rem}.rs-w small{font-weight:700;color:#3b4a60;font-size:.86rem}.rs-w div{display:flex;gap:8px;margin-top:14px}.rs-w button{min-height:40px;border-radius:7px;border:1px solid #52647e;background:#fff;color:#17202e;font:inherit;font-weight:700;padding:0 18px;cursor:pointer}.rs-w button:first-child{background:#1f4f8b;border-color:#1f4f8b;color:#fff}.rs-w div[hidden]{display:none}
+#rs-n{min-height:3.2em}@media(max-width:560px){.rs-tabs{grid-template-columns:1fr 1fr}}</style>
 </head>
 <body class="page-local">
 <header class="top" id="topBar">
@@ -75,213 +102,63 @@
   </div>
 </header>
 
-<main>
-  <section class="hero-band">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-kicker">Remote IT support</div>
-        <h1 class="hero-title">Remote IT support for your business, wherever you are.</h1>
-        <p>Veteran-owned remote IT support and help desk for small businesses anywhere in the country. We connect over secure remote tools to fix problems fast, keep systems monitored and updated, and handle the security and backups, with no travel fees. Based in Apple Valley, with on-site visits across the High Desert.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#contact">Get remote support</a>
-          <a class="btn secondary" href="#how">How it works</a>
-        </div>
-        <div class="hero-process" aria-label="How it works">
-          <span><strong>1</strong>Tell us what is happening</span>
-          <span><strong>2</strong>We connect securely and fix it</span>
-          <span><strong>3</strong>We keep it monitored going forward</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-art" data-tilt>
-          <span class="hero-ribbon">Serving the US</span>
-          <span class="hero-ring hero-ring-a"></span>
-          <span class="hero-ring hero-ring-b"></span>
-          <span class="hero-ring hero-ring-c"></span>
-          <div class="coverage-board">
-            <div class="coverage-grid">
-              <div class="coverage-chip">
-                <span>Fast</span>
-                <strong>Most issues fixed remotely the same day, with no waiting for a truck</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Anywhere</span>
-                <strong>Support for small businesses across the country, not just locally</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Secure</span>
-                <strong>Permission-based, encrypted remote access you see and approve</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Ongoing</span>
-                <strong>Flat monthly plans that keep systems monitored, updated, and backed up</strong>
-              </div>
-            </div>
-            <p class="coverage-note">No travel fees, no waiting days for a visit. Most small business IT problems get solved the moment we connect.</p>
-          </div>
-        </div>
-      </div>
+<main class="pp" id="main">
+  <section class="wrap pp-hero">
+    <div>
+      <h1>Fixed while you watch.</h1>
+      <p>Remote IT support for small businesses anywhere in the country. You approve the connection, see the work on your own screen, and access ends when the job is done.</p>
+      <div class="hero-actions"><a class="btn primary" href="#contact">Get remote support</a><a class="btn secondary" href="tel:+14423906785">Call (442) 390-6785</a></div>
+      <p>$85 an hour, billed to the half hour. No travel fee.</p>
+    </div>
+    <div class="pp-panel">
+      <h2 style="font-size:1.35rem;margin:0 0 14px" id="rs-t">What a session looks like</h2>
+      <div class="rs-tabs" role="group" aria-labelledby="rs-t"><button type="button" aria-pressed="false">1. You ask</button><button type="button" aria-pressed="true">2. You allow it</button><button type="button" aria-pressed="false">3. You watch</button><button type="button" aria-pressed="false">4. It ends</button></div>
+      <div class="rs-pc"><div class="rs-w"><small id="rs-h">Request</small><p id="rs-p">Your technician wants to connect. Allow?</p><div id="rs-b"><button type="button">Allow</button><button type="button">Don&rsquo;t allow</button></div></div></div>
+      <p id="rs-n" aria-live="polite">Nothing happens until you say yes. If you’re not expecting us, say no.</p>
     </div>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="signal-rail reveal">
-      <div>
-        <span>Where we help</span>
-        <strong>Small businesses anywhere in the United States</strong>
-      </div>
-      <div>
-        <span>On-site option</span>
-        <strong>Apple Valley and the High Desert, when hands-on is needed</strong>
-      </div>
-      <div>
-        <span>Veteran-owned</span>
-        <strong>Straightforward help and a military discount for those who served</strong>
-      </div>
+  <section class="wrap">
+    <div class="pp-2">
+      <div><h2>What we can fix from here</h2><ul class="pp-l"><li>Slow computers, software and email problems</li><li>Printers, connections and network settings</li><li>Microsoft 365, new hires, and closing accounts when people leave</li><li>Updates, multi-factor sign-in and backups</li></ul></div>
+      <div><h2>What needs hands</h2><p>A dead drive, new wiring or a camera on a wall. In the High Desert <a href="/local-it">we come to you</a>. Farther away, we guide someone at your place through it or help arrange a local visit.</p></div>
     </div>
   </section>
 
-  <section class="wrap section-shell section-anchor" id="what">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">What we handle remotely</div>
-        <h2>Most small business IT does not need someone on-site.</h2>
-        <p>The majority of what a small business needs from IT can be done over a secure remote connection: fixing the computer that is acting up, sorting out email, keeping everything updated and protected, and making sure backups are actually running. We do the work; you get back to business.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Fix</span>
-          <strong>Slow computers, software and email problems, printers, and connectivity, solved remotely.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Protect</span>
-          <strong>Updates, security, multi-factor logins, and tested backups kept current.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Watch</span>
-          <strong>Monitoring that catches the small issues before they become downtime.</strong>
-        </div>
-      </aside>
-    </div>
-
-    <div class="support-grid">
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Help desk</span>
-        <h3>A real person to call when something breaks.</h3>
-        <ul class="feature-list">
-          <li>Remote troubleshooting for computers, software, and email</li>
-          <li>Printer, device, and connectivity fixes over a secure connection</li>
-          <li>Priority response for plan customers</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Monitoring and maintenance</span>
-        <h3>Problems caught before you notice them.</h3>
-        <ul class="feature-list">
-          <li>Managed updates, security, and health checks</li>
-          <li>Early warnings on the issues that usually cause downtime</li>
-          <li>Regular maintenance so systems stay reliable</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Security and backups</span>
-        <h3>Protected data and locked-down accounts.</h3>
-        <ul class="feature-list">
-          <li>Multi-factor authentication and password hygiene</li>
-          <li>Current security protection on every device</li>
-          <li>Automatic backups with restores that are actually tested</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Accounts and setup</span>
-        <h3>Email, users, and tools handled remotely.</h3>
-        <ul class="feature-list">
-          <li>Microsoft 365 and email setup, plus new-hire onboarding</li>
-          <li>User accounts, permissions, and offboarding when staff leave</li>
-          <li>Clear documentation so your team knows how things work</li>
-        </ul>
-      </article>
-    </div>
+  <section class="wrap section-anchor" id="cost">
+    <h2>One fix, or every month</h2>
+    <table class="pp-t"><tbody><tr><th scope="row">One-off help</th><td>$85 an hour</td><td>Billed to the half hour, for businesses and homes anywhere.</td></tr><tr><th scope="row">Essentials plan</th><td>$75 a user</td><td>Per month. Monitoring, updates, security basics, help desk and backups.</td></tr><tr><th scope="row">Business plan</th><td>$110 a user</td><td>Per month. Adds priority response, email management and security hardening.</td></tr><tr><th scope="row">Priority plan</th><td>$150 a user</td><td>Per month. Fastest response, deeper security and on-site visits.</td></tr><tr><th scope="row">A few computers, no staff</th><td>$35 a device</td><td>Per month. Monitoring, updates and security for each machine.</td></tr></tbody></table>
+    <p>Plans are month to month with a $250 monthly minimum. <a href="/pricing">All prices</a></p>
   </section>
 
-  <section class="wrap section-shell section-anchor" id="how">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">How it works</div>
-        <h2>Secure, simple, and no travel fee.</h2>
-        <p>Remote support is faster and cheaper than waiting for a visit, and it is secure. You approve the connection, you can watch the work happen, and access ends when the job is done. Ongoing plans use monitored, encrypted access so we can keep things healthy in the background.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>You reach out</span>
-          <strong>Describe the issue by form, email, or your support plan's priority line.</strong>
-        </div>
-        <div class="surface-row">
-          <span>We connect securely</span>
-          <strong>Permission-based remote access that you see and approve, then fix the problem.</strong>
-        </div>
-        <div class="surface-row">
-          <span>We keep it healthy</span>
-          <strong>On a plan, monitoring and maintenance keep it from breaking again.</strong>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="wrap section-shell">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">Local option</div>
-        <h2>Hands-on when it is needed.</h2>
-        <p>Some things need a person at the machine: a dead drive, a new network to wire, a camera to mount. For clients in Apple Valley and the High Desert, we come on-site. For clients farther out, we guide you or your on-site person through it, or help coordinate a hands-on option.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Remote first</span>
-          <strong>Most issues never need a visit, which keeps things fast and affordable.</strong>
-        </div>
-        <div class="surface-row">
-          <span>On-site locally</span>
-          <strong>Full <a href="/local-it">on-site IT service</a> across the High Desert when hands-on is required.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Bundled</span>
-          <strong>Pairs with <a href="/security-cameras">security</a> and <a href="/web-design">website</a> work under one shop.</strong>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="wrap section-shell">
-    <div class="section-head reveal" style="margin-bottom:24px">
-      <div class="eyebrow">FAQ</div>
+  <section class="wrap">
+    <div class="section-head" style="margin-bottom:24px">
+      
       <h2>Questions about remote IT support.</h2>
     </div>
     <div class="faq-grid">
-      <details class="reveal" open>
+      <details  open>
         <summary>What can you fix remotely?</summary>
         <p>Most day-to-day IT issues: slow or misbehaving computers, software and email problems, updates and security, user accounts, printers, and network settings. We connect over secure remote tools, so most fixes happen without anyone coming out.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Do you support businesses outside the High Desert?</summary>
         <p>Yes. Remote IT support and managed IT are available for small businesses anywhere in the United States. We are based in Apple Valley, California, and offer on-site visits across the High Desert as well.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Is remote support secure?</summary>
         <p>Yes. We use secure, permission-based remote tools, so you see and approve the connection, and access ends when the work is done. Ongoing plans use monitored, encrypted access.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>How does pricing work?</summary>
         <p>One-off remote help can be handled per issue, and ongoing support is a flat monthly plan scaled to your number of devices and users. Plans are quoted to your setup before any work begins.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>What if a problem cannot be fixed remotely?</summary>
         <p>Some hardware issues need hands on the machine. For High Desert clients we come on-site, and for clients farther out we walk you or your on-site person through it, or coordinate a local hands-on option.</p>
       </details>
     </div>
   </section>
-
   <section class="wrap section-shell section-anchor" id="contact">
     <div class="contact-panel reveal">
       <div class="contact-layout">
@@ -416,5 +293,8 @@ window.CHAT_CONFIG = {
 };
 </script>
 <script src="site.js"></script>
+<script>(function(){function fill(sel,opt,box,text){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value||m.value===m.dataset.auto){m.value=text;m.dataset.auto=text;}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}var S=[["1. You ask", "You", "Outlook won’t open since this morning.", "Tell us what’s wrong by phone, form or email. We tell you whether it can be fixed remotely."], ["2. You allow it", "Request", "Your technician wants to connect. Allow?", "Nothing happens until you say yes. If you’re not expecting us, say no."], ["3. You watch", "Connected", "Repairing the Outlook profile…", "You see everything we do on your own screen."], ["4. It ends", "Session closed", "Fixed. Access has ended.", "When the work is done, so is our access. Monthly plans add encrypted monitoring in the background."]],$=function(i){return document.getElementById(i);},b=[].slice.call(document.querySelectorAll(".rs-tabs button")),a=$("rs-b").children;
+function show(i){b.forEach(function(x,j){x.setAttribute("aria-pressed",String(i===j));});$("rs-h").textContent=S[i][1];$("rs-p").textContent=S[i][2];$("rs-n").textContent=S[i][3];$("rs-b").hidden=i!==1;}
+b.forEach(function(x,i){x.onclick=function(){show(i);};});a[0].onclick=function(){show(2);b[2].focus();};a[1].onclick=function(){$("rs-p").textContent="Connection refused. Nobody got in.";$("rs-n").textContent="That’s all it takes. We can’t connect without your yes.";};})();</script>
 </body>
 </html>

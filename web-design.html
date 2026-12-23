@@ -39,10 +39,46 @@
     {"@type": "Question", "name": "Will my site work well on phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every site is built mobile-first, since most local customers will find you on a phone. It stays fast and easy to read on any screen."}},
     {"@type": "Question", "name": "Can you use my own domain and set up business email?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can register or connect your domain and set up professional email at your own domain, so you look established and keep your branding consistent."}},
     {"@type": "Question", "name": "Can you update the site after it launches?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We offer ongoing updates and care so your hours, photos, services, and offers stay current without you having to touch code."}},
-    {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "It is quoted by scope. A clean starter site for a local business is affordable, and larger sites with more pages or features are quoted before we begin so there are no surprises."}}
+    {"@type": "Question", "name": "How much does a website cost?", "acceptedAnswer": {"@type": "Answer", "text": "Starter sites begin at $900, business sites at $1,800, and sites with email or a store at $2,800. We quote the exact price before any work begins."}}
   ]
 }
 </script>
+<style>
+.pp{--rule:1px solid var(--line)}
+.pp a:not(.btn){color:var(--text);text-underline-offset:4px}
+.pp :is(a,button,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,76px) 0}
+.pp h1{margin:0;font-family:var(--font-heading);font-size:clamp(2.5rem,4.8vw,4.3rem);line-height:1.03;letter-spacing:-.04em;text-wrap:balance}
+.pp h2{margin:0 0 .9rem;font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.pp h3{margin:0 0 .5rem;font-size:1.12rem}
+.pp p,.pp li{line-height:1.6}.pp p{color:var(--muted);margin:.9rem 0 0}.pp .contact-panel p{color:var(--ink-soft)}.pp .contact-panel a{color:var(--brand-strong)}.pp-hero>div>p{font-size:1.1rem}
+.pp section.wrap{padding:clamp(34px,5vw,60px) 0;border-top:var(--rule)}.pp section.wrap.pp-hero{border:0}
+.pp section#contact{border:0}
+.pp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.pp ul.pp-l{margin:0;padding-left:1.1em;display:grid;gap:.5em;color:var(--muted)}.pp ul.pp-l b{color:var(--text)}
+.pp-t{width:100%;border-collapse:collapse}.pp-t th,.pp-t td{text-align:left;vertical-align:top;padding:15px 16px 15px 0;border-top:var(--rule);line-height:1.5}.pp-t tr:first-child>*{border-top:0}
+.pp-t th{font-weight:700;width:30%}.pp-t td:nth-child(2){white-space:nowrap;font-weight:700;color:#f0cf7a}.pp-t td:last-child{color:var(--muted)}
+.pp-panel{background:#0c1727;border:1px solid #3d5f94;border-radius:18px;padding:clamp(18px,2.4vw,28px);min-width:0}
+.pp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.pp-pick button{min-height:50px;padding:9px 13px;border:1px solid #35496a;border-radius:10px;background:#111f34;color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.pp-pick button:hover{border-color:#7fa9e2}.pp-pick button[aria-pressed=true]{background:#1f4f8b;border-color:#8fb8ee}
+.pp-a{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px 14px;margin:0 0 20px}.pp-a dt{color:var(--muted)}.pp-a dd{margin:0;line-height:1.5}
+@media(min-width:900px){.pp-a{min-height:13.4em;align-content:start}}
+.pp .btn{cursor:pointer;font-family:inherit}
+@media(max-width:860px){.pp-hero,.pp-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pp-a{grid-template-columns:1fr;gap:2px}.pp-a dd{margin-bottom:10px}.pp-t tr{display:block;border-top:var(--rule);padding:12px 0}.pp-t tr>*,.pp-t th{display:block;width:auto;border:0;padding:2px 0}.pp-t td:nth-child(2){white-space:normal}}
+.mk-wrap{position:relative;padding:0 0 34px;--c:#17497d}
+.mk{background:#fff;color:#17202e;overflow:hidden;font-size:13px}.mk.dt{border-radius:12px;border:1px solid #58708f;margin-right:44px}
+.mk-n{display:flex;gap:14px;align-items:center;padding:12px 18px}.mk-n b{margin-right:auto;font-size:1.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk-n i{font-style:normal;color:#4a5668}
+.mk-h{background:var(--c);color:#fff;padding:38px 90px 42px 18px;display:grid;gap:12px;justify-items:start;transition:background .25s}.mk-h strong{font:700 2.5em/1.05 var(--font-heading);letter-spacing:-.03em;min-height:2.1em;display:flex;align-items:end}.mk-h span{line-height:1.45;min-height:2.9em}.mk-h em{font-style:normal;font-weight:700;background:#fff;color:#17202e;border-radius:6px;padding:9px 15px}
+.mk-s{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 130px 20px 18px}.mk-s span{border-top:3px solid var(--c);padding-top:8px;font-weight:700}
+.mk.ph{position:absolute;right:0;bottom:0;width:152px;border:6px solid #1b2638;border-radius:22px;font-size:9.5px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.ph .mk-n{padding:9px 10px}.ph .mk-n i{display:none}.ph .mk-h{padding:20px 10px 18px}.ph .mk-h strong{font-size:2em}.ph .mk-s{grid-template-columns:1fr;padding:10px;gap:8px}
+.mk-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.mk-f label{font-weight:600;font-size:.95rem;display:grid;gap:6px;min-width:0}.mk-f :is(input,select){width:100%;min-height:46px;border:1px solid #58708f;border-radius:9px;background:#fff;color:#17202e;font:inherit;padding:0 12px}
+.mk-c{display:flex;gap:8px;align-items:center;margin:0 0 16px;border:0;padding:0}.mk-c legend{float:left;font-weight:600;font-size:.95rem;padding:0;margin-right:8px}.mk-c label{position:relative;width:32px;height:32px}.mk-c input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mk-c span{display:block;width:32px;height:32px;border-radius:50%;border:2px solid #8b9bb3;pointer-events:none}.mk-c input:checked+span{border-color:#fff;box-shadow:0 0 0 3px #4d87d0}.mk-c input:focus-visible+span{outline:3px solid var(--accent);outline-offset:4px}
+.mk-go{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}.mk-go p{margin:0;font-size:.92rem;flex:1 1 180px}
+@media(max-width:560px){.mk-f{grid-template-columns:1fr}.mk.dt{margin-right:20px;font-size:11px}.mk.dt .mk-n i{display:none}.mk.dt .mk-h{padding-right:112px}.mk.dt .mk-h strong{font-size:2em}.mk.ph{width:124px;font-size:8px}.mk.dt .mk-s{grid-template-columns:1fr;padding-right:120px}}
+@media(prefers-reduced-motion:reduce){.mk-h{transition:none}}
+</style>
 </head>
 <body class="page-local">
 <header class="top" id="topBar">
@@ -76,220 +112,77 @@
   </div>
 </header>
 
-<main>
-  <section class="hero-band">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-kicker">Websites &amp; web presence</div>
-        <h1 class="hero-title">Websites that make your business look as good as it is.</h1>
-        <p>Veteran-owned website design for small businesses. Clean, fast, and easy to find on a phone, with your own domain and professional email, built and looked after for you. We are based in Apple Valley and the High Desert, and because website work is done remotely, we build and maintain sites for clients anywhere. The site you are on right now is an example of what we build.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#contact">Start your site</a>
-          <a class="btn secondary" href="#included">What is included</a>
-        </div>
-        <div class="hero-process" aria-label="How it works">
-          <span><strong>1</strong>Tell us about your business</span>
-          <span><strong>2</strong>We design, build, and connect it</span>
-          <span><strong>3</strong>You go live and we keep it current</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-art" data-tilt>
-          <span class="hero-ribbon">Apple Valley centered</span>
-          <span class="hero-ring hero-ring-a"></span>
-          <span class="hero-ring hero-ring-b"></span>
-          <span class="hero-ring hero-ring-c"></span>
-          <div class="coverage-board">
-            <div class="coverage-grid">
-              <div class="coverage-chip">
-                <span>Look</span>
-                <strong>A clean, modern design that fits your business, not a template everyone else uses</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Found</span>
-                <strong>Built to load fast and show up when locals search for what you do</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Yours</span>
-                <strong>Your own domain and professional email at that domain</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Handled</span>
-                <strong>We build it and keep it updated so you can run your business</strong>
-              </div>
-            </div>
-            <p class="coverage-note">A good small-business site is simple: it looks professional, loads fast, works on phones, and makes it easy for a customer to call, message, or find you.</p>
-          </div>
-        </div>
-      </div>
+<main class="pp" id="main">
+  <section class="wrap pp-hero">
+    <div>
+      <h1>See your site before you call.</h1>
+      <p>Type your business name and pick what you do. This is the kind of simple, fast site we build for small businesses: easy to read on a phone, with one obvious way to reach you.</p>
+      <div class="hero-actions"><a class="btn primary" href="#contact">Get a quote</a><a class="btn secondary" href="#cost">See prices</a></div>
+      <p>You keep your domain and your website. We&rsquo;re in Apple Valley and build for clients anywhere.</p>
+    </div>
+    <div class="pp-panel">
+      <div class="mk-f"><label>Business name<input id="mk-name" maxlength="28" placeholder="High Desert Plumbing" autocomplete="organization"></label><label>What you do<select id="mk-kind"><option>Plumber</option><option>Landscaper</option><option>Restaurant</option><option>Auto shop</option><option>Salon</option><option>Something else</option></select></label></div>
+      <fieldset class="mk-c"><legend>Color</legend><label><input type="radio" name="mk-color" value="#17497d" aria-label="Blue" checked><span style="background:#17497d"></span></label><label><input type="radio" name="mk-color" value="#2c5b34" aria-label="Green"><span style="background:#2c5b34"></span></label><label><input type="radio" name="mk-color" value="#8a2f23" aria-label="Brick"><span style="background:#8a2f23"></span></label><label><input type="radio" name="mk-color" value="#6d3463" aria-label="Plum"><span style="background:#6d3463"></span></label><label><input type="radio" name="mk-color" value="#3a4250" aria-label="Slate"><span style="background:#3a4250"></span></label></fieldset>
+      <div class="mk-wrap" id="mk" role="img" aria-label="Sample website for High Desert Plumbing, shown on a computer and a phone"><div class="mk dt"><div class="mk-n"><b data-m="name">High Desert Plumbing</b><i>Services</i><i>About</i><i>Contact</i></div><div class="mk-h"><strong data-m="0">Leak? We’ll be there.</strong><span data-m="1">Repairs, water heaters and drains, done right the first time.</span><em data-m="3">Call now</em></div><div class="mk-s"><span data-s="0">Leaks and repairs</span><span data-s="1">Water heaters</span><span data-s="2">Drain cleaning</span></div></div><div class="mk ph"><div class="mk-n"><b data-m="name">High Desert Plumbing</b><i>Services</i><i>About</i><i>Contact</i></div><div class="mk-h"><strong data-m="0">Leak? We’ll be there.</strong><span data-m="1">Repairs, water heaters and drains, done right the first time.</span><em data-m="3">Call now</em></div><div class="mk-s"><span data-s="0">Leaks and repairs</span><span data-s="1">Water heaters</span><span data-s="2">Drain cleaning</span></div></div></div>
+      <div class="mk-go"><button type="button" class="btn primary" id="mk-send">Start from this</button><p>A quick sample, not a finished design. Yours gets your photos, your words and its own layout.</p></div>
     </div>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="signal-rail reveal">
-      <div>
-        <span>Who it is for</span>
-        <strong>Trades, shops, restaurants, and service businesses, local or remote</strong>
-      </div>
-      <div>
-        <span>What you get</span>
-        <strong>A modern site, your domain, and business email, done for you</strong>
-      </div>
-      <div>
-        <span>Veteran-owned</span>
-        <strong>Straightforward work and a military discount for those who served</strong>
-      </div>
+  <section class="wrap section-anchor" id="included">
+    <div class="pp-2">
+      <div><h2>What we take care of</h2><p>You tell us about the business. We do the technical parts, and you work directly with the person building it.</p></div>
+      <ul class="pp-l">
+        <li><b>The site:</b> home, services, about and contact, built for phones first</li>
+        <li><b>Your name:</b> your own domain, and email at that domain if you want it</li>
+        <li><b>Being found:</b> local details, service areas and your Google Business Profile</li>
+        <li><b>After launch:</b> hours, photos and offers updated when they change</li>
+      </ul>
     </div>
   </section>
 
-  <section class="wrap section-shell section-anchor" id="included">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">What is included</div>
-        <h2>A complete web presence, not just a pretty page.</h2>
-        <p>Most small businesses do not need a huge, complicated website. They need a clean site that loads fast, works on phones, and makes it easy for a customer to reach them. That is exactly what we build, and we handle the technical parts so you do not have to.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Designed</span>
-          <strong>A clean, professional look built around your business and what you want customers to do.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Connected</span>
-          <strong>Your own domain, professional email at that domain, and contact forms that reach you.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Maintained</span>
-          <strong>Ongoing updates so hours, photos, services, and offers stay current over time.</strong>
-        </div>
-      </aside>
-    </div>
-
-    <div class="support-grid">
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Design &amp; build</span>
-        <h3>A site that looks the part.</h3>
-        <ul class="feature-list">
-          <li>Clean, modern design built around your business, not a cookie-cutter template</li>
-          <li>Mobile-first, so it looks right on the phones most customers use</li>
-          <li>The pages you actually need: home, services, about, and contact</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Domain &amp; email</span>
-        <h3>Look established and professional.</h3>
-        <ul class="feature-list">
-          <li>Register or connect your own domain name</li>
-          <li>Professional email at your domain instead of a generic address</li>
-          <li>Everything pointed and configured correctly behind the scenes</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Get found</span>
-        <h3>Show up when locals search.</h3>
-        <ul class="feature-list">
-          <li>Fast loading and clean structure that search engines like</li>
-          <li>Local details and service areas set up so nearby customers find you</li>
-          <li>Google Business Profile and maps pointed at your new site</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Care &amp; updates</span>
-        <h3>It stays current after launch.</h3>
-        <ul class="feature-list">
-          <li>Update hours, photos, services, and offers whenever they change</li>
-          <li>Small tweaks and additions handled for you</li>
-          <li>Hosting and the technical upkeep kept off your plate</li>
-        </ul>
-      </article>
-    </div>
+  <section class="wrap section-anchor" id="cost">
+    <h2>What it costs</h2>
+    <table class="pp-t"><tbody><tr><th scope="row">Starter site</th><td>From $900</td><td>Up to 5 pages, a contact form and your own domain connected.</td></tr><tr><th scope="row">Business site</th><td>From $1,800</td><td>Up to about 10 pages, local search setup and your Google profile pointed at it.</td></tr><tr><th scope="row">Site plus email or store</th><td>From $2,800</td><td>Everything above, email at your domain, and a simple online store if you need one.</td></tr><tr><th scope="row">Care plan</th><td>$39 to $59 a month</td><td>Hosting, updates and small edits.</td></tr></tbody></table>
+    <p>We quote the exact price before any work begins. Military discount on every service. <a href="/pricing">All prices</a></p>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">Why work with us</div>
-        <h2>A real person who answers, wherever you are.</h2>
-        <p>You work directly with the person building your site, not a call center or an overseas queue. Website work is done remotely, so we serve clients anywhere, and local High Desert businesses can also meet in person. Either way, we can bundle your website with the rest of your tech: business email, security cameras, and IT support all handled by the same shop.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>One shop</span>
-          <strong>Website, business email, and <a href="/local-it">IT support</a> under one roof.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Straight talk</span>
-          <strong>Plain-English guidance and honest pricing, with no jargon and no upsell.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Proof</span>
-          <strong>This very site is an example of the kind of work you can expect.</strong>
-        </div>
-      </aside>
-    </div>
+  <section class="wrap">
+    <h2>How it goes</h2>
+    <table class="pp-t"><tbody><tr><th scope="row">You tell us</th><td>Your part</td><td>What you do, who you serve and what you want customers to do.</td></tr><tr><th scope="row">We build it</th><td>Our part</td><td>Pages, domain, email and contact form.</td></tr><tr><th scope="row">It goes live</th><td>Together</td><td>We point your Google listing at it and keep it up to date.</td></tr></tbody></table>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="section-head reveal" style="margin-bottom:24px">
-      <div class="eyebrow">How it works</div>
-      <h2>A simple path from idea to live site.</h2>
-    </div>
-    <div class="process-grid">
-      <article class="surface reveal">
-        <div class="process-step" data-step="1">
-          <strong>Tell us about your business</strong>
-          <p>What you do, who you serve, and what you want customers to do when they land on the site.</p>
-        </div>
-      </article>
-      <article class="surface reveal">
-        <div class="process-step" data-step="2">
-          <strong>We design and build it</strong>
-          <p>We put together a clean site, connect your domain and business email, and set up contact forms and local details.</p>
-        </div>
-      </article>
-      <article class="surface reveal">
-        <div class="process-step" data-step="3">
-          <strong>You launch and we maintain it</strong>
-          <p>We take it live, point your Google listing at it, and keep it updated as your business changes.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap section-shell">
-    <div class="section-head reveal" style="margin-bottom:24px">
-      <div class="eyebrow">FAQ</div>
+  <section class="wrap">
+    <div class="section-head" style="margin-bottom:24px">
+      
       <h2>Common questions about a new website.</h2>
     </div>
     <div class="faq-grid">
-      <details class="reveal" open>
+      <details  open>
         <summary>Do I need to know anything technical?</summary>
         <p>No. We handle the whole build for you: the design, the pages, the domain, and the business email. You tell us about your business and what you want customers to do, and we take it from there.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Do you only build websites for local businesses?</summary>
         <p>No. Website design is done remotely, so we build and maintain sites for clients anywhere in the country. We are based in Apple Valley and the High Desert, and local clients can also meet in person if they prefer.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Will my site work well on phones?</summary>
         <p>Yes. Every site is built mobile-first, since most local customers will find you on a phone. It stays fast and easy to read on any screen.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Can you use my own domain and set up business email?</summary>
         <p>Yes. We can register or connect your domain and set up professional email at your own domain, so you look established and keep your branding consistent.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Can you update the site after it launches?</summary>
         <p>Yes. We offer ongoing updates and care so your hours, photos, services, and offers stay current without you having to touch anything.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>How much does a website cost?</summary>
-        <p>It is quoted by scope. A clean starter site for a local business is affordable, and larger sites with more pages or features are quoted before we begin so there are no surprises.</p>
+        <p>Starter sites begin at $900, business sites at $1,800, and sites with email or a store at $2,800. We quote the exact price before any work begins.</p>
       </details>
     </div>
   </section>
-
   <section class="wrap section-shell section-anchor" id="contact">
     <div class="contact-panel reveal">
       <div class="contact-layout">
@@ -423,5 +316,10 @@ window.CHAT_CONFIG = {
 };
 </script>
 <script src="site.js"></script>
+<script>(function(){function fill(sel,opt,box,text){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value||m.value===m.dataset.auto){m.value=text;m.dataset.auto=text;}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}var K={"Plumber": ["Leak? We’ll be there.", "Repairs, water heaters and drains, done right the first time.", ["Leaks and repairs", "Water heaters", "Drain cleaning"], "Call now", "#17497d"], "Landscaper": ["A yard that handles the desert.", "Design, irrigation and upkeep that suits the climate.", ["Desert landscaping", "Irrigation", "Monthly upkeep"], "Get an estimate", "#2c5b34"], "Restaurant": ["Dinner’s on.", "See the menu, check the hours, book a table.", ["Menu", "Hours and map", "Catering"], "Book a table", "#8a2f23"], "Auto shop": ["Back on the road, no runaround.", "Honest diagnosis and a price before we start.", ["Brakes", "Diagnostics", "Oil and tires"], "Book a repair", "#3a4250"], "Salon": ["Your chair is ready.", "Cuts, color and styling by appointment.", ["Cuts", "Color", "Bridal"], "Book online", "#6d3463"], "Something else": ["What you do, in one clear line.", "Then the reason to choose you, and an easy way to reach you.", ["Service one", "Service two", "Service three"], "Contact us", "#17497d"]},$=function(i){return document.getElementById(i);},m=$("mk"),nm=$("mk-name"),kd=$("mk-kind"),rs=[].slice.call(document.querySelectorAll("[name=mk-color]"));
+function all(q,t){[].forEach.call(m.querySelectorAll(q),function(e){e.textContent=t;});}
+function draw(){var k=K[kd.value],n=nm.value.trim()||(kd.value==="Plumber"?"High Desert Plumbing":"Your Business");all("[data-m=name]",n);[0,1,3].forEach(function(i){all('[data-m="'+i+'"]',k[i]);});k[2].forEach(function(t,i){all('[data-s="'+i+'"]',t);});m.style.setProperty("--c",rs.filter(function(r){return r.checked;})[0].value);m.setAttribute("aria-label","Sample website for "+n+", shown on a computer and a phone");}
+nm.oninput=draw;rs.forEach(function(r){r.onchange=draw;});kd.onchange=function(){rs.forEach(function(r){r.checked=r.value===K[kd.value][4];});draw();};draw();
+$("mk-send").onclick=function(){var c=rs.filter(function(r){return r.checked;})[0].getAttribute("aria-label").toLowerCase();if(nm.value.trim())$("web-business").value=nm.value.trim();fill("web-scope","New website","web-message","I tried the sample site"+(kd.value==="Something else"?"":" for a "+kd.value.toLowerCase())+" in "+c+". ");};})();</script>
 </body>
 </html>

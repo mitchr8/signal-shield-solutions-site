@@ -31,6 +31,31 @@
   ]
 }
 </script>
+<style>
+.pp{--rule:1px solid var(--line)}
+.pp a:not(.btn){color:var(--text);text-underline-offset:4px}
+.pp :is(a,button,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,6vw,76px) 0}
+.pp h1{margin:0;font-family:var(--font-heading);font-size:clamp(2.5rem,4.8vw,4.3rem);line-height:1.03;letter-spacing:-.04em;text-wrap:balance}
+.pp h2{margin:0 0 .9rem;font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.pp h3{margin:0 0 .5rem;font-size:1.12rem}
+.pp p,.pp li{line-height:1.6}.pp p{color:var(--muted);margin:.9rem 0 0}.pp .contact-panel p{color:var(--ink-soft)}.pp .contact-panel a{color:var(--brand-strong)}.pp-hero>div>p{font-size:1.1rem}
+.pp section.wrap{padding:clamp(34px,5vw,60px) 0;border-top:var(--rule)}.pp section.wrap.pp-hero{border:0}
+.pp section#contact{border:0}
+.pp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.pp ul.pp-l{margin:0;padding-left:1.1em;display:grid;gap:.5em;color:var(--muted)}.pp ul.pp-l b{color:var(--text)}
+.pp-t{width:100%;border-collapse:collapse}.pp-t th,.pp-t td{text-align:left;vertical-align:top;padding:15px 16px 15px 0;border-top:var(--rule);line-height:1.5}.pp-t tr:first-child>*{border-top:0}
+.pp-t th{font-weight:700;width:30%}.pp-t td:nth-child(2){white-space:nowrap;font-weight:700;color:#f0cf7a}.pp-t td:last-child{color:var(--muted)}
+.pp-panel{background:#0c1727;border:1px solid #3d5f94;border-radius:18px;padding:clamp(18px,2.4vw,28px);min-width:0}
+.pp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.pp-pick button{min-height:50px;padding:9px 13px;border:1px solid #35496a;border-radius:10px;background:#111f34;color:var(--text);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.pp-pick button:hover{border-color:#7fa9e2}.pp-pick button[aria-pressed=true]{background:#1f4f8b;border-color:#8fb8ee}
+.pp-a{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px 14px;margin:0 0 20px}.pp-a dt{color:var(--muted)}.pp-a dd{margin:0;line-height:1.5}
+@media(min-width:900px){.pp-a{min-height:13.4em;align-content:start}}
+.pp .btn{cursor:pointer;font-family:inherit}
+@media(max-width:860px){.pp-hero,.pp-2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pp-a{grid-template-columns:1fr;gap:2px}.pp-a dd{margin-bottom:10px}.pp-t tr{display:block;border-top:var(--rule);padding:12px 0}.pp-t tr>*,.pp-t th{display:block;width:auto;border:0;padding:2px 0}.pp-t td:nth-child(2){white-space:normal}}
+</style>
 </head>
 <body class="page-local">
 <header class="top" id="topBar">
@@ -65,359 +90,88 @@
   </div>
 </header>
 
-<main>
-  <section class="hero-band">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="hero-kicker">Business &amp; home IT</div>
-        <h1 class="hero-title">Managed IT for business and on-site help for homes.</h1>
-        <p>Small businesses get proactive, flat-rate support that keeps systems running; homes get fast on-site help for troubleshooting, Wi-Fi, devices, printers, and smart-home gear. We also install and support security cameras and systems. Remote IT support is available for businesses anywhere, with on-site work centered in Apple Valley and the High Desert and travel available for larger jobs.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#managed">Business IT plans</a>
-          <a class="btn secondary" href="#contact">Request service</a>
-        </div>
-        <div class="hero-process" aria-label="How it works">
-          <span><strong>1</strong>Tell us what is happening</span>
-          <span><strong>2</strong>We confirm city, timing, and fit</span>
-          <span><strong>3</strong>We schedule or quote the next step</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-art" data-tilt>
-          <span class="hero-ribbon">Apple Valley centered</span>
-          <span class="hero-ring hero-ring-a"></span>
-          <span class="hero-ring hero-ring-b"></span>
-          <span class="hero-ring hero-ring-c"></span>
-          <div class="coverage-board">
-            <div class="coverage-grid">
-              <div class="coverage-chip">
-                <span>Homes</span>
-                <strong>Everyday troubleshooting, setup, Wi-Fi, printers, and devices</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Small business</span>
-                <strong>Workstations, networking, printers, and cleanup for daily operations</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Smart home</span>
-                <strong>Cameras, app setup, notifications, and basic privacy settings</strong>
-              </div>
-              <div class="coverage-chip">
-                <span>Travel</span>
-                <strong>Quoted farther out for larger installs, bundled work, or multi-stop jobs</strong>
-              </div>
-            </div>
-            <p class="coverage-note">The goal is practical service, not a complicated sales process. You tell us the issue, city, and timing; we tell you what the first visit should cover.</p>
-          </div>
-        </div>
-      </div>
+<main class="pp" id="main">
+  <section class="wrap pp-hero">
+    <div>
+      <h1>What&rsquo;s giving you trouble?</h1>
+      <p>We fix computers, Wi-Fi, printers and cameras for homes, and look after IT for small businesses. On-site in Apple Valley and the High Desert, remote anywhere.</p>
+      <div class="hero-actions"><a class="btn primary" href="tel:+14423906785">Call (442) 390-6785</a><a class="btn secondary" href="#contact">Send a request</a></div>
+      <p>The first phone call is free, and so is finding out what it will cost.</p>
+    </div>
+    <div class="pp-panel">
+      <h2 style="font-size:1.35rem;margin:0" id="pick-t">Pick the closest one</h2>
+      <div class="pp-pick" role="group" aria-labelledby="pick-t"><button type="button" aria-pressed="true">Computer is slow or won’t start</button><button type="button" aria-pressed="false">Wi-Fi drops or has dead spots</button><button type="button" aria-pressed="false">Printer won’t print</button><button type="button" aria-pressed="false">Camera or doorbell is offline</button><button type="button" aria-pressed="false">Email or account trouble</button><button type="button" aria-pressed="false">My business needs IT</button></div>
+      <dl class="pp-a" id="pick-a" aria-live="polite"><dt>Try this first</dt><dd>Restart it once. If the drive clicks or files are disappearing, turn it off and leave it off until we talk.</dd><dt>How we fix it</dt><dd>Usually by remote connection if it still starts. On-site if it doesn’t.</dd><dt>What it costs</dt><dd>Home tune-up $99 flat. Remote help $85 an hour. On-site from $125 for the first hour.</dd></dl>
+      <button type="button" class="btn primary" id="pick-go">Ask us about this</button>
     </div>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="signal-rail reveal">
+  <section class="wrap section-anchor" id="managed">
+    <div class="pp-2">
       <div>
-        <span>Service area</span>
-        <strong>Apple Valley and nearby High Desert communities</strong>
+        <h2>At home</h2>
+        <ul class="pp-l">
+          <li><b>Computers:</b> new PC or Mac setup, moving your files, cleanup and updates</li>
+          <li><b>Wi-Fi:</b> router and mesh setup, dead spots, dropped connections</li>
+          <li><b>Printers and devices:</b> setup, drivers, home office gear</li>
+          <li><b>Smart home:</b> doorbells, cameras, alerts and privacy settings</li>
+        </ul>
       </div>
       <div>
-        <span>Customer fit</span>
-        <strong>Homes, home offices, and small businesses</strong>
-      </div>
-      <div>
-        <span>Travel</span>
-        <strong>Quoted farther out for larger jobs and bundled visits</strong>
+        <h2>At work</h2>
+        <ul class="pp-l">
+          <li><b>Upkeep:</b> updates, monitoring and security basics on every computer</li>
+          <li><b>Backups:</b> set up and watched, with a plan for getting data back</li>
+          <li><b>People:</b> Microsoft 365, email, new hires and shared drives</li>
+          <li><b>When it breaks:</b> plan customers go to the front of the line</li>
+        </ul>
+        <p><a href="/remote-it-support">Remote IT support</a> &nbsp; <a href="/small-business-it-checklist">Small business IT checklist</a></p>
       </div>
     </div>
   </section>
 
-  <section class="wrap section-shell section-anchor" id="managed">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">For small business</div>
-        <h2>Managed IT that prevents problems instead of billing for them.</h2>
-        <p>Ongoing support plans keep your workstations, network, and accounts maintained so issues get caught early. Plans are quoted to your setup, with predictable monthly billing and priority response. Most of it is handled remotely, so we offer <a href="/remote-it-support">remote IT support</a> for businesses anywhere. New to this? Start with our <a href="/small-business-it-checklist">small business IT checklist for the High Desert</a>.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Proactive</span>
-          <strong>Regular maintenance, updates, and monitoring so small issues never become downtime.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Predictable</span>
-          <strong>Flat monthly plans quoted to your environment, with priority response when you need it.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Practical</span>
-          <strong>Right-sized for smaller teams: no bloated contracts, just reliable coverage.</strong>
-        </div>
-      </aside>
-    </div>
-
-    <div class="support-grid">
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Maintenance &amp; monitoring</span>
-        <h3>Keep systems patched, secure, and running.</h3>
-        <ul class="feature-list">
-          <li>Regular updates, security basics, and health checks for workstations and network</li>
-          <li>Backups and recovery planning so business data stays protected</li>
-          <li>Early warnings on the issues that usually cause downtime</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Accounts &amp; setup</span>
-        <h3>Email, users, and everyday tools handled.</h3>
-        <ul class="feature-list">
-          <li>Microsoft 365 / email setup, user accounts, and new-hire onboarding</li>
-          <li>Printers, shared drives, and day-to-day device support</li>
-          <li>Clear documentation so your team knows how things work</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Priority support</span>
-        <h3>A direct line when something breaks.</h3>
-        <ul class="feature-list">
-          <li>Priority response for plan customers over one-off calls</li>
-          <li>Remote fixes when possible, on-site when needed</li>
-          <li>Predictable monthly billing instead of surprise invoices</li>
-        </ul>
-      </article>
+  <section class="wrap section-anchor" id="security">
+    <div class="pp-2">
+      <div><h2>Cameras and security systems</h2><p>We plan where cameras go around your property, wire and mount them, and set up viewing on your phone. We also repair systems someone else installed.</p><p><a href="/security-cameras">Camera installation guide</a></p></div>
+      <ul class="pp-l">
+        <li>IP cameras with a recorder, indoor and outdoor</li>
+        <li>Video doorbells, door and window sensors, alarms, smart locks</li>
+        <li>Storefronts, offices and lots, with storage planned for how long you keep recordings</li>
+        <li>Offline cameras, full storage and failed recordings fixed</li>
+      </ul>
     </div>
   </section>
 
-  <section class="wrap section-shell section-anchor" id="security">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">Security &amp; surveillance</div>
-        <h2>IP cameras and security systems, installed and supported.</h2>
-        <p>Protect a home or business with modern camera systems and security hardware, set up cleanly and tuned so you can actually rely on the footage and alerts. See our full <a href="/security-cameras">security camera installation guide</a> for coverage tips, camera counts, and the High Desert areas we serve.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Designed</span>
-          <strong>Camera placement and coverage planned around your property, not guesswork.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Installed</span>
-          <strong>Cameras, recorders, and network done right, with remote viewing set up on your phone.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Supported</span>
-          <strong>Ongoing help so storage, alerts, and access keep working after install.</strong>
-        </div>
-      </aside>
-    </div>
-
-    <div class="support-grid">
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">IP cameras &amp; NVR</span>
-        <h3>Networked camera systems that record and stream reliably.</h3>
-        <ul class="feature-list">
-          <li>IP camera and NVR/DVR install, wiring, and network setup</li>
-          <li>Indoor, outdoor, and PoE cameras sized to your coverage</li>
-          <li>Remote viewing and mobile alerts configured for you</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Alarm &amp; access</span>
-        <h3>Entry, alarm, and access hardware set up sensibly.</h3>
-        <ul class="feature-list">
-          <li>Door and window sensors, alarms, and smart locks</li>
-          <li>Video doorbells and entry cameras</li>
-          <li>Access setup for family, staff, or tenants</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Business surveillance</span>
-        <h3>Coverage and retention that holds up when you need it.</h3>
-        <ul class="feature-list">
-          <li>Multi-camera coverage for storefronts, offices, and lots</li>
-          <li>Recording retention and secure storage planning</li>
-          <li>User access and remote monitoring for owners and managers</li>
-        </ul>
-      </article>
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Support &amp; tune-ups</span>
-        <h3>Keep an existing system working the way it should.</h3>
-        <ul class="feature-list">
-          <li>Fix offline cameras, storage issues, and failed recordings</li>
-          <li>Reposition, re-tune, and update existing systems</li>
-          <li>Add cameras or upgrade older gear over time</li>
-        </ul>
-      </article>
-    </div>
+  <section class="wrap section-anchor" id="pricing">
+    <h2>What it costs</h2>
+    <table class="pp-t"><tbody><tr><th scope="row">First phone call</th><td>Free</td><td>We work out what&rsquo;s wrong and whether you need a visit.</td></tr><tr><th scope="row">Remote help</th><td>$85 an hour</td><td>Billed to the half hour. No travel fee.</td></tr><tr><th scope="row">On-site visit</th><td>$125 first hour</td><td>Then $95 an hour in Apple Valley and the High Desert. Travel farther out is quoted before the visit.</td></tr><tr><th scope="row">Home tune-up</th><td>$99 flat</td><td>Cleanup, updates and a health check for one computer.</td></tr><tr><th scope="row">Business plans</th><td>From $75 a user</td><td>Per month, $250 monthly minimum, no long contract.</td></tr><tr><th scope="row">Basic home camera system</th><td>From $650</td><td>Four cameras, equipment and labor.</td></tr></tbody></table>
+    <p>Parts and software are separate. Military discount on every service. <a href="/pricing">All prices</a></p>
   </section>
 
-  <section class="wrap section-shell">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">Service coverage</div>
-        <h2>Help for homes and small businesses.</h2>
-        <p>These are the jobs we do most, on-site across the High Desert or by remote connection.</p>
-      </div>
-      <aside class="surface reveal">
-        <div class="surface-row">
-          <span>Most common calls</span>
-          <strong>Wi-Fi issues, new-device setup, printers, slow systems, and small office cleanup.</strong>
-        </div>
-        <div class="surface-row">
-          <span>What helps first</span>
-          <strong>The city, what changed, what you have already tried, and how urgent it is.</strong>
-        </div>
-        <div class="surface-row">
-          <span>Working style</span>
-          <strong>Practical on-site service, clear expectations, and a straightforward handoff.</strong>
-        </div>
-      </aside>
-    </div>
-
-    <div class="support-grid">
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Home tech and setup</span>
-        <h3>Get devices, accounts, and day-to-day tech working the way they should.</h3>
-        <ul class="feature-list">
-          <li>New PC or Mac setup, migrations, updates, and cleanup</li>
-          <li>Email setup, app installs, backup basics, and practical security guidance</li>
-          <li>Help for the kinds of issues that make home tech feel harder than it should</li>
-        </ul>
-      </article>
-
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Wi-Fi and network fixes</span>
-        <h3>Improve signal, stability, and device connectivity without overcomplicating it.</h3>
-        <ul class="feature-list">
-          <li>Router and mesh setup, dead-zone mitigation, and drop troubleshooting</li>
-          <li>Printer network issues and device connectivity cleanup</li>
-          <li>Recommendations stay practical and hardware changes happen only when needed</li>
-        </ul>
-      </article>
-
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Printers and smart home</span>
-        <h3>Support for the frustrating hardware that usually gets pushed to the bottom of the list.</h3>
-        <ul class="feature-list">
-          <li>Printer setup, driver cleanup, and home-office support</li>
-          <li>Doorbells, cameras, notifications, app setup, and storage basics</li>
-          <li>Simple documentation and guidance so the system stays usable after the visit</li>
-        </ul>
-      </article>
-
-      <article class="surface service-cluster reveal">
-        <span class="cluster-tag">Small business support</span>
-        <h3>Day-to-day IT help for smaller offices.</h3>
-        <ul class="feature-list">
-          <li>Workstations, Wi-Fi improvements, printers, and user troubleshooting</li>
-          <li>Simple backups, handoff notes, and practical cleanup for recurring issues</li>
-          <li>Support scaled to smaller environments that just need reliable help</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap section-shell section-anchor" id="pricing">
-    <div class="section-slab">
-      <div class="section-head reveal">
-        <div class="eyebrow">Rates and travel</div>
-        <h2>What a visit costs.</h2>
-        <p>Here is what a standard first visit costs, what changes the price, and when we quote the whole job instead.</p>
-      </div>
-      <aside class="surface reveal">
-        <h3>What can change pricing</h3>
-        <div class="note-stack">
-          <div class="note-row">
-            <span>Location</span>
-            <strong>Apple Valley and nearby High Desert communities stay in the standard local range.</strong>
-          </div>
-          <div class="note-row">
-            <span>Job size</span>
-            <strong>Multi-device installs, larger setups, and business work may be quoted by scope.</strong>
-          </div>
-          <div class="note-row">
-            <span>Extras</span>
-            <strong>Hardware, software, replacement parts, and extended travel are separate when needed.</strong>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="pricing-grid">
-      <article class="surface reveal">
-        <span class="cluster-tag">Quick phone check</span>
-        <h3>No-charge first call</h3>
-        <p>We confirm fit, city, and what the first visit should cover before anybody commits to the wrong kind of appointment.</p>
-      </article>
-      <article class="surface reveal">
-        <span class="cluster-tag">Standard on-site visit</span>
-        <h3>Apple Valley area service call</h3>
-        <span class="pricing-value">From $125 first hour</span>
-        <p>Then from $95 per additional hour for typical local on-site work in the Apple Valley and High Desert area.</p>
-      </article>
-      <article class="surface reveal">
-        <span class="cluster-tag">Larger jobs</span>
-        <h3>Quoted by scope</h3>
-        <p>Bigger home installs, multi-stop visits, and small-business jobs get quote direction before scheduling so there are no surprises.</p>
-      </article>
-      <article class="surface reveal">
-        <span class="cluster-tag">Travel beyond local range</span>
-        <h3>Quoted before the visit</h3>
-        <p>Travel farther out is possible for larger or bundled work, but the travel piece is surfaced early instead of buried later.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap section-shell">
-    <div class="section-head reveal" style="margin-bottom:24px">
-      <div class="eyebrow">How the visit works</div>
-      <h2>A simple service flow that matches the kind of work people actually need.</h2>
-    </div>
-    <div class="process-grid">
-      <article class="surface reveal">
-        <div class="process-step" data-step="1">
-          <strong>Tell us the issue</strong>
-          <p>Send the city, whether the call is for home or business, what changed, and how urgent the issue feels.</p>
-        </div>
-      </article>
-      <article class="surface reveal">
-        <div class="process-step" data-step="2">
-          <strong>We confirm the right first step</strong>
-          <p>That may be a standard visit, a larger quote, or a quick answer that saves you from booking the wrong thing.</p>
-        </div>
-      </article>
-      <article class="surface reveal">
-        <div class="process-step" data-step="3">
-          <strong>You get the fix and the handoff</strong>
-          <p>The work ends with a cleaner setup, practical explanation, and enough clarity that the visit does not feel like a black box.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap section-shell">
-    <div class="section-head reveal" style="margin-bottom:24px">
-      <div class="eyebrow">FAQ</div>
+  <section class="wrap">
+    <div class="section-head" style="margin-bottom:24px">
+      
       <h2>Questions local customers usually ask first.</h2>
     </div>
     <div class="faq-grid">
-      <details class="reveal" open>
+      <details  open>
         <summary>What areas do you cover?</summary>
         <p>Remote IT support and managed IT are available for businesses anywhere. On-site work is centered around Apple Valley and nearby High Desert communities, with travel quoted for larger projects farther out. See our local pages for <a href="/it-support-victorville">Victorville</a> and <a href="/it-support-hesperia">Hesperia</a>.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Do you support homes and small businesses?</summary>
         <p>Yes. We help both homes and small businesses, on-site across the High Desert and remotely.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>Can you help with Wi-Fi dead zones and printer headaches?</summary>
         <p>Yes. Those are common calls. The goal is to improve placement, settings, and setup first before recommending hardware changes.</p>
       </details>
-      <details class="reveal">
+      <details >
         <summary>How fast can I usually get help?</summary>
         <p>Same-day or next-day may be available depending on schedule, location, and the size of the job.</p>
       </details>
     </div>
   </section>
-
   <section class="wrap section-shell section-anchor" id="contact">
     <div class="contact-panel reveal">
       <div class="contact-layout">
@@ -555,5 +309,8 @@ window.CHAT_CONFIG = {
 };
 </script>
 <script src="site.js"></script>
+<script>(function(){function fill(sel,opt,box,text){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value||m.value===m.dataset.auto){m.value=text;m.dataset.auto=text;}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}var P=[["Computer is slow or won’t start", "Restart it once. If the drive clicks or files are disappearing, turn it off and leave it off until we talk.", "Usually by remote connection if it still starts. On-site if it doesn’t.", "Home tune-up $99 flat. Remote help $85 an hour. On-site from $125 for the first hour.", "Computer troubleshooting"], ["Wi-Fi drops or has dead spots", "Stand next to the router. If it works there, the problem is coverage. If it’s bad there too, it’s the router or your provider.", "On-site, so we can test the rooms where it fails. We try placement and settings before new hardware.", "From $125 for the first hour, then $95 an hour.", "Wi-Fi / network issue"], ["Printer won’t print", "Turn the printer off and on, then check that it’s on the same Wi-Fi as your computer.", "Often by remote connection. On-site if it needs setting up again.", "Remote help $85 an hour, billed to the half hour.", "Printer / device setup"], ["Camera or doorbell is offline", "Check that it has power, and think back: did the Wi-Fi name or password change?", "Remote for app and recorder settings. On-site for wiring, mounting or a new system.", "Remote help from $85 an hour. Assessment for a new system is free.", "Security cameras / systems"], ["Email or account trouble", "Don’t use links in “your password expired” messages. Go to the provider’s site yourself and sign in there.", "By remote connection. You approve it and can watch.", "Remote help $85 an hour, billed to the half hour.", "Computer troubleshooting"], ["My business needs IT", "Count your computers and the people who use them. That’s most of what we need for a quote.", "Mostly remote, with on-site visits across the High Desert.", "Plans from $75 per user a month, $250 monthly minimum. Month to month.", "Managed IT plan (business)"]],n=0,b=[].slice.call(document.querySelectorAll(".pp-pick button")),d=document.querySelectorAll("#pick-a dd");
+b.forEach(function(e,i){e.onclick=function(){n=i;b.forEach(function(x,j){x.setAttribute("aria-pressed",String(j===i));});for(var k=0;k<3;k++)d[k].textContent=P[i][k+1];};});
+document.getElementById("pick-go").onclick=function(){fill("it-service",P[n][4],"it-message",P[n][0]+". ");};})();</script>
 </body>
 </html>
