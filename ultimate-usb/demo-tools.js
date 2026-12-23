@@ -122,7 +122,7 @@ var iso = { title: 'Write an ISO to a USB stick', icon: 'usb', w: 600, h: 520, r
   var r = await t.form({ ok: 'Start', fields: [['dev', 'Device', [['4', 'Sample USB stick 32 GB (Disk 4)'], ['3', 'ULTUSB toolkit drive (Disk 3) - not allowed', true]]], ['iso', 'Boot selection', [['a', ISO.a[0]], ['b', ISO.b[0]]]], ['sys', 'Target system', [['u', 'UEFI'], ['b', 'BIOS or UEFI']]]] });
   if (!r) return t.cancel();
   if (!await t.warn('ALL DATA ON THE USB STICK WILL BE DESTROYED.\n\nDisk 4: Sample USB stick 32 GB, serial DEMO-USB-05\n\nTo continue, choose OK.', 'OK')) return t.cancel();
-  var x = ISO[r.iso]; t.note('On the real stick this one runs in full Windows, with Rufus.');
+  var x = ISO[r.iso];
   await t.lines(['|Creating the partition...', '|Formatting...'], 450);
   await t.pass({ title: 'Copying ' + x[0], secs: 6, total: x[1], rate: 84, marks: [[.1, 'Boot files copied', 'd'], [.5, 'Main image: halfway', 'd'], [.95, 'Finishing up', 'd']] });
   await t.pass({ title: 'Checking the stick', secs: 2.5, total: x[1], rate: 142 });
@@ -207,7 +207,35 @@ var cyber = { icon: 'shield', w: 640, h: 440, run: async function (t) {
 var logs = { icon: 'book', run: async function (t) { t.log('RECENT LOGS', 'w'); t.log(''); for (var i = 0; i < t.state.logs.length; i++) { t.log('  ' + t.state.logs[i]); await t.wait(60); } t.verdict('info', t.state.logs.length + ' entries from this session.'); } };
 var wipe = { icon: 'book', run: async function (t) { var a = await t.ask({ title: 'Delete all logs?', danger: true, text: 'Type DELETE to confirm.', input: '', buttons: [['no', 'Cancel'], ['ok', 'Delete', 'red']], check: function (v) { return v === 'DELETE' ? '' : 'Type DELETE in capitals, or choose Cancel.'; } }); if (a === null) return t.cancel('Cancelled. Logs kept.'); t.state.logs = []; t.log('Logs deleted.'); t.verdict('ok', 'All sample logs were deleted.'); } };
 
+/* the stick's own ISO writer: works from the stick and in Windows */
+var isoDisk = { title: 'Write ISO to a USB stick or disk', icon: 'usb', w: 640, h: 540, run: async function (t) {
+  var ISO = { a: ['Linux live (sample).iso', 2.9e9, 'Write the hybrid ISO directly to the disk, then read it back and check its SHA-256.'], b: ['Windows 11 setup (sample).iso', 6.1e9, 'Create one FAT32 partition on a GPT disk and copy the Windows Setup files for UEFI boot.'] };
+  var k = await t.choice({ prompt: 'Choose an ISO from the toolkit.', items: [['a', ISO.a[0], t.gb(ISO.a[1]) + ' GB'], ['b', ISO.b[0], t.gb(ISO.b[1]) + ' GB']] }); if (!k) return t.cancel('Cancelled. Nothing was written.');
+  var x = ISO[k], d = await t.pick({ prompt: x[2] + ' Choose the destination disk.', rows: t.disks().filter(function (y) { return y.role !== 'toolkit' && y.role !== 'system'; }) }); if (!d) return t.cancel('Cancelled. Nothing was written.');
+  var a = await t.ask({ title: 'Write ISO to a USB stick or disk', danger: true, text: 'Disk ' + d.n + ':  ' + d.m + '\nSize: ' + t.gb(d.size) + ' GB     Bus: ' + d.bus + '     Serial: ' + d.ser + '\n\nISO: ' + x[0] + '\n' + x[2] + '\n\nEverything on this disk will be erased.', buttons: [['yes', 'Erase and write', 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' });
+  if (a !== 'yes') return t.cancel('Cancelled. Nothing was written.');
+  await t.lines(['|Checking the disk is still the same one...', 'g|Same disk. Serial ' + d.ser], 400);
+  await t.pass({ title: k === 'a' ? 'Writing image' : 'Writing Windows setup', secs: 6, total: x[1], rate: 84 });
+  if (k === 'b') return t.verdict('ok', 'Windows Setup files written to Disk ' + d.n + ' (UEFI).');
+  await t.pass({ title: 'Reading the disk back', secs: 2.5, total: x[1], rate: 142 }); t.log('SHA-256: ' + hex(64), 'd');
+  t.verdict('ok', 'Write and read-back check passed. Disk ' + d.n + ' matches the ISO.');
+} };
+var online = { title: 'Get online', icon: 'pulse', w: 560, h: 480, run: async function (t) {
+  await t.lines(['|Checking the cable and drivers...', 'y|No cable found.', 'g|Sample Wi-Fi adapter: driver loaded from this stick'], 420);
+  var n = await t.choice({ prompt: 'Not connected yet. Pick a network.', items: [['s', 'Sample Shop', 'Strong signal. Password.'], ['g', 'Sample Guest', 'Good signal. No password.']] }); if (!n) return t.cancel('Not connected. Nothing was changed.');
+  if (n === 's' && await t.ask({ title: 'Password for Sample Shop', text: 'This is a demo, so please don’t type a real one.', input: '', sample: ['Use the sample', 'sample-password'], buttons: [['no', 'Cancel'], ['ok', 'Connect', 'pri']], check: function (v) { return v === 'sample-password' ? '' : 'Wrong password. Use the sample.'; } }) === null) return t.cancel('Not connected. Nothing was changed.');
+  await t.lines(['|Connecting to ' + (n === 's' ? 'Sample Shop' : 'Sample Guest') + '...', 'g|Address assigned by DHCP'], 600); t.verdict('ok', 'You are online, for this session only. Nothing was written to the PC.');
+} };
+var update = { title: 'Update this USB', icon: 'usb', run: async function (t) {
+  var up = t.state.usbUpdated, c = await t.choice({ prompt: 'What would you like to do?', items: [['p', 'Put an update on', 'An update the builder made for this drive.']].concat(up ? [['u', 'Undo the last update', 'Puts the old files back.']] : []) }); if (!c) return t.cancel('Cancelled. Nothing was changed.');
+  if (c === 'u') { await t.lines(['|Putting the old files back...'], 700); t.state.usbUpdated = false; return t.verdict('ok', 'The last update is off. 14 files are back as they were.'); }
+  if (await t.ask({ title: 'Update this USB?', text: 'Sample update: 9 to replace, 5 to add.\nClose any tool that is open from this drive first.', buttons: [['yes', 'Update this USB', 'pri'], ['no', 'Cancel']], def: 'no', esc: 'no' }) !== 'yes') return t.cancel('Cancelled. Nothing was changed.');
+  await t.lines(['|Checking the drive and copying the new files. Nothing in use changes yet.', '|Switching to the new files...', 'g|14 files checked'], 750); t.state.usbUpdated = true;
+  t.verdict('ok', 'Done. Close the toolkit and open it again. “Undo the last update” is in this tool if you need it.');
+} };
+
 return {
+  'media.write-iso': isoDisk, 'net.online': online, 'usb.update': update,
   'disk.health': health, 'disk.self-test': deep, 'disk.format': format, 'disk.clone': clone, 'demo.capture': capture, 'demo.restore': restore, 'media.rufus': iso, 'account.bitlocker': bitlocker,
   'sb.firmware': fw, 'sb.trust': trust, 'sb.full-report': full, 'sb.repair': repair, 'usb.support': diag, 'disk.ddrescue': ddr, 'disk.rescue-files': files, 'boot.repair': boot, 'deploy.win11': win11,
   'tools.hash': hash, 'sec.cyber': cyber, 'usb.logs': logs, 'usb.delete-logs': wipe,

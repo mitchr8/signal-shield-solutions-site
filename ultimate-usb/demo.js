@@ -175,7 +175,7 @@ function ask() { exit(function () { var l = document.querySelector('main [data-u
 /* ---------- desktop ---------- */
 var ICONS = [
   ['Technician Tools', null, function () { launcher(); }], ['Drive health', 'pulse', 'disk.health'], ['Capture an image', 'down', 'demo.capture'], ['Restore an image', 'up', 'demo.restore'],
-  ['Secure Boot report', 'shield', 'sb.full-report'], ['Write ISO to USB', 'usb', 'media.rufus'], ['BitLocker', 'lock', 'account.bitlocker'], ['Collect diagnostics', 'clip', 'usb.support']
+  ['Secure Boot report', 'shield', 'sb.full-report'], ['Write ISO to USB', 'usb', 'media.write-iso'], ['BitLocker', 'lock', 'account.bitlocker'], ['Collect diagnostics', 'clip', 'usb.support']
 ];
 function icons() { return side === 'win' ? WIN.icons : ICONS; }
 function runIcon(x) { typeof x[2] === 'function' ? x[2]() : tool(x[2]); }

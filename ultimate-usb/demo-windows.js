@@ -68,6 +68,7 @@ var T = {
     await t.lines(['|Trying the passphrase...'], 600); if (k !== 'open sesame') return t.verdict('bad', 'Wrong passphrase. Nothing was opened.');
     t.log('sample-vault is open as drive V:', 'g'); t.verdict('ok', 'Mounted. Dismount it before you unplug the drive it is on.');
   } },
+  'net.getdrivers': run('down', ['h|Drivers this stick does not carry yet: 3', '|Downloading from Microsoft...', '|  33%  Sample Wi-Fi driver', '|  67%  Sample Ethernet driver', '|100%  Sample USB network driver', 'g|Every file matches its hash and signature'], ['ok', '3 of 3 network drivers added to the stick. 0 skipped.'], 520),
   'hw.sdio': { icon: 'gear', run: async function (t) {
     if (!await sure(t)) return t.cancel();
     var p = await two(t, 'Devices with a driver to offer. Pick one.', [['1', 'Sample Wi-Fi', 'Missing', 'No driver installed.'], ['2', 'Sample graphics', 'Newer found', 'The installed one works.'], ['3', 'Sample Ethernet', 'Up to date', '', 'nothing to install']], 'Install driver'); if (!p) return t.cancel();
@@ -85,7 +86,7 @@ var T = {
     await t.pass({ title: c === 'q' ? 'Quick scan' : 'Full scan', secs: c === 'q' ? 4 : 7, total: c === 'q' ? 21e9 : 430e9, rate: 320, marks: [[.6, 'Found: sample test file', 'y']] });
     t.log('Sample test file removed', 'g'); t.verdict('warn', '1 item found and removed. Scan again after a restart.');
   } },
-  'media.rufus': { title: 'Write an ISO to a USB stick', icon: 'usb', w: 600, h: 520, run: function (t) { t.note = function () {}; return A.tools()['media.rufus'].run(t); } },
+  'media.rufus': { title: 'Write an ISO to a USB stick', icon: 'usb', w: 600, h: 520, run: function (t) { return A.tools()['media.rufus'].run(t); } },
   /* tools that work on both sides but find something else in a running Windows */
   'account.bitlocker': run('lock', ['w|BITLOCKER STATUS', '|', 'g|  C:  Protection On / Unlocked / Used Space Only Encrypted', 'd|       protectors: TPM, Numerical Password', '|  D:  Protection Off / Unlocked / Fully Decrypted'], ['ok', 'C: is encrypted, and unlocked while Windows runs. Started from the stick, this PC would ask for the recovery key.']),
   'boot.repair': run('again', ['h|Looking for a Windows to repair...', 'y|  C:  this running Windows, not offered'], ['info', 'This tool repairs a Windows that is not running. Start the PC from the stick to use it here.'], 450),

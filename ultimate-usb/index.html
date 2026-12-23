@@ -275,7 +275,7 @@
 </script>
 <script>
 (function(){
-  var B="/ultimate-usb/",V="?v=2",ready,note=document.getElementById("demo-status");
+  var B="/ultimate-usb/",V="?v=3",ready,note=document.getElementById("demo-status");
   function tag(n,a){return new Promise(function(ok,no){var e=document.createElement(n);for(var k in a)e[k]=a[k];e.onload=ok;e.onerror=no;document.head.append(e);});}
   function load(){
     if(!ready){ready=Promise.all([tag("link",{rel:"stylesheet",href:B+"demo.css"+V}),tag("script",{src:B+"demo.js"+V}),tag("script",{src:B+"demo-tools.js"+V}),tag("script",{src:B+"demo-windows.js"+V}),fetch(B+"demo-data.json"+V).then(function(r){if(!r.ok)throw r.status;return r.json();})]).then(function(r){return r[4];});ready.catch(function(){ready=null;});}
