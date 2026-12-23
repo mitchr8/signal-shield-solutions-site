@@ -166,7 +166,7 @@
   });
 
   // The name typed for the sample site carries down until the visitor types here.
-  var sample = document.getElementById("mk-name"), touched = false;
+  var sample = document.getElementById("demo-name"), touched = false;
   box.addEventListener("input", function(){ touched = !!box.value; });
   if(sample) sample.addEventListener("input", function(){ if(!touched) box.value = sample.value; });
 })();

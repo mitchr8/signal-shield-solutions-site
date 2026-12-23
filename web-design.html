@@ -43,6 +43,8 @@
   ]
 }
 </script>
+<link rel="preload" as="image" type="image/webp" href="demo/plumber-1.webp">
+<link rel="stylesheet" href="site-demo.css">
 <style>
 .pp{--rule:1px solid var(--line)}
 .pp a:not(.btn){color:var(--text);text-underline-offset:4px}
@@ -67,20 +69,9 @@
 .pp .btn{cursor:pointer;font-family:inherit}
 @media(max-width:860px){.pp-hero,.pp-2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.pp-a{grid-template-columns:1fr;gap:2px}.pp-a dd{margin-bottom:10px}.pp-t tr{display:block;border-top:var(--rule);padding:12px 0}.pp-t tr>*,.pp-t th{display:block;width:auto;border:0;padding:2px 0}.pp-t td:nth-child(2){white-space:normal}}
-.mk-wrap{position:relative;padding:0 0 34px;--c:#17497d}
-.mk{background:#fff;color:#17202e;overflow:hidden;font-size:13px}.mk.dt{border-radius:12px;border:1px solid #58708f;margin-right:44px}
-.mk-n{display:flex;gap:14px;align-items:center;padding:12px 18px}.mk-n b{margin-right:auto;font-size:1.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk-n i{font-style:normal;color:#4a5668}
-.mk-h{background:var(--c);color:#fff;padding:38px 90px 42px 18px;display:grid;gap:12px;justify-items:start;transition:background .25s}.mk-h strong{font:700 2.5em/1.05 var(--font-heading);letter-spacing:-.03em;min-height:2.1em;display:flex;align-items:end}.mk-h span{line-height:1.45;min-height:2.9em}.mk-h em{font-style:normal;font-weight:700;background:#fff;color:#17202e;border-radius:6px;padding:9px 15px}
-.mk-s{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 130px 20px 18px}.mk-s span{border-top:3px solid var(--c);padding-top:8px;font-weight:700}
-.mk.ph{position:absolute;right:0;bottom:0;width:152px;border:6px solid #1b2638;border-radius:22px;font-size:9.5px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.ph .mk-n{padding:9px 10px}.ph .mk-n i{display:none}.ph .mk-h{padding:20px 10px 18px}.ph .mk-h strong{font-size:2em}.ph .mk-s{grid-template-columns:1fr;padding:10px;gap:8px}
-.mk-f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.mk-f label{font-weight:600;font-size:.95rem;display:grid;gap:6px;min-width:0}.mk-f :is(input,select){width:100%;min-height:46px;border:1px solid #58708f;border-radius:9px;background:#fff;color:#17202e;font:inherit;padding:0 12px}
-.mk-c{display:flex;gap:8px;align-items:center;margin:0 0 16px;border:0;padding:0}.mk-c legend{float:left;font-weight:600;font-size:.95rem;padding:0;margin-right:8px}.mk-c label{position:relative;width:32px;height:32px}.mk-c input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mk-c span{display:block;width:32px;height:32px;border-radius:50%;border:2px solid #8b9bb3;pointer-events:none}.mk-c input:checked+span{border-color:#fff;box-shadow:0 0 0 3px #4d87d0}.mk-c input:focus-visible+span{outline:3px solid var(--accent);outline-offset:4px}
-.mk-go{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}.mk-go p{margin:0;font-size:.92rem;flex:1 1 180px}
-@media(max-width:560px){.mk-f{grid-template-columns:1fr}.mk.dt{margin-right:20px;font-size:11px}.mk.dt .mk-n i{display:none}.mk.dt .mk-h{padding-right:112px}.mk.dt .mk-h strong{font-size:2em}.mk.ph{width:124px;font-size:8px}.mk.dt .mk-s{grid-template-columns:1fr;padding-right:120px}}
 .ds{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:22px;max-width:720px}.ds label{font-weight:600;font-size:.95rem;display:grid;gap:6px;flex:1 1 260px;min-width:0}.ds input{width:100%;min-height:50px;border:1px solid #58708f;border-radius:9px;background:#fff;color:#17202e;font:inherit;font-size:1rem;padding:0 14px}.ds .btn{min-width:130px}.ds .btn[disabled]{opacity:.65;cursor:default}
 .pp #ds-sum{min-height:1.6em;color:var(--text);font-weight:700}.pp .ds-list{list-style:none;margin:14px 0 0;padding:0}.ds-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 310px;gap:8px 24px;align-items:center;padding:14px 0;border-top:var(--rule)}.ds-n{overflow-wrap:anywhere;font-size:1.08rem}.ds-r.taken .ds-n{color:var(--muted);font-weight:600}.ds-i{display:grid;gap:2px}.ds-s{font-weight:700}.open .ds-s{color:#86dba8}.taken .ds-s{color:var(--muted)}.unknown .ds-s{color:#f0cf7a}.ds-x{color:var(--muted);font-size:.92rem}.ds-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ds-a .btn{min-height:46px;padding:0 18px}.ds-l{background:none;border:0;padding:10px 0;font:inherit;color:var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pp .ds-h{margin-top:26px}.pp .ds-f{font-size:.95rem}#ds-out>p{max-width:76ch}
 @media(max-width:860px){.ds-r{grid-template-columns:minmax(0,1fr)}.ds-a{flex-wrap:nowrap;justify-content:flex-start}.ds-a .btn{flex:1 1 0;padding:0 10px}}
-@media(prefers-reduced-motion:reduce){.mk-h{transition:none}}
 </style>
 </head>
 <body class="page-local">
@@ -116,18 +107,41 @@
 </header>
 
 <main class="pp" id="main">
-  <section class="wrap pp-hero">
-    <div>
-      <h1>See your site before you call.</h1>
-      <p>Type your business name and pick what you do. This is the kind of simple, fast site we build for small businesses: easy to read on a phone, with one obvious way to reach you.</p>
-      <div class="hero-actions"><a class="btn primary" href="#contact">Get a quote</a><a class="btn secondary" href="#cost">See prices</a></div>
-      <p>You keep your domain and your website. We&rsquo;re in Apple Valley and build for clients anywhere.</p>
+  <section class="dm-top">
+    <h1>See your site before you call.</h1>
+    <p>Type your name, say what you do and pick a look. The sample works like a real site, so click around in it and change the words.</p>
+    <div class="hero-actions"><a class="btn primary" href="#contact">Get a quote</a><a class="btn secondary" href="#cost">See prices</a></div>
+  </section>
+
+  <section class="dm section-anchor" id="builder" aria-label="Build a sample website">
+    <div class="dm-ctl">
+      <div class="dm-tabs"><button type="button" aria-expanded="true" aria-controls="dg-1">Business</button><button type="button" aria-expanded="false" aria-controls="dg-2">Look</button><button type="button" aria-expanded="false" aria-controls="dg-3">Button</button><button type="button" aria-expanded="false" aria-controls="dg-4">Extras</button></div>
+      <div class="dm-g on" id="dg-1">
+        <label class="f">What do you do?<input id="demo-what" list="demo-list" maxlength="48" placeholder="Plumber, taco truck, dog groomer" autocomplete="off" enterkeyhint="done"></label><datalist id="demo-list"></datalist>
+        <div class="dm-chips" id="demo-chips" role="group" aria-label="Quick picks"></div>
+        <div class="dm-two"><label class="f">Business name<input id="demo-name" maxlength="36" placeholder="High Desert Plumbing" autocomplete="organization" enterkeyhint="done"></label>
+        <label class="f">Your town<input id="demo-town" maxlength="28" placeholder="Apple Valley" autocomplete="off" enterkeyhint="done"></label></div>
+      </div>
+      <div class="dm-g" id="dg-2">
+        <fieldset class="dm-g on" style="min-height:0"><legend class="dm-h">Look</legend><div class="dm-looks" id="demo-looks"></div></fieldset>
+        <fieldset class="dm-g on" style="min-height:0"><legend class="dm-h">Color</legend><div class="dm-cs" id="demo-colors"><label class="own" title="Your own color" style="order:9"><input type="color" id="demo-own" value="#1b4f8a" aria-label="Your own color"><span>+</span></label></div></fieldset>
+      </div>
+      <fieldset class="dm-g" id="dg-3"><legend class="dm-h">What should people do first?</legend><div class="dm-w" id="demo-acts"></div></fieldset>
+      <fieldset class="dm-g" id="dg-4"><legend class="dm-h">Add to the home page</legend><div class="dm-w" id="demo-extras"></div></fieldset>
+      <div class="dm-send"><button type="button" class="btn primary" id="demo-send">Send this to Signal &amp; Shield</button><p>Fills in the quote form below. Nothing goes out until you press send there.</p></div>
     </div>
-    <div class="pp-panel">
-      <div class="mk-f"><label>Business name<input id="mk-name" maxlength="28" placeholder="High Desert Plumbing" autocomplete="organization"></label><label>What you do<select id="mk-kind"><option>Plumber</option><option>Landscaper</option><option>Restaurant</option><option>Auto shop</option><option>Salon</option><option>Something else</option></select></label></div>
-      <fieldset class="mk-c"><legend>Color</legend><label><input type="radio" name="mk-color" value="#17497d" aria-label="Blue" checked><span style="background:#17497d"></span></label><label><input type="radio" name="mk-color" value="#2c5b34" aria-label="Green"><span style="background:#2c5b34"></span></label><label><input type="radio" name="mk-color" value="#8a2f23" aria-label="Brick"><span style="background:#8a2f23"></span></label><label><input type="radio" name="mk-color" value="#6d3463" aria-label="Plum"><span style="background:#6d3463"></span></label><label><input type="radio" name="mk-color" value="#3a4250" aria-label="Slate"><span style="background:#3a4250"></span></label></fieldset>
-      <div class="mk-wrap" id="mk" role="img" aria-label="Sample website for High Desert Plumbing, shown on a computer and a phone"><div class="mk dt"><div class="mk-n"><b data-m="name">High Desert Plumbing</b><i>Services</i><i>About</i><i>Contact</i></div><div class="mk-h"><strong data-m="0">Leak? We’ll be there.</strong><span data-m="1">Repairs, water heaters and drains, done right the first time.</span><em data-m="3">Call now</em></div><div class="mk-s"><span data-s="0">Leaks and repairs</span><span data-s="1">Water heaters</span><span data-s="2">Drain cleaning</span></div></div><div class="mk ph"><div class="mk-n"><b data-m="name">High Desert Plumbing</b><i>Services</i><i>About</i><i>Contact</i></div><div class="mk-h"><strong data-m="0">Leak? We’ll be there.</strong><span data-m="1">Repairs, water heaters and drains, done right the first time.</span><em data-m="3">Call now</em></div><div class="mk-s"><span data-s="0">Leaks and repairs</span><span data-s="1">Water heaters</span><span data-s="2">Drain cleaning</span></div></div></div>
-      <div class="mk-go"><button type="button" class="btn primary" id="mk-send">Start from this</button><p>A quick sample, not a finished design. Yours gets your photos, your words and its own layout.</p></div>
+    <div class="dm-view">
+      <div class="dm-bar"><div class="dm-seg" role="group" aria-label="Screen size"><button type="button" id="demo-computer" aria-pressed="true">Computer</button><button type="button" id="demo-phone" aria-pressed="false">Phone</button></div><button type="button" id="demo-edit" aria-pressed="false"><span>Edit words</span></button><button type="button" id="demo-old" aria-pressed="false">Before / after</button><button type="button" id="demo-mix">Surprise me</button><button type="button" id="demo-move" class="mv" hidden>Turn movement on</button></div>
+      <div class="dm-stage" id="demo-stage">
+        <div class="demo-frame computer" id="demo-frame"><div class="dm-url"><i></i><i></i><i></i><b id="demo-url">highdesertplumbing.com</b><button type="button" id="demo-free">Is it taken?</button></div><div id="demo" role="region" aria-label="Sample website"></div>
+          <div class="dm-grab" id="demo-grab" hidden aria-hidden="true"><b>Before</b><i id="demo-bar"></i><b>After</b></div>
+        </div>
+        <div class="dm-ping" id="demo-ping" role="status" hidden><p><b>You would get: <span id="demo-ping-t"></span></b></p><p id="demo-ping-b"></p><p>Sample only. Nothing was sent.</p><button type="button" id="demo-ping-x" aria-label="Close">&times;</button></div>
+      </div>
+      <label class="dm-cmp" id="demo-compare" hidden>Before<input type="range" id="demo-cut" min="0" max="100" value="50" aria-label="Slide between the old site and the new one">After</label>
+      <p id="demo-note" role="status"></p>
+      <p class="dm-small">Sample words and stock photos. Yours gets your photos, your words and its own layout.</p>
+      <noscript><p>The sample needs JavaScript. Call or text (442) 390-6785 and we&rsquo;ll walk you through it.</p></noscript>
     </div>
   </section>
 
@@ -333,11 +347,8 @@ window.CHAT_CONFIG = {
 };
 </script>
 <script src="site.js"></script>
-<script>(function(){var P={};function fill(sel,opt,box,text,key){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value)P={};if(!m.value||m.value===m.dataset.auto){P[key||"sample"]=text.trim();m.value=m.dataset.auto=[P.sample,P.domain].filter(Boolean).join(" ")+" ";}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}window.fillQuote=fill;var K={"Plumber": ["Leak? We’ll be there.", "Repairs, water heaters and drains, done right the first time.", ["Leaks and repairs", "Water heaters", "Drain cleaning"], "Call now", "#17497d"], "Landscaper": ["A yard that handles the desert.", "Design, irrigation and upkeep that suits the climate.", ["Desert landscaping", "Irrigation", "Monthly upkeep"], "Get an estimate", "#2c5b34"], "Restaurant": ["Dinner’s on.", "See the menu, check the hours, book a table.", ["Menu", "Hours and map", "Catering"], "Book a table", "#8a2f23"], "Auto shop": ["Back on the road, no runaround.", "Honest diagnosis and a price before we start.", ["Brakes", "Diagnostics", "Oil and tires"], "Book a repair", "#3a4250"], "Salon": ["Your chair is ready.", "Cuts, color and styling by appointment.", ["Cuts", "Color", "Bridal"], "Book online", "#6d3463"], "Something else": ["What you do, in one clear line.", "Then the reason to choose you, and an easy way to reach you.", ["Service one", "Service two", "Service three"], "Contact us", "#17497d"]},$=function(i){return document.getElementById(i);},m=$("mk"),nm=$("mk-name"),kd=$("mk-kind"),rs=[].slice.call(document.querySelectorAll("[name=mk-color]"));
-function all(q,t){[].forEach.call(m.querySelectorAll(q),function(e){e.textContent=t;});}
-function draw(){var k=K[kd.value],n=nm.value.trim()||(kd.value==="Plumber"?"High Desert Plumbing":"Your Business");all("[data-m=name]",n);[0,1,3].forEach(function(i){all('[data-m="'+i+'"]',k[i]);});k[2].forEach(function(t,i){all('[data-s="'+i+'"]',t);});m.style.setProperty("--c",rs.filter(function(r){return r.checked;})[0].value);m.setAttribute("aria-label","Sample website for "+n+", shown on a computer and a phone");}
-nm.oninput=draw;rs.forEach(function(r){r.onchange=draw;});kd.onchange=function(){rs.forEach(function(r){r.checked=r.value===K[kd.value][4];});draw();};draw();
-$("mk-send").onclick=function(){var c=rs.filter(function(r){return r.checked;})[0].getAttribute("aria-label").toLowerCase();if(nm.value.trim())$("web-business").value=nm.value.trim();fill("web-scope","New website","web-message","I tried the sample site"+(kd.value==="Something else"?"":" for a "+kd.value.toLowerCase())+" in "+c+". ");};})();</script>
+<script src="site-demo-data.js"></script>
+<script src="site-demo.js"></script>
 <script src="domain-search.js"></script>
 </body>
 </html>

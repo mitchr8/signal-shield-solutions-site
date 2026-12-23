@@ -42,3 +42,12 @@
 
 /live-prints
   Cache-Control: no-store
+
+/site-demo.js
+  Cache-Control: no-cache
+
+/site-demo-data.js
+  Cache-Control: no-cache
+
+/site-demo.css
+  Cache-Control: no-cache
