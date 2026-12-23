@@ -77,6 +77,9 @@
 .mk-c{display:flex;gap:8px;align-items:center;margin:0 0 16px;border:0;padding:0}.mk-c legend{float:left;font-weight:600;font-size:.95rem;padding:0;margin-right:8px}.mk-c label{position:relative;width:32px;height:32px}.mk-c input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.mk-c span{display:block;width:32px;height:32px;border-radius:50%;border:2px solid #8b9bb3;pointer-events:none}.mk-c input:checked+span{border-color:#fff;box-shadow:0 0 0 3px #4d87d0}.mk-c input:focus-visible+span{outline:3px solid var(--accent);outline-offset:4px}
 .mk-go{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}.mk-go p{margin:0;font-size:.92rem;flex:1 1 180px}
 @media(max-width:560px){.mk-f{grid-template-columns:1fr}.mk.dt{margin-right:20px;font-size:11px}.mk.dt .mk-n i{display:none}.mk.dt .mk-h{padding-right:112px}.mk.dt .mk-h strong{font-size:2em}.mk.ph{width:124px;font-size:8px}.mk.dt .mk-s{grid-template-columns:1fr;padding-right:120px}}
+.ds{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:22px;max-width:720px}.ds label{font-weight:600;font-size:.95rem;display:grid;gap:6px;flex:1 1 260px;min-width:0}.ds input{width:100%;min-height:50px;border:1px solid #58708f;border-radius:9px;background:#fff;color:#17202e;font:inherit;font-size:1rem;padding:0 14px}.ds .btn{min-width:130px}.ds .btn[disabled]{opacity:.65;cursor:default}
+.pp #ds-sum{min-height:1.6em;color:var(--text);font-weight:700}.pp .ds-list{list-style:none;margin:14px 0 0;padding:0}.ds-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 310px;gap:8px 24px;align-items:center;padding:14px 0;border-top:var(--rule)}.ds-n{overflow-wrap:anywhere;font-size:1.08rem}.ds-r.taken .ds-n{color:var(--muted);font-weight:600}.ds-i{display:grid;gap:2px}.ds-s{font-weight:700}.open .ds-s{color:#86dba8}.taken .ds-s{color:var(--muted)}.unknown .ds-s{color:#f0cf7a}.ds-x{color:var(--muted);font-size:.92rem}.ds-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ds-a .btn{min-height:46px;padding:0 18px}.ds-l{background:none;border:0;padding:10px 0;font:inherit;color:var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.pp .ds-h{margin-top:26px}.pp .ds-f{font-size:.95rem}#ds-out>p{max-width:76ch}
+@media(max-width:860px){.ds-r{grid-template-columns:minmax(0,1fr)}.ds-a{flex-wrap:nowrap;justify-content:flex-start}.ds-a .btn{flex:1 1 0;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.mk-h{transition:none}}
 </style>
 </head>
@@ -128,12 +131,22 @@
     </div>
   </section>
 
+  <section class="wrap section-anchor" id="domain">
+    <h2>Is your web address taken?</h2>
+    <p>Type your business name. You&rsquo;ll see which endings are open and what each costs to buy and to keep.</p>
+    <form class="ds" id="ds-form" novalidate><label>Business or web address<input id="ds-name" maxlength="120" placeholder="High Desert Plumbing" autocapitalize="none" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="ds-sum"></label><button class="btn primary" type="submit">Check</button></form>
+    <p id="ds-sum" role="status"></p>
+    <div id="ds-out"></div>
+    <p class="ds-f">Your browser asks the public domain registries directly, and Porkbun for its price list. We don&rsquo;t see or save what you check unless you send it to us.</p>
+    <noscript><p>The check needs JavaScript. Call or text (442) 390-6785 and we&rsquo;ll look it up for you.</p></noscript>
+  </section>
+
   <section class="wrap section-anchor" id="included">
     <div class="pp-2">
       <div><h2>What we take care of</h2><p>You tell us about the business. We do the technical parts, and you work directly with the person building it.</p></div>
       <ul class="pp-l">
         <li><b>The site:</b> home, services, about and contact, built for phones first</li>
-        <li><b>Your name:</b> your own domain, and email at that domain if you want it</li>
+        <li><b>Your name:</b> your own domain (<a href="#domain">see if it&rsquo;s open</a>), and email at that domain if you want it</li>
         <li><b>Being found:</b> local details, service areas and your Google Business Profile</li>
         <li><b>After launch:</b> hours, photos and offers updated when they change</li>
       </ul>
@@ -221,6 +234,10 @@
                 <option>No, I need one</option>
                 <option>Not sure</option>
               </select>
+            </div>
+            <div class="field full">
+              <label for="web-domain-name">Domain you have or want (optional)</label>
+              <input id="web-domain-name" name="domain_name" maxlength="80" placeholder="yourbusiness.com" autocapitalize="none" autocomplete="off" spellcheck="false" />
             </div>
             <div class="field">
               <label for="web-scope">What do you need?</label>
@@ -316,10 +333,11 @@ window.CHAT_CONFIG = {
 };
 </script>
 <script src="site.js"></script>
-<script>(function(){function fill(sel,opt,box,text){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value||m.value===m.dataset.auto){m.value=text;m.dataset.auto=text;}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}var K={"Plumber": ["Leak? We’ll be there.", "Repairs, water heaters and drains, done right the first time.", ["Leaks and repairs", "Water heaters", "Drain cleaning"], "Call now", "#17497d"], "Landscaper": ["A yard that handles the desert.", "Design, irrigation and upkeep that suits the climate.", ["Desert landscaping", "Irrigation", "Monthly upkeep"], "Get an estimate", "#2c5b34"], "Restaurant": ["Dinner’s on.", "See the menu, check the hours, book a table.", ["Menu", "Hours and map", "Catering"], "Book a table", "#8a2f23"], "Auto shop": ["Back on the road, no runaround.", "Honest diagnosis and a price before we start.", ["Brakes", "Diagnostics", "Oil and tires"], "Book a repair", "#3a4250"], "Salon": ["Your chair is ready.", "Cuts, color and styling by appointment.", ["Cuts", "Color", "Bridal"], "Book online", "#6d3463"], "Something else": ["What you do, in one clear line.", "Then the reason to choose you, and an easy way to reach you.", ["Service one", "Service two", "Service three"], "Contact us", "#17497d"]},$=function(i){return document.getElementById(i);},m=$("mk"),nm=$("mk-name"),kd=$("mk-kind"),rs=[].slice.call(document.querySelectorAll("[name=mk-color]"));
+<script>(function(){var P={};function fill(sel,opt,box,text,key){var s=document.getElementById(sel),m=document.getElementById(box);if(s&&opt)s.value=opt;if(!m.value)P={};if(!m.value||m.value===m.dataset.auto){P[key||"sample"]=text.trim();m.value=m.dataset.auto=[P.sample,P.domain].filter(Boolean).join(" ")+" ";}document.getElementById("contact").scrollIntoView();m.focus({preventScroll:true});}window.fillQuote=fill;var K={"Plumber": ["Leak? We’ll be there.", "Repairs, water heaters and drains, done right the first time.", ["Leaks and repairs", "Water heaters", "Drain cleaning"], "Call now", "#17497d"], "Landscaper": ["A yard that handles the desert.", "Design, irrigation and upkeep that suits the climate.", ["Desert landscaping", "Irrigation", "Monthly upkeep"], "Get an estimate", "#2c5b34"], "Restaurant": ["Dinner’s on.", "See the menu, check the hours, book a table.", ["Menu", "Hours and map", "Catering"], "Book a table", "#8a2f23"], "Auto shop": ["Back on the road, no runaround.", "Honest diagnosis and a price before we start.", ["Brakes", "Diagnostics", "Oil and tires"], "Book a repair", "#3a4250"], "Salon": ["Your chair is ready.", "Cuts, color and styling by appointment.", ["Cuts", "Color", "Bridal"], "Book online", "#6d3463"], "Something else": ["What you do, in one clear line.", "Then the reason to choose you, and an easy way to reach you.", ["Service one", "Service two", "Service three"], "Contact us", "#17497d"]},$=function(i){return document.getElementById(i);},m=$("mk"),nm=$("mk-name"),kd=$("mk-kind"),rs=[].slice.call(document.querySelectorAll("[name=mk-color]"));
 function all(q,t){[].forEach.call(m.querySelectorAll(q),function(e){e.textContent=t;});}
 function draw(){var k=K[kd.value],n=nm.value.trim()||(kd.value==="Plumber"?"High Desert Plumbing":"Your Business");all("[data-m=name]",n);[0,1,3].forEach(function(i){all('[data-m="'+i+'"]',k[i]);});k[2].forEach(function(t,i){all('[data-s="'+i+'"]',t);});m.style.setProperty("--c",rs.filter(function(r){return r.checked;})[0].value);m.setAttribute("aria-label","Sample website for "+n+", shown on a computer and a phone");}
 nm.oninput=draw;rs.forEach(function(r){r.onchange=draw;});kd.onchange=function(){rs.forEach(function(r){r.checked=r.value===K[kd.value][4];});draw();};draw();
 $("mk-send").onclick=function(){var c=rs.filter(function(r){return r.checked;})[0].getAttribute("aria-label").toLowerCase();if(nm.value.trim())$("web-business").value=nm.value.trim();fill("web-scope","New website","web-message","I tried the sample site"+(kd.value==="Something else"?"":" for a "+kd.value.toLowerCase())+" in "+c+". ");};})();</script>
+<script src="domain-search.js"></script>
 </body>
 </html>
