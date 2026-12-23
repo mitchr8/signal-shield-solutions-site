@@ -34,6 +34,12 @@
 .how-steps h2{margin:0;font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;letter-spacing:-.02em}
 .how-steps h2::before{content:counter(s) ". ";color:var(--accent)}
 .how-steps p,.how-end p{color:var(--muted);line-height:1.65;margin:.8rem 0 0}
+.how-real{border-top:1px solid var(--line);padding:36px 0 44px}
+.how-real h2{margin:0;font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;letter-spacing:-.02em}
+.how-real>p,.how-real figcaption{color:var(--muted);line-height:1.6}.how-real>p{margin:.8rem 0 0}.how-real figure{margin:24px 0 0}.how-real figcaption{margin-top:10px}
+.how-real img{width:100%;height:auto;display:block;border:1px solid #3d5f94;border-radius:12px}
+.how-real>div{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:0 clamp(20px,3vw,36px);align-items:start}
+@media(max-width:760px){.how-real>div{grid-template-columns:minmax(0,1fr)}}
 .how-end{border-top:1px solid var(--line);padding:36px 0 72px;max-width:46rem}
 .how-end h2{margin:0;font-family:var(--font-heading)}
 @media(max-width:760px){.how-top{padding-top:36px}.how-steps li{grid-template-columns:minmax(0,1fr)}}
@@ -76,7 +82,7 @@
     <div class="how-top">
       <a href="/ultimate-usb/">Ultimate USB</a>
       <h1>From &ldquo;it won&rsquo;t start&rdquo; to a checked restore.</h1>
-      <p>This is one repair on a sample PC, using the Personal edition. The pictures come from the simulated demo, which you can run yourself.</p>
+      <p>This is one repair on a sample PC, using the Personal edition. The step pictures come from the simulated demo, which you can run yourself.</p>
     </div>
     <ol class="how-steps">
       <li>
@@ -104,6 +110,15 @@
         <div><h2>Prove the copy, then restart</h2><p>After writing, it reads the disk back and compares. A copy that doesn&rsquo;t match is reported as failed. If it matches, pull the stick and restart.</p></div>
       </li>
     </ol>
+    <section class="how-real" aria-labelledby="real">
+      <h2 id="real">The toolkit itself</h2>
+      <p>These three are not from the demo. They show the toolkit running in Windows PE on a virtual test PC.</p>
+      <figure><img src="/ultimate-usb/img/real-desktop.webp" width="1100" height="618" loading="lazy" decoding="async" alt="Toolkit desktop in Windows PE with seven tool icons, a Start button and a clock" /><figcaption>The desktop, with the tools window minimized.</figcaption></figure>
+      <div>
+        <figure><img src="/ultimate-usb/img/real-health.webp" width="916" height="659" loading="lazy" decoding="async" alt="Drive health report naming one sample disk to replace and one to watch" /><figcaption>Drive health on sample disks. The verdict comes first, the numbers below.</figcaption></figure>
+        <figure><img src="/ultimate-usb/img/real-menu.webp" width="520" height="556" loading="lazy" decoding="async" alt="Start menu listing seven tools and ten task folders" /><figcaption>The Start menu: tools on the left, problems on the right.</figcaption></figure>
+      </div>
+    </section>
     <div class="how-end">
       <h2>Try the same repair</h2>
       <p>The demo opens in your browser with this sample PC. Nothing is installed and nothing touches your computer.</p>
