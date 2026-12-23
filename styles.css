@@ -143,6 +143,8 @@ main{position:relative;z-index:1}
   mix-blend-mode:screen;
   pointer-events:none;
   z-index:2;
+  -webkit-mask-image:radial-gradient(closest-side, #000 15%, transparent);
+  mask-image:radial-gradient(closest-side, #000 15%, transparent);
   will-change:transform, opacity;
   animation:logoSweep 4.8s linear infinite;
 }
@@ -888,6 +890,16 @@ textarea{
   background:#ffffff;
   color:var(--ink);
   transition:border-color .2s ease, box-shadow .2s ease;
+}
+/* Safari draws its own half-height glossy drop-down unless this is off */
+select{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:38px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23425166' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:12px 8px;
 }
 textarea{
   min-height:150px;
@@ -1917,8 +1929,9 @@ mark.finder-mark{
 }
 @keyframes logoSweep{
   0%{transform:translate3d(-145%,0,0) skewX(-18deg);opacity:0}
-  12%{opacity:.78}
-  88%{opacity:.78}
+  34%{opacity:0}
+  50%{opacity:.78}
+  66%{opacity:0}
   100%{transform:translate3d(145%,0,0) skewX(-18deg);opacity:0}
 }
 @keyframes logoFloat{
@@ -2173,6 +2186,7 @@ mark.finder-mark{
     max-width:9ch;
     font-size:1.88rem;
   }
+  .page-local .hero-title{max-width:none}
   .hero-ribbon{
     margin-bottom:4px;
   }
@@ -2201,7 +2215,7 @@ mark.finder-mark{
 
 /* Grouped dropdown navigation */
 .nav .has-menu{position:relative;display:inline-flex;align-items:center}
-.nav .nav-trigger{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:#c9d7ee;font-size:.92rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1}
+.nav .nav-trigger{-webkit-appearance:none;appearance:none;background:none;border:0;margin:0;padding:0;font:inherit;color:#c9d7ee;font-size:.92rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:24px;line-height:1}
 .nav .nav-trigger::after{content:"\25BE";font-size:.62em;opacity:.85;transition:transform .2s ease}
 .nav .has-menu:hover .nav-trigger,.nav .has-menu:focus-within .nav-trigger,.nav .nav-trigger:hover{color:#fff}
 .nav .has-menu:hover .nav-trigger::after,.nav .has-menu:focus-within .nav-trigger::after{transform:rotate(180deg)}
