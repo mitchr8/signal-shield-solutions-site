@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-24T14:35:08.2833949-08:00",
-  "active": true,
+  "updatedAt": "2026-12-24T14:36:08.3621351-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
+  "gcodeState": "PAUSE",
   "progress": 46,
   "title": "Twisty_Dumpling_FIXED_2Plates.gcode_Blue Dumpling",
   "projectId": "1615916740",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "The printer is active and the live video feed is still connecting."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
