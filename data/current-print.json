@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-24T11:43:29.0052508-08:00",
+  "updatedAt": "2026-12-24T11:43:47.9095118-08:00",
   "active": true,
   "cameraAvailable": true,
-  "gcodeState": "PREPARE",
+  "gcodeState": "RUNNING",
   "progress": 0,
   "title": "Twisty_Dumpling_FIXED_2Plates.gcode_Blue Dumpling",
   "projectId": "1615916740",
