@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T13:02:00.4555031-08:00",
+  "updatedAt": "2026-12-24T13:09:09.7634621-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 20,
+  "progress": 22,
   "title": "Twisty_Dumpling_FIXED_2Plates.gcode_Blue Dumpling",
   "projectId": "1615916740",
   "streamPlatform": "cloudflare",
