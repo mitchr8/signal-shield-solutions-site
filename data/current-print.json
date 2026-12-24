@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-24T06:52:09.4459953-08:00",
-  "active": false,
+  "updatedAt": "2026-12-24T11:43:29.0052508-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "FINISH",
-  "progress": 100,
-  "title": "Twisty_Dumpling_FIXED_2Plates.gcode_Red Dumpling",
-  "projectId": "1610522872",
+  "gcodeState": "PREPARE",
+  "progress": 0,
+  "title": "Twisty_Dumpling_FIXED_2Plates.gcode_Blue Dumpling",
+  "projectId": "1615916740",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
