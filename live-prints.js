@@ -1355,6 +1355,7 @@
     article.className = "product-card";
     if(duplicate){
       article.setAttribute("aria-hidden", "true");
+      article.inert = true;
     }
     const imageVersion = item.imageVersion ? ("?v=" + encodeURIComponent(item.imageVersion)) : "";
     const mediaStart = item.etsyUrl
