@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<title>Ultimate USB: try the technician toolkit in your browser | Signal &amp; Shield Solutions</title>
+<title>Ultimate USB: Technician Toolkit Demo | Signal &amp; Shield</title>
 <meta name="description" content="Start a PC that won't start, check its drives, and capture or restore Windows from one USB stick. Try the whole desktop in your browser, with sample data." />
 <link rel="canonical" href="https://signalshieldsolutions.com/ultimate-usb/" />
 <meta property="og:type" content="website" />
@@ -118,7 +118,7 @@
       <li class="surface">
         <img src="/ultimate-usb/img/confirm-800.webp" width="800" height="500" loading="lazy" alt="Restore confirmation naming the target disk, its serial and size" />
         <h3>Try to pick the wrong disk</h3>
-        <p>Disks that must not be erased can&rsquo;t be selected, and it tells you why. The right one still gets a clear warning.</p>
+        <p>Disks that must not be erased can&rsquo;t be selected, and it tells you why. One that holds Windows or files is red, and you hold the button for two seconds before it is erased.</p>
       </li>
       <li class="surface">
         <img src="/ultimate-usb/img/restore-800.webp" width="800" height="500" loading="lazy" alt="Restore finished, with the copy read back and verified" />
@@ -301,7 +301,7 @@
 </script>
 <script>
 (function(){
-  var B="/ultimate-usb/",V="?v=3",ready,note=document.getElementById("demo-status");
+  var B="/ultimate-usb/",V="?v=4",ready,note=document.getElementById("demo-status");
   function tag(n,a){return new Promise(function(ok,no){var e=document.createElement(n);for(var k in a)e[k]=a[k];e.onload=ok;e.onerror=no;document.head.append(e);});}
   function load(){
     if(!ready){ready=Promise.all([tag("link",{rel:"stylesheet",href:B+"demo.css"+V}),tag("script",{src:B+"demo.js"+V}),tag("script",{src:B+"demo-tools.js"+V}),tag("script",{src:B+"demo-windows.js"+V}),fetch(B+"demo-data.json"+V).then(function(r){if(!r.ok)throw r.status;return r.json();})]).then(function(r){return r[4];});ready.catch(function(){ready=null;});}

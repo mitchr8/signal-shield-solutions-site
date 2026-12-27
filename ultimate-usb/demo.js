@@ -54,11 +54,11 @@ function focusIn(el) { if (el && el.isConnected) el.focus({ preventScroll: false
 function freshState() {
   return {
     disks: [
-      { n: 0, m: 'Sample NVMe SSD 512 GB', size: 512110190592, bus: 'NVMe', ser: 'DEMO-NVME-01', style: 'GPT', role: 'system' },
+      { n: 0, m: 'Sample NVMe SSD 512 GB', size: 512110190592, bus: 'NVMe', ser: 'DEMO-NVME-01', style: 'GPT', role: 'system', on: { win: 'users: Sample User', name: 'C: OS', used: '212 GB' } },
       { n: 1, m: 'Sample SATA SSD 1 TB', size: 1000204886016, bus: 'SATA', ser: 'DEMO-SSD-02', style: 'GPT', role: 'spare' },
-      { n: 2, m: 'Sample hard drive 2 TB', size: 2000398934016, bus: 'SATA', ser: 'DEMO-HDD-03', style: 'GPT', role: 'failing' },
+      { n: 2, m: 'Sample hard drive 2 TB', size: 2000398934016, bus: 'SATA', ser: 'DEMO-HDD-03', style: 'GPT', role: 'failing', on: { name: 'D: Old backup', used: '1.1 TB' } },
       { n: 3, m: 'ULTUSB toolkit drive', size: 1000204886016, bus: 'USB', ser: 'DEMO-ULT-04', style: 'GPT', role: 'toolkit' },
-      { n: 4, m: 'Sample USB stick 32 GB', size: 32015679488, bus: 'USB', ser: 'DEMO-USB-05', style: 'MBR', role: 'stick' }
+      { n: 4, m: 'Sample USB stick 32 GB', size: 32015679488, bus: 'USB', ser: 'DEMO-USB-05', style: 'MBR', role: 'stick', on: { name: 'F: Photos', used: '12 GB' } }
     ],
     images: [{ n: 'SAMPLE-PC-Windows11', size: 512110190592, when: 'Yesterday 16:20' }],
     locked: true, logs: ['launcher: session started'], failed: {}
@@ -299,23 +299,43 @@ function drag(g, can, fn, w) {
 function refit() { if (!root) return; root.classList.toggle('rd-phone', phone()); if (desk) wins.forEach(function (w) { w.mini ? w.paint() : w.set(w.X, w.Y, w.W, w.H); }); }
 
 /* message box that belongs to a window; resolves with the pressed button's key */
+/* What is on a disk, in the toolkit's words. A disk with .on holds Windows or files; without it the disk is empty. */
+function holds(d) { return !d.on ? 'Nothing on it' : d.on.win ? 'Windows, ' + d.on.win + ', ' + d.on.used + ' used' : d.on.name + ', ' + d.on.used + ' used'; }
+function holdsLine(d) { return d.on.name + (d.on.win ? ' holds a Windows, ' + d.on.win : ' holds files') + '. ' + d.on.used + ' used.'; }
+/* A button that only works when it is held for two seconds: mouse, finger, or Enter. Letting go early does nothing. */
+function holdButton(e, bar, done) {
+  var label = e.textContent, by = '', t0 = 0, tick = 0;
+  function stop() { clearInterval(tick); by = ''; bar.style.transform = ''; e.textContent = label; }
+  function begin(k) {
+    if (by) return; by = k; t0 = performance.now(); e.textContent = 'Keep holding…';
+    tick = setInterval(function () { if (!e.isConnected) return stop(); var f = Math.min(1, (performance.now() - t0) / 2000); bar.style.transform = 'scaleX(' + f + ')'; if (f === 1) { stop(); done(); } }, 30);
+  }
+  e.addEventListener('pointerdown', function (x) { if (x.button === 0) { begin('hand'); if (e.setPointerCapture) try { e.setPointerCapture(x.pointerId); } catch (n) { /* gone already */ } } });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { e.addEventListener(n, function () { if (by === 'hand') stop(); }); });
+  e.addEventListener('keydown', function (x) { if (x.key === 'Enter' || x.key === ' ') { x.preventDefault(); begin('key'); } });
+  e.addEventListener('keyup', function (x) { if ((x.key === 'Enter' || x.key === ' ') && by === 'key') stop(); });
+  e.addEventListener('blur', function () { if (by !== 'tour') stop(); }); e.addEventListener('contextmenu', function (x) { x.preventDefault(); });
+  e.hold = function () { begin('tour'); };
+}
 function box(w, o) {
   return w.until(function (ok) {
-    var prev = document.activeElement, id = 'm' + (++z), under = Array.prototype.slice.call(w.body.children), m, err, inp, def;
+    var prev = document.activeElement, id = 'm' + (++z), under = Array.prototype.slice.call(w.body.children), m, err, inp, def, fill;
     under.forEach(function (c) { c.inert = true; });
     function done(v) { m.remove(); under.forEach(function (c) { c.inert = false; }); if (prev && prev.isConnected && w.el.contains(prev)) focusIn(prev); else focusIn(w.el); ok(v); }
     var row = h('div', { 'class': 'row' });
     if (o.sample) row.append(h('button', { 'class': 'b', text: o.sample[0], onclick: function () { inp.value = o.sample[1]; inp.focus(); } }));
     (o.buttons || [['ok', 'OK', 'pri']]).forEach(function (b) {
-      var e = h('button', { 'class': 'b ' + (b[2] || ''), 'data-k': b[0], text: b[1], onclick: function () {
+      var e = h('button', { 'class': 'b ' + (b[2] || ''), 'data-k': b[0], text: b[1], onclick: b[0] === o.hold ? null : function () {
         if (inp && b[0] === 'ok') { var bad = o.check && o.check(inp.value.trim()); if (bad) { err.textContent = bad; inp.focus(); return; } return done(inp.value.trim()); }
         done(inp ? null : b[0]);
       } });
+      if (b[0] === o.hold) { fill = h('i'); e.classList.add('hold'); holdButton(e, fill, function () { done(b[0]); }); }
       if (b[0] === (o.def || 'ok')) def = e; row.append(e);
     });
-    var box = h('div', { 'class': 'm' + (o.danger ? ' danger' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 't' }, h('h3', { id: id, text: o.title }), h('div', { 'class': 'tx', id: id + 't', text: o.text }));
+    var box = h('div', { 'class': 'm' + (o.danger ? ' danger' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 't' }, h('h3', { id: id, text: o.title }), h('div', { 'class': 'tx', id: id + 't' }, o.red ? h('b', { 'class': 'on', text: o.red + '\n\n' }) : '', o.text));
     if (o.input !== undefined) { inp = h('input', { 'aria-label': o.title, value: o.input, autocomplete: 'off', spellcheck: 'false', onkeydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); def.click(); } } }); err = h('div', { 'class': 'err', role: 'alert' }); box.append(inp, err); }
-    box.append(row); m = h('div', { 'class': 'w-m' }, box); m.cancel = function () { done(o.esc === undefined ? null : o.esc); };
+    box.append(row); if (fill) box.append(h('div', { 'class': 't-bar', 'aria-hidden': 'true' }, fill), h('p', { 'class': 'how', id: id + 'h', text: 'Hold the red button for two seconds. With the keyboard: Tab to it, then hold Enter.' })); if (fill) row.querySelector('.hold').setAttribute('aria-describedby', id + 'h');
+    m = h('div', { 'class': 'w-m' }, box); m.cancel = function () { done(o.esc === undefined ? null : o.esc); };
     m.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return; var f = m.querySelectorAll('button,input'), a = f[0], b = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); } else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
@@ -472,30 +492,37 @@ function kit(w, id) {
       return true;
     },
     ask: function (o) { return box(w, o); },
+    /* The question before a disk is erased. Empty: one click. Windows or files on it: named in red, and the button must be held. */
+    erase: function (d, title, details, act) {
+      return box(w, { title: !d.on ? title : d.on.win ? 'This disk holds a Windows with files on it' : 'This disk holds files', danger: true, red: d.on && holdsLine(d), hold: d.on ? 'yes' : '',
+        text: (d.on ? '' : 'On it now: Nothing on it.\n\n') + details, buttons: [['yes', d.on ? 'Hold to ' + act.charAt(0).toLowerCase() + act.slice(1) : act, 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' }).then(function (r) { return r === 'yes'; });
+    },
     warn: function (s, go) { return box(w, { title: 'Before you continue', text: s, danger: true, buttons: [['no', 'Cancel'], ['ok', go || 'Continue', 'red']], def: 'no', esc: 'no' }).then(function (r) { return r === 'ok'; }); },
     msg: function (title, s) { return box(w, { title: title, text: s }); },
     /* disk or image list. A row with .no can be looked at but not picked. */
     pick: function (o) {
       return w.until(function (ok) {
-        clear(); var why = h('p', { 'class': 'why', role: 'status', text: o.hint || '' }), cur = null;
+        clear(); var why = h('p', { 'class': 'why', role: 'status', text: o.hint || '' }), cur = null, more = [];
         var yes = h('button', { 'class': 'b pri', disabled: true, text: o.ok || 'Select', onclick: function () { clear(); ok(cur); } });
         var list = h('div', { 'class': 'p-l' + (o.two ? ' two' : ''), role: 'radiogroup', 'aria-label': o.prompt });
         function choose(r, b) {
           list.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); x.tabIndex = x === b ? 0 : -1; });
-          cur = r.no ? null : r; yes.disabled = !cur; why.className = 'why' + (r.no ? ' no' : ''); why.textContent = r.no ? D.text.rowBad + r.no : r.note || (o.two ? r.a : 'Disk ' + r.n + ': ' + r.m) + ' selected.';
+          cur = r.no ? null : r; yes.disabled = !cur; why.className = 'why' + (r.no ? ' no' : r.mark && r.on ? ' on' : ''); why.textContent = r.no ? D.text.rowBad + r.no : r.note || (o.two ? r.a : 'Disk ' + r.n + ': ' + r.m) + ' selected.';
         }
         o.rows.forEach(function (r, i) {
           var b = h('button', { role: 'radio', 'aria-checked': 'false', tabindex: i ? '-1' : '0', 'class': r.no ? 'no' : '', 'data-n': r.n });
           if (o.two) b.append(h('span', { text: r.a }), h('span', { text: r.b }), h('small', { text: r.c || '' }));
-          else { b.append(h('span', { text: r.n }), h('span', { text: r.m }), h('span', { text: gb(r.size) + ' GB' }), h('span', { 'class': 'bs', text: r.bus }), h('span', { 'class': 'sr', text: r.ser })); if (r.no) b.append(h('small', { text: r.no })); }
+          else { b.append(h('span', { text: r.n }), h('span', { text: r.m }), h('span', { text: gb(r.size) + ' GB' }), h('span', { 'class': 'bs', text: r.bus }), h('span', { 'class': 'sr', text: r.ser })); if (r.no) b.append(h('small', { text: r.no })); if (r.mark) { b.append(h('small', {}, h('b', { text: r.mark }), '  ' + holds(r))); if (r.on) b.classList.add('on'); } }
+          if (r.inside) { b.hidden = true; more.push(b); }
           b.addEventListener('click', function () { choose(r, b); }); b.addEventListener('dblclick', function () { if (!yes.disabled) yes.click(); });
           list.append(b);
         });
         list.addEventListener('keydown', function (e) {
-          var b = Array.prototype.slice.call(list.children), i = b.indexOf(document.activeElement), j = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key];
+          var b = Array.prototype.slice.call(list.children).filter(function (x) { return !x.hidden; }), i = b.indexOf(document.activeElement), j = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key];
           if (j !== undefined && b[j]) { e.preventDefault(); b[j].focus(); b[j].click(); } else if (e.key === 'Enter' && i >= 0) { e.preventDefault(); b[i].click(); if (!yes.disabled) yes.focus(); }
         });
-        T.append(h('div', { 'class': 'p' }, h('p', { text: o.prompt }), list, why));
+        var tick = more.length ? h('label', { 'class': 'in' }, h('input', { type: 'checkbox', onchange: function (e) { more.forEach(function (b) { b.hidden = !e.target.checked; if (b.hidden && b.getAttribute('aria-checked') === 'true') { b.setAttribute('aria-checked', 'false'); b.tabIndex = -1; list.firstChild.tabIndex = 0; cur = null; yes.disabled = true; why.className = 'why'; why.textContent = ''; } }); } }), 'Also show the disks inside this PC (' + more.length + ')') : '';
+        T.append(h('div', { 'class': 'p' }, h('p', { text: o.prompt }), tick, list, why));
         foot.append(yes, h('button', { 'class': 'b', text: 'Cancel', onclick: function () { clear(); ok(null); } }));
         focusIn(list.firstChild);
       });
@@ -516,6 +543,9 @@ function kit(w, id) {
       });
     },
     disks: function (why) { return state.disks.map(function (d) { return Object.assign({}, d, { no: why ? why(d) : '' }); }); },
+    /* the same list for a tool that erases: says what is on each disk, red when it holds Windows or files */
+    targets: function (why) { return t.disks(function (d) { return d.role === 'toolkit' ? 'This toolkit runs from it' : side === 'win' && d.role === 'system' ? 'The Windows you are using now runs from it' : why ? why(d) : ''; }).map(function (d) { if (!d.no) { d.mark = !d.on ? 'Empty' : d.on.win ? 'WINDOWS' : 'FILES'; if (d.on) d.note = 'Disk ' + d.n + ', ' + d.m + ': ' + holdsLine(d) + ' You will be asked to hold the button before anything is erased.'; } return d; }); },
+    put: function (d, on) { state.disks[d.n].on = on; },
     cancel: function (s) { t.verdict('info', s || 'Cancelled. Nothing was changed.'); },
     end: function (again) {
       if (!T.childElementCount) t.cancel();
@@ -556,9 +586,9 @@ var PE_STEPS = [
   [6, 'Find a tool by the problem', 'Type what is wrong. “Slow disk” finds the drive checks.', async function (ok) { shut(); launcher(); hl(L.search); var q = 'slow disk'; for (var i = 1; i <= q.length; i++) { L.find(q.slice(0, i)); await wait(120, ok); } }],
   [9, 'Check the drives first', 'One report for every disk. Here the hard drive has read errors, so the verdict is REPLACE.', async function (ok) { shut(); var w = tool('disk.health'); hl(w.body); await until(function () { return w.body.querySelector('.t-v'); }, 8000, ok); hl(w.body.querySelector('.t-v')); }],
   [9, 'It will not let you pick the wrong disk', 'Restoring an image erases the target. Disks that must not be written to stay grey, with the reason.', async function (ok) { shut(); var w = tool('demo.restore'); await until(function () { return w.body.querySelector('.p-l button'); }, 3000, ok); await wait(900, ok); w.body.querySelector('.p-l button').click(); w.body.querySelector('.f .pri').click(); await until(function () { return w.body.querySelector('[data-n="0"]'); }, 3000, ok); await wait(500, ok); w.body.querySelector('[data-n="0"]').click(); hl(w.body.querySelector('.why')); }],
-  [12, 'Restore, then prove it', 'The right disk still gets one plain warning. Then it checks the image, writes it and reads it back.', async function (ok) {
+  [14, 'Restore, then prove it', 'Before anything is overwritten, you hold the red button for two seconds. Then it checks the image, writes it and reads it back.', async function (ok) {
     var w = find('t:demo.restore'); if (!w || !w.body.querySelector('[data-n="1"]')) { shut(); w = tool('demo.restore'); await until(function () { return w.body.querySelector('.p-l button'); }, 3000, ok); w.body.querySelector('.p-l button').click(); w.body.querySelector('.f .pri').click(); await until(function () { return w.body.querySelector('[data-n="1"]'); }, 3000, ok); }
-    w.body.querySelector('[data-n="1"]').click(); w.body.querySelector('.f .pri').click(); await until(function () { return w.body.querySelector('.m'); }, 3000, ok); hl(w.body.querySelector('.m')); await wait(2600, ok); w.body.querySelector('.m [data-k=yes]').click(); hl(w.body);
+    w.body.querySelector('[data-n="1"]').click(); w.body.querySelector('.f .pri').click(); await until(function () { return w.body.querySelector('.m'); }, 3000, ok); hl(w.body.querySelector('.m')); await wait(2600, ok); w.body.querySelector('.m [data-k=yes]').hold(); await until(function () { return !w.body.querySelector('.m'); }, 4000, ok); hl(w.body);
   }],
   [8, 'Secure Boot in plain words', 'Which certificates this PC trusts, when they expire and what to do about it.', async function (ok) { shut(); var w = tool('sb.full-report'); hl(w.body); await until(function () { return w.body.querySelector('.t-v'); }, 7000, ok); hl(w.body.querySelector('.t-v')); }],
   [6, 'Leave with the evidence', 'One read-only bundle of system, disk and network facts, saved on the stick.', async function () { shut(); var w = tool('usb.support'); hl(w.body); }],

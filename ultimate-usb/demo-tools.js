@@ -70,14 +70,14 @@ var restore = { title: 'Restore an image to a spare disk', icon: 'up', w: 820, h
   if (!p) return t.cancel('Cancelled. Nothing written.');
   var im = p.m, d = await t.pick({ prompt: t.S.pickSpare + '. The image needs at least ' + t.gb(im.size) + ' GB.', hint: t.S.rowHint, ok: 'Select this disk', rows: t.disks(whyNot(im)) });
   if (!d) return t.cancel('Cancelled. Nothing written.');
-  var a = await t.ask({ title: 'Confirm restore', danger: true, text: t.S.overwrite + '\n\nImage:   ' + im.n + '\nTarget disk ' + d.n + ':  ' + d.m + '\nSerial:  ' + d.ser + '\nSize:    ' + t.gb(d.size) + ' GB\n\nWrite it?', buttons: [['yes', 'Yes', 'red'], ['no', 'No']], def: 'no', esc: 'no' });
+  var a = await t.ask({ title: 'Confirm restore', danger: true, hold: 'yes', red: t.S.overwrite, text: 'This mode keeps the other disks switched off, so it can not show what is on this one. It may hold Windows or files.\n\nImage:   ' + im.n + '\nTarget disk ' + d.n + ':  ' + d.m + '\nSerial:  ' + d.ser + '\nSize:    ' + t.gb(d.size) + ' GB\n\nWrite it?', buttons: [['yes', 'Hold: Yes', 'red'], ['no', 'No']], def: 'no', esc: 'no' });
   if (a !== 'yes') return t.cancel(t.S.restoreNo);
   var f = {}, st = function () { return f.stop; }, bad = d.role === 'failing', ok; guardStop(t, f);
   t.log(t.S.restoreTitle, 'y');
   ok = await t.pass({ title: t.S.pass1, secs: 3, total: im.size, rate: 510, stopped: st }); if (!ok) return t.verdict('warn', 'Stopped before writing. Nothing was written.');
   t.log('Image checked: SHA-256 matches its record', 'g');
   ok = await t.pass({ title: t.S.pass2, secs: 5.5, total: im.size, rate: bad ? 118 : 462, dip: bad ? .55 : 0, stopped: st, marks: bad ? [[.62, 'Slow writes near 317 GB, retrying...', 'y']] : [] }); if (!ok) return t.verdict('bad', t.S.restoreStop);
-  t.log('Write finished. Reading the disk back...', '');
+  t.put(d, { win: 'users: Sample User', name: 'G: OS', used: '212 GB' }); t.log('Write finished. Reading the disk back...', '');
   ok = await t.pass({ title: t.S.pass3, secs: 3.5, total: im.size, rate: bad ? 96 : 498, stopAt: bad ? .62 : 1, stopped: st }); if (!ok) return t.verdict('bad', 'Stopped during the read-back: the copy on the spare is NOT verified. Do not use it.');
   if (bad) { t.log('Mismatch: 46 blocks could not be read back', 'r'); return t.verdict('bad', t.S.verifyBad + ' Disk 2 is the one drive health marked REPLACE.'); }
   t.log('Read-back SHA-256 matches the image', 'g'); t.verdict('ok', t.S.restoreDone);
@@ -98,23 +98,23 @@ var capture = { title: 'Capture an image of a disk', icon: 'down', w: 820, h: 54
 } };
 
 var format = { icon: 'drive', run: async function (t) {
-  var d = await t.pick({ prompt: t.S.formatPick, rows: t.disks().filter(function (x) { return x.role !== 'toolkit' && x.role !== 'system'; }) }); if (!d) return t.cancel('Cancelled. Nothing was erased.');
+  var d = await t.pick({ prompt: t.S.formatPick, rows: t.targets() }); if (!d) return t.cancel('Cancelled. Nothing was erased.');
   var k = await t.choice({ prompt: 'Pick what the disk should become.', items: [['un', 'Unallocated (clean)', 'Delete every partition and leave the disk empty. Best before a Windows setup.'], ['NTFS', 'NTFS', 'Standard Windows file system. Use for a Windows data or backup drive.'], ['exFAT', 'exFAT', 'Cross-platform (Windows / Mac / Linux). Good for a portable data drive.']] }); if (!k) return t.cancel('Cancelled. Nothing was erased.');
   var to = k === 'un' ? 'wiped to UNALLOCATED - all partitions deleted, no file system.' : 'one ' + k + ' volume labelled "DATA" (GPT).';
-  var a = await t.ask({ title: t.S.formatAsk, danger: true, text: 'Disk ' + d.n + ':  ' + d.m + '\nSize: ' + t.gb(d.size) + ' GB     Bus: ' + d.bus + '     Serial: ' + d.ser + '\n\nIt will become ' + to + '\n' + t.S.formatEnd, buttons: [['yes', t.S.formatGo, 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' });
-  if (a !== 'yes') return t.cancel('Cancelled. Nothing was erased.');
+  var a = await t.erase(d, t.S.formatAsk, 'Disk ' + d.n + ':  ' + d.m + '\nSize: ' + t.gb(d.size) + ' GB     Bus: ' + d.bus + '     Serial: ' + d.ser + '\n\nIt will become ' + to + '\n' + t.S.formatEnd, t.S.formatGo);
+  if (!a) return t.cancel('Cancelled. Nothing was erased.');
   await t.lines(['|Checking the disk is still the same one...', 'g|Same disk. Serial ' + d.ser, 'y|Erasing Disk ' + d.n + ' (' + d.m + ')...', '|Partitions deleted'], 420);
   if (k !== 'un') await t.lines(['|New GPT layout written', '|Formatting ' + k + '...'], 420);
-  t.state.disks[d.n].style = k === 'un' ? 'RAW' : 'GPT'; t.verdict('ok', k === 'un' ? 'Done. Disk ' + d.n + ' is now UNALLOCATED (no partitions).' : 'Done. Disk ' + d.n + ' is now a single ' + k + ' volume "DATA".');
+  t.put(d, null); t.state.disks[d.n].style = k === 'un' ? 'RAW' : 'GPT'; t.verdict('ok', k === 'un' ? 'Done. Disk ' + d.n + ' is now UNALLOCATED (no partitions).' : 'Done. Disk ' + d.n + ' is now a single ' + k + ' volume "DATA".');
 } };
 
 var clone = { icon: 'down', run: async function (t) {
   var s = await t.pick({ prompt: t.S.cloneSrc, rows: t.disks() }); if (!s) return t.cancel('Cancelled. Nothing was written.');
-  var d = await t.pick({ prompt: t.S.cloneTgt + ' Must be at least ' + t.gb(s.size) + ' GB.', rows: t.disks(function (x) { return x.n === s.n ? 'this is the source' : x.role === 'toolkit' ? 'this is the toolkit USB' : x.role === 'system' ? 'this is the system disk' : x.size < s.size ? 'too small' : ''; }) }); if (!d) return t.cancel('Cancelled. Nothing was written.');
-  var a = await t.ask({ title: t.S.cloneAsk, danger: true, text: 'FROM  Disk ' + s.n + ': ' + s.m + ', serial ' + s.ser + '\nTO    Disk ' + d.n + ': ' + d.m + ', serial ' + d.ser + '\n\n' + t.S.cloneEnd, buttons: [['yes', t.S.cloneGo, 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' }); if (a !== 'yes') return t.cancel('Cancelled. Nothing was written.');
+  var d = await t.pick({ prompt: t.S.cloneTgt + ' Must be at least ' + t.gb(s.size) + ' GB. Red disks hold Windows or files.', rows: t.targets(function (x) { return x.n === s.n ? 'This is the source you picked' : x.size < s.size ? 'Smaller than the source' : ''; }) }); if (!d) return t.cancel('Cancelled. Nothing was written.');
+  var a = await t.erase(d, t.S.cloneAsk, 'FROM  Disk ' + s.n + ': ' + s.m + ', serial ' + s.ser + '\nTO    Disk ' + d.n + ': ' + d.m + ', serial ' + d.ser + '\n\n' + t.S.cloneEnd, t.S.cloneGo); if (!a) return t.cancel('Cancelled. Nothing was written.');
   var f = {}; guardStop(t, f); await t.lines(['y|Preparing target Disk ' + d.n + '...', 'h|Cloning Disk ' + s.n + ' -> Disk ' + d.n + ' (raw)'], 350);
   if (!await t.pass({ title: 'Cloning disk (raw block copy)', secs: 8, total: s.size, rate: 431, stopped: function () { return f.stop; } })) return t.verdict('bad', 'Stopped. The target is incomplete. Do not use it.');
-  t.verdict('ok', 'Clone complete: ' + t.gb(s.size) + ' GB copied from Disk ' + s.n + ' to Disk ' + d.n + '. Boot-test the copy before relying on it.');
+  t.put(d, s.role === 'toolkit' ? { name: 'ULTUSB copy', used: '120 GB' } : s.on); t.verdict('ok', 'Clone complete: ' + t.gb(s.size) + ' GB copied from Disk ' + s.n + ' to Disk ' + d.n + '. Boot-test the copy before relying on it.');
 } };
 
 var iso = { title: 'Write an ISO to a USB stick', icon: 'usb', w: 600, h: 520, run: async function (t) {
@@ -189,10 +189,10 @@ var boot = { icon: 'again', run: async function (t) {
 } };
 var win11 = { icon: 'down', run: async function (t) {
   if (!await t.warn(t.D.entries[t.id].w)) return t.cancel();
-  var d = await t.pick({ prompt: 'Pick the disk Windows 11 goes on. Everything on it is erased.', rows: t.disks(function (x) { return x.bus === 'USB' ? 'Windows is not installed on USB drives here' : ''; }) }); if (!d) return t.cancel();
-  var a = await t.ask({ title: 'Erase disk ' + d.n + ' and install Windows 11?', danger: true, text: d.m + '\nSerial: ' + d.ser + '\nSize: ' + t.gb(d.size) + ' GB', buttons: [['yes', 'Erase and install', 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' }); if (a !== 'yes') return t.cancel();
+  var d = await t.pick({ prompt: 'Pick the disk to ERASE and put Windows on. Red disks hold Windows or files.', rows: t.targets(function (x) { return x.bus === 'USB' ? 'Windows is not installed on USB drives here' : ''; }) }); if (!d) return t.cancel();
+  var a = await t.erase(d, 'Erase disk ' + d.n + ' and install Windows 11?', 'Disk ' + d.n + ':  ' + d.m + '\nSerial: ' + d.ser + '\nSize: ' + t.gb(d.size) + ' GB', 'Erase and install'); if (!a) return t.cancel();
   await t.lines(['|Checking the image file...', 'g|Image is good', '|Creating EFI, Windows and Recovery partitions...'], 450);
-  await t.pass({ title: 'Applying Windows 11 (sample)', secs: 7, total: 17.4e9, rate: 390 }); await t.lines(['|Writing boot files...', 'g|Done'], 450); t.verdict('ok', 'Windows 11 is on disk ' + d.n + '. Restart and finish setup.');
+  await t.pass({ title: 'Applying Windows 11 (sample)', secs: 7, total: 17.4e9, rate: 390 }); await t.lines(['|Writing boot files...', 'g|Done'], 450); t.put(d, { win: 'no user folders', name: 'C: Windows', used: '17 GB' }); t.verdict('ok', 'Windows 11 is on disk ' + d.n + '. Restart and finish setup.');
 } };
 var hash = { icon: 'clip', run: async function (t) {
   var p = await t.pick({ two: true, prompt: 'Pick a file.', rows: [{ n: 'a', a: 'Windows 11 setup (sample).iso', b: '6.1 GB' }, { n: 'b', a: 'driver-pack (sample).zip', b: '412 MB' }] }); if (!p) return t.cancel();
@@ -211,11 +211,12 @@ var wipe = { icon: 'book', run: async function (t) { var a = await t.ask({ title
 var isoDisk = { title: 'Write ISO to a USB stick or disk', icon: 'usb', w: 640, h: 540, run: async function (t) {
   var ISO = { a: ['Linux live (sample).iso', 2.9e9, 'Write the hybrid ISO directly to the disk, then read it back and check its SHA-256.'], b: ['Windows 11 setup (sample).iso', 6.1e9, 'Create one FAT32 partition on a GPT disk and copy the Windows Setup files for UEFI boot.'] };
   var k = await t.choice({ prompt: 'Choose an ISO from the toolkit.', items: [['a', ISO.a[0], t.gb(ISO.a[1]) + ' GB'], ['b', ISO.b[0], t.gb(ISO.b[1]) + ' GB']] }); if (!k) return t.cancel('Cancelled. Nothing was written.');
-  var x = ISO[k], d = await t.pick({ prompt: x[2] + ' Choose the destination disk.', rows: t.disks().filter(function (y) { return y.role !== 'toolkit' && y.role !== 'system'; }) }); if (!d) return t.cancel('Cancelled. Nothing was written.');
-  var a = await t.ask({ title: 'Write ISO to a USB stick or disk', danger: true, text: 'Disk ' + d.n + ':  ' + d.m + '\nSize: ' + t.gb(d.size) + ' GB     Bus: ' + d.bus + '     Serial: ' + d.ser + '\n\nISO: ' + x[0] + '\n' + x[2] + '\n\nEverything on this disk will be erased.', buttons: [['yes', 'Erase and write', 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' });
-  if (a !== 'yes') return t.cancel('Cancelled. Nothing was written.');
+  var x = ISO[k], d = await t.pick({ prompt: x[2] + ' Choose the destination disk. Red disks hold Windows or files.', rows: t.targets().map(function (y) { y.inside = y.bus !== 'USB'; return y; }).sort(function (p, q) { return p.inside - q.inside || !!p.no - !!q.no; }) }); if (!d) return t.cancel('Cancelled. Nothing was written.');
+  var a = await t.erase(d, 'Write ISO to a USB stick or disk', 'Disk ' + d.n + ':  ' + d.m + '\nSize: ' + t.gb(d.size) + ' GB     Bus: ' + d.bus + '     Serial: ' + d.ser + '\n\nISO: ' + x[0] + '\n' + x[2] + '\n\nEverything on this disk will be erased.', 'Erase and write');
+  if (!a) return t.cancel('Cancelled. Nothing was written.');
   await t.lines(['|Checking the disk is still the same one...', 'g|Same disk. Serial ' + d.ser], 400);
   await t.pass({ title: k === 'a' ? 'Writing image' : 'Writing Windows setup', secs: 6, total: x[1], rate: 84 });
+  t.put(d, { name: x[0].replace(' (sample).iso', ''), used: t.gb(x[1]) + ' GB' });
   if (k === 'b') return t.verdict('ok', 'Windows Setup files written to Disk ' + d.n + ' (UEFI).');
   await t.pass({ title: 'Reading the disk back', secs: 2.5, total: x[1], rate: 142 }); t.log('SHA-256: ' + hex(64), 'd');
   t.verdict('ok', 'Write and read-back check passed. Disk ' + d.n + ' matches the ISO.');
