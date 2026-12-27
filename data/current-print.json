@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-27T14:55:58.4713721-08:00",
-  "active": false,
+  "updatedAt": "2026-12-27T14:56:16.0043205-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "IDLE",
-  "progress": 100,
-  "title": "/data/Metadata/plate_1.gcode",
-  "projectId": "1615916740",
+  "gcodeState": "RUNNING",
+  "progress": 0,
+  "title": "Screw Lid Container",
+  "projectId": "1631159644",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
