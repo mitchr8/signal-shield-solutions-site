@@ -105,12 +105,12 @@ position:fixed;inset:0;height:100dvh;z-index:2147483000;display:flex;flex-direct
 @keyframes rdpop{from{opacity:0;transform:scale(.97)}}
 
 /* message boxes inside a window */
-.w-m{position:absolute;inset:0;z-index:20;background:#03080fb8;display:grid;place-items:center;padding:10px;overflow:auto}
+.w-m{position:absolute;inset:0;z-index:20;background:#03080fb8;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:10px;overflow:auto}
 .m{width:min(600px,100%);background:#161c26;border:1px solid #6b7c96;border-radius:8px;box-shadow:0 20px 60px #000d;padding:18px;display:flex;flex-direction:column;gap:12px}
 .m h3{font-size:18px!important;font-weight:700;line-height:1.3}
 .m.danger{border-color:#d05050}.m.danger h3{color:#ff8d86!important}
-.m .tx{white-space:pre-wrap;overflow-wrap:anywhere;color:#E7ECF4}
-.m .tx .on{color:#ff9d97}.m .how{color:#C3CFDE;font-size:13px}.m .t-bar{height:10px;flex:none}.m .t-bar i{background:#d05050}
+.m{max-height:100%}.m .tx{flex:0 1 auto;min-height:44px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#E7ECF4}
+.m .tx[tabindex]{border-bottom:1px dashed #8a9bb5}.m .tx .on{color:#ff9d97}.m .how{color:#C3CFDE;font-size:13px}.m .t-bar{height:10px;flex:none}.m .t-bar i{background:#d05050}
 #rd .b.hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-width:190px}
 .m .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 #rd .m input{width:100%;height:42px;padding:6px 10px;font-size:16px;background:#fff;color:#111;border:1px solid #7f8fa6;border-radius:3px}
@@ -240,6 +240,7 @@ position:fixed;inset:0;height:100dvh;z-index:2147483000;display:flex;flex-direct
 #rd .p-l small{min-width:0;overflow-wrap:anywhere}
 @container (max-width:310px){.p{overflow:auto}.p-l{flex:1 0 170px}}
 @container (max-height:330px){.m{line-height:1.3}}
+@container (max-width:345px){.m .row{flex-wrap:nowrap}#rd .m .b.hold{min-width:0;flex:2 1 auto;padding:6px 8px}#rd .m .row .b{padding:6px 10px}}
 @media (max-width:360px){.tr .row{flex-wrap:wrap}#rd .tr .row button{flex:1 0 auto}}
 .tr .row span{white-space:nowrap}
 

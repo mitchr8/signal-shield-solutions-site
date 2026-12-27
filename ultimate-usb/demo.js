@@ -334,13 +334,14 @@ function box(w, o) {
     });
     var box = h('div', { 'class': 'm' + (o.danger ? ' danger' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 't' }, h('h3', { id: id, text: o.title }), h('div', { 'class': 'tx', id: id + 't' }, o.red ? h('b', { 'class': 'on', text: o.red + '\n\n' }) : '', o.text));
     if (o.input !== undefined) { inp = h('input', { 'aria-label': o.title, value: o.input, autocomplete: 'off', spellcheck: 'false', onkeydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); def.click(); } } }); err = h('div', { 'class': 'err', role: 'alert' }); box.append(inp, err); }
-    box.append(row); if (fill) box.append(h('div', { 'class': 't-bar', 'aria-hidden': 'true' }, fill), h('p', { 'class': 'how', id: id + 'h', text: 'Hold the red button for two seconds. With the keyboard: Tab to it, then hold Enter.' })); if (fill) row.querySelector('.hold').setAttribute('aria-describedby', id + 'h');
+    box.append(row); if (fill) box.append(h('div', { 'class': 't-bar', 'aria-hidden': 'true' }, fill), h('p', { 'class': 'how', id: id + 'h', text: 'Hold the red button for two seconds, or Tab to it and hold Enter.' })); if (fill) row.querySelector('.hold').setAttribute('aria-describedby', id + 'h');
     m = h('div', { 'class': 'w-m' }, box); m.cancel = function () { done(o.esc === undefined ? null : o.esc); };
     m.addEventListener('keydown', function (e) {
-      if (e.key !== 'Tab') return; var f = m.querySelectorAll('button,input'), a = f[0], b = f[f.length - 1];
+      if (e.key !== 'Tab') return; var f = m.querySelectorAll('.tx[tabindex],button,input'), a = f[0], b = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); } else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
     });
-    w.body.append(m); focusIn(inp || def || row.lastChild);
+    w.body.append(m); var tx = m.querySelector('.tx'); if (tx.scrollHeight > tx.clientHeight + 1) { tx.tabIndex = 0; tx.setAttribute('role', 'group'); tx.setAttribute('aria-label', 'Details'); }
+    focusIn(inp || def || row.lastChild);
   });
 }
 
@@ -512,7 +513,7 @@ function kit(w, id) {
         o.rows.forEach(function (r, i) {
           var b = h('button', { role: 'radio', 'aria-checked': 'false', tabindex: i ? '-1' : '0', 'class': r.no ? 'no' : '', 'data-n': r.n });
           if (o.two) b.append(h('span', { text: r.a }), h('span', { text: r.b }), h('small', { text: r.c || '' }));
-          else { b.append(h('span', { text: r.n }), h('span', { text: r.m }), h('span', { text: gb(r.size) + ' GB' }), h('span', { 'class': 'bs', text: r.bus }), h('span', { 'class': 'sr', text: r.ser })); if (r.no) b.append(h('small', { text: r.no })); if (r.mark) { b.append(h('small', {}, h('b', { text: r.mark }), '  ' + holds(r))); if (r.on) b.classList.add('on'); } }
+          else { b.append(h('span', { text: r.n }), h('span', { text: r.m }), h('span', { text: gb(r.size) + ' GB' }), h('span', { 'class': 'bs', text: r.bus }), h('span', { 'class': 'sr', text: r.ser })); if (r.no) b.append(h('small', { text: r.no })); if (r.mark) { b.append(h('small', {}, h('b', { text: r.mark }), '  ' + holds(r).replace(/^Windows, /, ''))); if (r.on) b.classList.add('on'); } }
           if (r.inside) { b.hidden = true; more.push(b); }
           b.addEventListener('click', function () { choose(r, b); }); b.addEventListener('dblclick', function () { if (!yes.disabled) yes.click(); });
           list.append(b);
