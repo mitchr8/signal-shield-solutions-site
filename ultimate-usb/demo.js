@@ -39,6 +39,8 @@ var P = {
   play: '<path d="M8 5l11 7-11 7z"/>',
   full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>', min: '<path d="M6 12h12"/>', max: '<rect x="6" y="6" width="12" height="12"/>',
+  term: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l2 2-2 2M12 14h4"/>',
+  net: '<path d="M12 15H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v5M7 19h6M10 15v4"/><path class="nx" d="M16 15l5 5M21 15l-5 5"/>',
   start: '<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h5"/>',
   gear: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
 };
@@ -174,11 +176,11 @@ function ask() { exit(function () { var l = document.querySelector('main [data-u
 
 /* ---------- desktop ---------- */
 var ICONS = [
-  ['Technician Tools', null, function () { launcher(); }], ['Drive health', 'pulse', 'disk.health'], ['Capture an image', 'down', 'demo.capture'], ['Restore an image', 'up', 'demo.restore'],
-  ['Secure Boot report', 'shield', 'sb.full-report'], ['Write ISO to USB', 'usb', 'media.write-iso'], ['BitLocker', 'lock', 'account.bitlocker'], ['Collect diagnostics', 'clip', 'usb.support']
+  ['Technician Tools', null, function () { launcher(); }], ['Drive health', 'pulse', 'disk.health'], ['Copy or image a disk', 'down', 'page.copy-disk'],
+  ['Windows won\'t start', 'again', 'page.windows-startup'], ['Save files', 'down', 'disk.rescue-files'], ['BitLocker', 'lock', 'account.bitlocker'], ['Collect diagnostics', 'clip', 'usb.support']
 ];
 function icons() { return side === 'win' ? WIN.icons : ICONS; }
-function runIcon(x) { typeof x[2] === 'function' ? x[2]() : tool(x[2]); }
+function runIcon(x) { typeof x[2] === 'function' ? x[2]() : D.pages[x[2]] ? page(x[2], []) : tool(x[2]); }
 function desktop() {
   stage(); screenEl.replaceChildren(); root.dot.classList.add('on');
   var wall = h('div', { 'class': 'rd-wall', 'aria-hidden': 'true', html: side === 'win' ? WIN.wall : '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round"><g stroke="#2f73dd" stroke-width="2.200"><path opacity=".9" d="M28.170 23.786A5 5 0 0 1 35.830 23.786"/><path opacity=".6" d="M23.957 20.251A10.500 10.500 0 0 1 40.043 20.251"/><path opacity=".35" d="M19.743 16.715A16 16 0 0 1 44.257 16.715"/></g><g stroke="#5f7da8" stroke-width=".8"><rect x="26" y="30" width="12" height="10" rx="1"/><rect x="22" y="39" width="20" height="19" rx="4.500"/></g></svg><p><b>ULT<i>USB</i></b>Technician Tools<br>Signal &amp; Shield Solutions</p>' });
@@ -190,13 +192,18 @@ function desktop() {
   var clock = h('div', { 'class': 'rd-clock' });
   function tick() { var d = new Date(); clock.replaceChildren(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), h('div', { 'class': 'dt', text: d.toLocaleDateString() })); }
   tick(); clearInterval(clockT); clockT = setInterval(tick, 10000);
-  task = h('div', { 'class': 'rd-task' }, start, runBar, clock);
+  var net = side === 'pe' && h('button', { 'class': 'rd-net', onclick: function () { tool('net.online'); } }, ico('net', 20));
+  task = h('div', { 'class': 'rd-task' }, start, runBar, net, clock);
   desk = h('div', { 'class': 'rd-desk' }, wall, area, task);
   desk.addEventListener('contextmenu', function (e) { if (e.target.closest('input,.t-log')) return; e.preventDefault(); if (!e.target.closest('.w')) ctxMenu(e.clientX, e.clientY); });
-  screenEl.append(desk);
+  screenEl.append(desk); netState();
   root.classList.toggle('rd-phone', phone());
   if (side === 'win') { WIN.drive(); say('Connected to the sample computer. Windows is running and the ULTUSB drive is open.'); return; }
   launcher(D.folders[4]); say('Connected to the sample computer. Technician Tools is open.');
+}
+function netState() { // the network icon beside the clock
+  var b = root && root.querySelector('.rd-net'), s = 'Network: ' + (state.online ? 'connected' : 'not connected'); if (!b) return;
+  b.classList.toggle('on', !!state.online); b.title = s; b.setAttribute('aria-label', s);
 }
 function closePop(back) { if (!popEl) return; var b = popEl.back; popEl.remove(); popEl = null; var s = root && root.querySelector('.rd-start'); if (s) s.setAttribute('aria-expanded', 'false'); if (back) focusIn(b); }
 function arrows(m) {
@@ -211,7 +218,7 @@ function startMenu(btn) {
   var m = pop('rd-sm', 'Start menu', btn), a = h('div', { role: 'group', 'aria-label': 'Tools' }), b = h('div', { role: 'group', 'aria-label': 'Task folders' }), fi = ['shield', 'down', 'again', 'lock', 'drive', 'shield', 'gear', 'grid', 'usb', 'book'];
   a.append(h('div', { 'class': 'sub', 'aria-hidden': 'true', text: 'Tools' })); icons().forEach(function (x) { a.append(mi(x[1] || 'grid', x[0], function () { runIcon(x); })); });
   b.append(h('div', { 'class': 'sub', 'aria-hidden': 'true', text: 'Task folders' })); D.folders.forEach(function (f, i) { b.append(mi(fi[i] || 'grid', f, function () { launcher(f); })); });
-  m.append(h('div', { 'class': 'cols', role: 'presentation' }, a, b), h('hr'), mi('book', 'Quick guide', guide), mi('again', 'Restart PC', function () { power('Restart'); }), mi('power', 'Shut down PC', function () { power('Shut down'); }));
+  m.append(h('div', { 'class': 'cols', role: 'presentation' }, a, b), h('hr'), mi('book', 'Quick guide', guide), side === 'pe' ? mi('term', 'Command prompt', prompt) : '', mi('again', 'Restart PC', function () { power('Restart'); }), mi('power', 'Shut down PC', function () { power('Shut down'); }));
   btn.setAttribute('aria-expanded', 'true'); m.querySelector('button').focus();
 }
 function ctxMenu(x, y, back) {
@@ -352,7 +359,7 @@ function stateOf(id) { // same rules as the toolkit's launcher
   if (D.pages[id]) return runners(id).some(function (e) { return fit(e) === 'Ready'; }) ? 'Ready' : cannot();
   return fit(D.entries[id]);
 }
-function fit(e) { return e.s === 'L' ? 'Library only' : e.s === (side === 'win' ? 'P' : 'D') ? cannot() : 'Ready'; }
+function fit(e) { return side === 'win' && e.s === 'B' || e.s === 'L' ? 'Library only' : side === 'win' ? e.s === 'P' ? cannot() : 'Ready' : e.s === 'D' || e.s === 'B' ? cannot() : 'Ready'; }
 function runners(id) { var p = D.pages[id]; if (!p) return [D.entries[id]]; return p.c.reduce(function (a, c) { return a.concat(c.x ? [] : runners(c.t)); }, []); }
 function shown(id) { var s = stateOf(id); return state.failed[id] ? 'Failed last run' : s; }
 function glyph(id) { return D.img[state.failed[id] ? 'F' : { 'Ready': 'R', 'Library only': 'L' }[stateOf(id)] || (side === 'win' ? 'B' : 'D')]; }
@@ -404,7 +411,7 @@ function launcher(folder) {
     if (j !== undefined) { e.preventDefault(); j = Math.max(0, Math.min(b.length - 1, j)); select(b[j].dataset.id, true); } else if (e.key === 'Enter') { e.preventDefault(); launch(); }
   });
   main.append(h('div', { 'class': 'l-l' }, h('label', { 'class': 'l-lb', 'aria-hidden': 'true', text: 'Search tools' }), search, sel, h('label', { 'class': 'l-ck' }, only, 'Show only what works here'), list),
-    h('div', { 'class': 'l-r' }, back, ttl, det, go, h('div', { 'class': 'l-nt' }, 'Ctrl+F search | Esc clear | Ctrl+1..9, Ctrl+0 folders', h('br'), 'Up/Down select | Enter open | F1 guide | F6 next window')));
+    h('div', { 'class': 'l-r' }, back, ttl, det, go, h('div', { 'class': 'l-nt' }, 'Ctrl+F search | Esc clear | Ctrl+1..9, Ctrl+0 folders', h('br'), 'Up/Down select | Enter open | Tab move focus | F1 guide')));
   w.body.append(
     h('div', { 'class': 'l-h' }, h('div', { 'class': 'l-h1' }, img(D.img.mark), h('span', { 'class': 'l-wm', html: 'ULT<b>USB</b><small>Technician Tools</small>' }), ed && h('span', { 'class': 'l-bd', text: ed }), h('span', { 'class': 'l-sp' }),
       h('span', { 'class': 'l-co' }, img(D.img.shield), h('span', { text: 'Signal & Shield Solutions' })), h('button', { text: 'About', onclick: about }), h('button', { 'class': 'gd', text: 'Quick guide', onclick: guide })),
@@ -441,6 +448,21 @@ function power(verb) {
   }));
 }
 
+/* a small command prompt: a handful of commands, nothing real behind it */
+function prompt() {
+  var w = win({ id: 'cmd', title: 'Command prompt', icon: 'term', w: 700, h: 400 }); if (w.body.firstChild) { w.focus(); return; }
+  var log = h('pre', { 'class': 't-log', tabindex: '0', role: 'log', 'aria-label': 'Output', text: 'Command prompt, simulated for this demo. Type help and press Enter.\n' }), P0 = 'X:\\>';
+  var line = h('input', { 'aria-label': 'Command', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false' }), SAY = {
+    help: 'cls   dir   exit   help   hostname   ver', ver: 'Windows PE, started from the ULTUSB drive', hostname: 'SAMPLE-PE',
+    dir: '<DIR>   Program Files\n<DIR>   Users\n<DIR>   Windows' };
+  line.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return; e.preventDefault(); var c = line.value.trim(), k = c.toLowerCase(); line.value = '';
+    if (k === 'exit') return w.close(); if (k === 'cls') return log.replaceChildren();
+    log.append(P0 + c + '\n' + (c ? (Object.hasOwn(SAY, k) ? SAY[k] : '“' + c + '” does nothing in this demo. Type help to see what works.') + '\n\n' : '')); log.scrollTop = log.scrollHeight;
+  });
+  w.body.append(log, h('label', { 'class': 'cmd' }, P0, line)); focusIn(line);
+}
+
 /* ---------- tool windows ---------- */
 function gb(b, d) { return (b / 1e9).toLocaleString('en-US', { minimumFractionDigits: d === undefined ? 1 : d, maximumFractionDigits: d === undefined ? 1 : d }); }
 function tool(id) {
@@ -454,7 +476,7 @@ function tool(id) {
     w.guard = null; w.body.replaceChildren(); state.failed[id] = 0;
     var t = kit(w, id);
     try { await (def ? def.run(t) : generic(t, e)); } catch (x) { if (x !== CLOSED) throw x; return; }
-    if (!w.alive) return; w.guard = null; if (L) L.redraw();
+    if (!w.alive) return; w.guard = null; if (L) L.redraw(); netState();
     t.end(go);
   }
 }
@@ -569,11 +591,10 @@ function keys(e) {
     if (t.id === 'launcher') { if (L.search.value) { L.find(''); L.search.focus(); } else if (t.body.querySelector('.det')) t.body.querySelector('.l-bk').click(); return; }
     return t.close();
   }
-  if (!desk || root.querySelector('.w-m') && k !== 'F6') return;
+  if (!desk || root.querySelector('.w-m')) return;
   if (e.ctrlKey && !e.altKey && k.toLowerCase() === 'f') { e.preventDefault(); launcher(); L.search.focus(); L.search.select(); }
   else if (e.ctrlKey && !e.altKey && /^[0-9]$/.test(k)) { var f = D.folders[(Number(k) + 9) % 10]; if (f) { e.preventDefault(); launcher(f); } }
   else if (k === 'F1') { e.preventDefault(); guide(); }
-  else if (k === 'F6') { e.preventDefault(); var v = wins.filter(function (w) { return !w.mini; }).sort(function (a, b) { return a.z - b.z; }); if (v[0]) { v[0].front(); v[0].focus(); } }
   else if ((k === 'F10' && e.shiftKey || k === 'ContextMenu') && !document.activeElement.closest('.w,input')) { e.preventDefault(); var r = document.activeElement.getBoundingClientRect(); ctxMenu(r.left + 30, r.top + 30); }
 }
 

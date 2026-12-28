@@ -73,6 +73,8 @@ position:fixed;inset:0;height:100dvh;z-index:2147483000;display:flex;flex-direct
 #rd .rd-run button{height:38px;flex:0 1 180px;display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:2px solid #5A6F8E;border-radius:4px 4px 0 0}
 #rd .rd-run button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rd .rd-run button.on{background:#ffffff1f;border-color:var(--blue)}
+.cmd{flex:none;display:flex;align-items:center;gap:4px;padding:4px 14px;background:var(--logbg);color:var(--logtx);border-top:1px solid #2a3b55;font:13px Consolas,Menlo,monospace}#rd .cmd input{flex:1;min-width:0;height:34px;border:0;background:none;color:#fff;font:16px Consolas,Menlo,monospace}
+#rd .rd-net{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;background:none;color:#c9d4e3;border-radius:6px}#rd .rd-net:hover{background:#1c2c45}.rd-net .nx{stroke:#ff6b6b;stroke-width:2.6}.rd-net.on .nx{display:none}
 .rd-clock{font-size:12px;line-height:1.25;text-align:right;padding:0 8px;white-space:nowrap;color:#e3ebf7}
 .rd-pop{position:absolute;z-index:9100;background:#101c2f;border:1px solid #3a506f;border-radius:8px;box-shadow:0 16px 50px #000c;padding:6px;overflow:auto}
 #rd .rd-pop button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:5px 10px;text-align:left}
