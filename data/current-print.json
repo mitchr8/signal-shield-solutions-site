@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-27T17:33:24.7137519-08:00",
+  "updatedAt": "2026-12-27T17:38:30.0098718-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 90,
+  "progress": 93,
   "title": "Screw Lid Container",
   "projectId": "1631159644",
   "streamPlatform": "cloudflare",
