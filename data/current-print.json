@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T23:02:34.7105487-08:00",
+  "updatedAt": "2026-12-28T23:06:58.5975742-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 52,
+  "progress": 54,
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_01_Rail_for_your_LEFT_and_keeper",
   "projectId": "1637676172",
   "streamPlatform": "cloudflare",
