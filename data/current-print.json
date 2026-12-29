@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T21:11:21.2885842-08:00",
+  "updatedAt": "2026-12-28T21:15:10.1618274-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
@@ -7,7 +7,7 @@
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_01_Rail_for_your_LEFT_and_keeper",
   "projectId": "1637676172",
   "streamPlatform": "cloudflare",
-  "streamPublic": false,
+  "streamPublic": true,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "The printer is active and the live video feed is still connecting."
+  "note": "Active Bambu print detected. Preview image is not available for this job yet."
 }
