@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-29T00:47:54.1134891-08:00",
-  "active": true,
+  "updatedAt": "2026-12-29T00:48:59.9570169-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
+  "gcodeState": "FINISH",
   "progress": 100,
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_01_Rail_for_your_LEFT_and_keeper",
   "projectId": "1637676172",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Active Bambu print detected. Preview image is not available for this job yet."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
