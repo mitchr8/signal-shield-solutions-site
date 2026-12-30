@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-29T20:14:48.2318960-08:00",
+  "updatedAt": "2026-12-29T20:19:37.0272940-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 6,
+  "progress": 10,
   "title": "02_Rail_for_your_RIGHT_and_keeper.gcode_02_Rail_for_your_RIGHT_and_keeper",
   "projectId": "1642802978",
   "streamPlatform": "cloudflare",
