@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T20:01:12.6278940-08:00",
+  "updatedAt": "2026-12-29T20:01:32.7060553-08:00",
   "active": true,
   "cameraAvailable": true,
-  "gcodeState": "PREPARE",
+  "gcodeState": "RUNNING",
   "progress": 0,
   "title": "02_Rail_for_your_RIGHT_and_keeper.gcode_02_Rail_for_your_RIGHT_and_keeper",
   "projectId": "1642802978",
