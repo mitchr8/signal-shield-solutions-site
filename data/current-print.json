@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-30T09:12:15.6573438-08:00",
-  "active": true,
+  "updatedAt": "2026-12-30T09:15:08.3271362-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
-  "progress": 98,
+  "gcodeState": "FINISH",
+  "progress": 100,
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_03_Upper_crossbar",
   "projectId": "1644938305",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Active Bambu print detected. Preview image is not available for this job yet."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
