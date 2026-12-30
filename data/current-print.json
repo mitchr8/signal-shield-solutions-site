@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T09:07:10.0352931-08:00",
+  "updatedAt": "2026-12-30T09:12:15.6573438-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 93,
+  "progress": 98,
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_03_Upper_crossbar",
   "projectId": "1644938305",
   "streamPlatform": "cloudflare",
