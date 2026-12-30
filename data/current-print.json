@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T07:34:38.8352689-08:00",
+  "updatedAt": "2026-12-30T07:34:55.1305729-08:00",
   "active": true,
   "cameraAvailable": true,
-  "gcodeState": "PREPARE",
+  "gcodeState": "RUNNING",
   "progress": 0,
   "title": "00_LOW_WALL_ALL_5_PLATES.gcode_03_Upper_crossbar",
   "projectId": "1644938305",
