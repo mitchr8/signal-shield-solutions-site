@@ -306,10 +306,10 @@ function drag(g, can, fn, w) {
 function refit() { if (!root) return; root.classList.toggle('rd-phone', phone()); if (desk) wins.forEach(function (w) { w.mini ? w.paint() : w.set(w.X, w.Y, w.W, w.H); }); }
 
 /* message box that belongs to a window; resolves with the pressed button's key */
-/* What is on a disk, in the toolkit's words. A disk with .on holds Windows or files; without it the disk is empty. */
+/* What is on a disk. Without .on it is empty. */
 function holds(d) { return !d.on ? 'Nothing on it' : d.on.win ? 'Windows, ' + d.on.win + ', ' + d.on.used + ' used' : d.on.name + ', ' + d.on.used + ' used'; }
 function holdsLine(d) { return d.on.name + (d.on.win ? ' holds a Windows, ' + d.on.win : ' holds files') + '. ' + d.on.used + ' used.'; }
-/* A button that only works when it is held for two seconds: mouse, finger, or Enter. Letting go early does nothing. */
+/* A button to hold for two seconds. Letting go early does nothing. */
 function holdButton(e, bar, done) {
   var label = e.textContent, by = '', t0 = 0, tick = 0;
   function stop() { clearInterval(tick); by = ''; bar.style.transform = ''; e.textContent = label; }
@@ -494,11 +494,11 @@ function kit(w, id) {
     D: D, S: D.text, state: state, w: w, gb: gb, h: h, id: id, clear: clear,
     wait: function (ms) { return wait(ms, w.live); },
     log: function (s, c) { var b = logBox(), stick = b.scrollHeight - b.scrollTop - b.clientHeight < 40; b.append(h('span', { 'class': c ? 'c-' + c : null, text: s + '\n' })); if (stick) b.scrollTop = b.scrollHeight; },
-    /* lines: 'c|text' where c is a colour letter or empty; each appears after the delay */
+    /* lines: 'c|text', c a colour letter or empty */
     lines: async function (a, ms) { for (var i = 0; i < a.length; i++) { var m = /^([hgyrdw]?)\|([\s\S]*)$/.exec(a[i]); t.log(m ? m[2] : a[i], m ? m[1] : ''); await t.wait(ms === undefined ? 110 : ms); } },
     note: function (s) { T.prepend(h('div', { 'class': 't-n', text: s })); },
     verdict: function (k, s) { var old = T.querySelector('.t-v'); if (old) old.remove(); T.prepend(h('div', { 'class': 't-v ' + k, role: 'status' }, img(D.img[{ ok: 'R', bad: 'F', warn: 'D', info: 'L' }[k]]), h('span', { text: s }))); if (k === 'bad') state.failed[id] = 1; state.logs.push(w.title + ': ' + s); },
-    /* a progress pass. secs is demo time, rate is the pretend MB/s, stopAt (0..1) ends early */
+    /* progress. secs: demo time, rate: pretend MB/s, stopAt (0..1) */
     pass: async function (o) {
       if (!pr) { pr = { b: h('b'), i: h('i'), s: h('span') }; pr.bar = h('div', { 'class': 't-bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': w.title }, pr.i); pr.el = h('div', { 'class': 't-p' }, pr.b, pr.bar, pr.s); var first = T.querySelector('.t-log'); T.insertBefore(pr.el, first); }
       pr.b.textContent = o.title; say(o.title);
@@ -515,19 +515,19 @@ function kit(w, id) {
       return true;
     },
     ask: function (o) { return box(w, o); },
-    /* The question before a disk is erased. Empty: one click. Windows or files on it: named in red, and the button must be held. */
+    /* before erasing. Empty: one click. Else named in red, and held */
     erase: function (d, title, details, act) {
       return box(w, { title: !d.on ? title : d.on.win ? 'This disk holds a Windows with files on it' : 'This disk holds files', danger: true, red: d.on && holdsLine(d), hold: d.on ? 'yes' : '',
         text: (d.on ? '' : 'On it now: Nothing on it.\n\n') + details, buttons: [['yes', d.on ? 'Hold to ' + act.charAt(0).toLowerCase() + act.slice(1) : act, 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' }).then(function (r) { return r === 'yes'; });
     },
-    /* The toolkit's own "Are you sure?": red words, a red button to hold for two seconds, Cancel in blue with the focus. */
+    /* the toolkit's own "Are you sure?" */
     holdTo: function (o) {
       return box(w, { cap: 'Are you sure?', title: o.title, danger: true, red: o.red, text: o.text, hold: 'yes', how: 'To ' + o.what + ', hold the red button for two seconds. With the keyboard: Tab to it, then hold Enter.',
         buttons: [['yes', o.button, 'red'], ['no', 'Cancel', 'pri']], def: 'no', esc: 'no' }).then(function (r) { return r === 'yes'; });
     },
     warn: function (s, go) { return box(w, { title: 'Before you continue', text: s, danger: true, buttons: [['no', 'Cancel'], ['ok', go || 'Continue', 'red']], def: 'no', esc: 'no' }).then(function (r) { return r === 'ok'; }); },
     msg: function (title, s) { return box(w, { title: title, text: s }); },
-    /* disk or image list. A row with .no can be looked at but not picked. */
+    /* disk or image list. A row with .no can't be picked. */
     pick: function (o) {
       return w.until(function (ok) {
         clear(); var why = h('p', { 'class': 'why', role: 'status', text: o.hint || '' }), cur = null, more = [];
@@ -571,7 +571,7 @@ function kit(w, id) {
       });
     },
     disks: function (why) { return state.disks.map(function (d) { return Object.assign({}, d, { no: why ? why(d) : '' }); }); },
-    /* the same list for a tool that erases: says what is on each disk, red when it holds Windows or files */
+    /* the same list for a tool that erases */
     targets: function (why) { return t.disks(function (d) { return d.role === 'toolkit' ? 'This toolkit runs from it' : side === 'win' && d.role === 'system' ? 'The Windows you are using now runs from it' : why ? why(d) : ''; }).map(function (d) { if (!d.no) { d.mark = !d.on ? 'Empty' : d.on.win ? 'WINDOWS' : 'FILES'; if (d.on) d.note = 'Disk ' + d.n + ', ' + d.m + ': ' + holdsLine(d) + ' You will be asked to hold the button before anything is erased.'; } return d; }); },
     put: function (d, on) { state.disks[d.n].on = on; },
     cancel: function (s) { t.verdict('info', s || 'Cancelled. Nothing was changed.'); },

@@ -1,4 +1,4 @@
-/* Ultimate USB web demo. Colours come from the toolkit's brand tokens (demo-data.json) and fall back to these. */
+/* Ultimate USB web demo. Colours: demo-data.json, else these. */
 #rd{--bg:#060D17;--surface:#0B1626;--raised:#12213A;--line:#22324A;--line2:#5A6F8E;--text:#F4F7FB;--muted:#A9B8CF;--blue:#5B9BFF;--fill:#004CCB;--fill2:#0A5BE0;--gold:#D9B24C;--ok:#3FB950;--warn:#F2A93B;--bad:#F85149;--okbg:#0F2A17;--warnbg:#33240B;--badbg:#3A1215;--infobg:#0C2142;--sel:#1F3A66;--logbg:#03080F;--logtx:#C9D4E3;
 position:fixed;inset:0;height:100dvh;z-index:2147483000;display:flex;flex-direction:column;background:#000;color:var(--text);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color-scheme:dark;overflow:hidden;letter-spacing:normal;text-transform:none;text-align:left;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 #rd *,#rd *::before,#rd *::after{box-sizing:border-box}

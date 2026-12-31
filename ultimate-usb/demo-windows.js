@@ -3,7 +3,7 @@
 window.UltusbWindows = function (A) {
 'use strict';
 var D = A.D, h = A.h, F = D.folders;
-/* a table inside a tool window; a cell may start with a colour letter, as in 'r|96' */
+/* a table; a cell may start with a colour letter: 'r|96' */
 function put(td, v) { var m = /^([gyrd])\|(.*)$/.exec(v); td.className = m ? 'c-' + m[1] : ''; td.textContent = (m ? m[2] : v).replace(/ (?=\S{1,3}$)/, '\u00a0'); }
 function grid(t, name, head, rows) {
   var body = h('tbody'), box = h('div', { 'class': 'g-t', tabindex: '0', role: 'group', 'aria-label': name }, h('table', {}, h('thead', {}, h('tr', {}, head.map(function (x) { return h('th', { scope: 'col', text: x }); }))), body));
@@ -98,7 +98,7 @@ var T = {
   'diag.recorder': run('clip', ['h|Recording what programs do...', '|  Files      318 steps', '|  Registry    46 steps', '|  Network      3 steps', '|', 'y|  sample-app.exe added itself to the programs that start with Windows'], ['warn', '1 change stands out: a new startup entry. Nothing was changed by the recorder.'], 430),
     'sec.stig': run('shield', ['h|STIG compliance scan (sample report)', '|  Checks run        241', 'g|  Pass             198', 'y|  Needs review      31', 'r|  Open             12', '|Examples of open items:', 'y|  Screen lock timeout longer than the baseline', 'y|  Audit logging not fully enabled', 'y|  Guest account not disabled', '|A full list is saved as a sample report.'], ['warn', 'Sample results only, not a real scan of this PC. 12 open, 31 to review.'], 360),
   'diag.checkin': run('pulse', ['h|Check-in test (sample device)', '|  Name       SAMPLE-PC-01', '|  Model      Sample business laptop', '|  Windows    Sample build 26100', '|  Storage    512 GB SSD, 38% used', '|  Network    Wi-Fi, connected', '|Sending check-in to the sample dashboard...', 'g|  Check-in received'], ['ok', 'This PC checked in. Sample data only; nothing left this demo.'], 320),
-  /* tools that work on both sides but find something else in a running Windows */
+  /* tools that find something else in a running Windows */
   'account.bitlocker': run('lock', ['w|BITLOCKER STATUS', '|', 'g|  C:  Protection On / Unlocked / Used Space Only Encrypted', 'd|       protectors: TPM, Numerical Password', '|  D:  Protection Off / Unlocked / Fully Decrypted'], ['ok', 'C: is encrypted, and unlocked while Windows runs. Started from the stick, this PC would ask for the recovery key.']),
   'boot.repair': run('again', ['h|Looking for a Windows to repair...', 'y|  C:  this running Windows, not offered'], ['info', 'This tool repairs a Windows that is not running. Start the PC from the stick to use it here.'], 450),
   'boot.advisor': run('again', ['h|Checking this running Windows...', 'g|  EFI partition        found', 'g|  Boot files           present', 'g|  Boot manager         newer than this PC’s minimum'], ['ok', 'Nothing here would stop this PC from starting.'], 330),
