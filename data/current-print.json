@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T19:44:52.1267286-08:00",
+  "updatedAt": "2026-12-30T19:49:58.8052086-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 82,
+  "progress": 87,
   "title": "04_Lower_tilt_crossbar.gcode_04_Lower_tilt_crossbar",
   "projectId": "1647840406",
   "streamPlatform": "cloudflare",
