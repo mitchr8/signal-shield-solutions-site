@@ -339,9 +339,9 @@ function box(w, o) {
       if (b[0] === o.hold) { fill = h('i'); e.classList.add('hold'); holdButton(e, fill, function () { done(b[0]); }); }
       if (b[0] === (o.def || 'ok')) def = e; row.append(e);
     });
-    var box = h('div', { 'class': 'm' + (o.danger ? ' danger' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 't' }, h('h3', { id: id, text: o.title }), h('div', { 'class': 'tx', id: id + 't' }, o.red ? h('b', { 'class': 'on', text: o.red + '\n\n' }) : '', o.text));
+    var box = h('div', { 'class': 'm' + (o.danger ? ' danger' : ''), role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': id, 'aria-describedby': id + 't' }, o.cap ? h('p', { 'class': 'cap', text: o.cap }) : '', h('h3', { id: id, text: o.title }), h('div', { 'class': 'tx', id: id + 't' }, o.red ? h('b', { 'class': 'on', text: o.red + '\n\n' }) : '', o.text));
     if (o.input !== undefined) { inp = h('input', { 'aria-label': o.title, value: o.input, autocomplete: 'off', spellcheck: 'false', onkeydown: function (e) { if (e.key === 'Enter') { e.preventDefault(); def.click(); } } }); err = h('div', { 'class': 'err', role: 'alert' }); box.append(inp, err); }
-    box.append(row); if (fill) box.append(h('div', { 'class': 't-bar', 'aria-hidden': 'true' }, fill), h('p', { 'class': 'how', id: id + 'h', text: 'Hold the red button for two seconds, or Tab to it and hold Enter.' })); if (fill) row.querySelector('.hold').setAttribute('aria-describedby', id + 'h');
+    box.append(row); if (fill) box.append(h('div', { 'class': 't-bar', 'aria-hidden': 'true' }, fill), h('p', { 'class': 'how', id: id + 'h', text: o.how || 'Hold the red button for two seconds, or Tab to it and hold Enter.' })); if (fill) row.querySelector('.hold').setAttribute('aria-describedby', id + 'h');
     m = h('div', { 'class': 'w-m' }, box); m.cancel = function () { done(o.esc === undefined ? null : o.esc); };
     m.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return; var f = m.querySelectorAll('.tx[tabindex],button,input'), a = f[0], b = f[f.length - 1];
@@ -519,6 +519,11 @@ function kit(w, id) {
     erase: function (d, title, details, act) {
       return box(w, { title: !d.on ? title : d.on.win ? 'This disk holds a Windows with files on it' : 'This disk holds files', danger: true, red: d.on && holdsLine(d), hold: d.on ? 'yes' : '',
         text: (d.on ? '' : 'On it now: Nothing on it.\n\n') + details, buttons: [['yes', d.on ? 'Hold to ' + act.charAt(0).toLowerCase() + act.slice(1) : act, 'red'], ['no', 'Cancel']], def: 'no', esc: 'no' }).then(function (r) { return r === 'yes'; });
+    },
+    /* The toolkit's own "Are you sure?": red words, a red button to hold for two seconds, Cancel in blue with the focus. */
+    holdTo: function (o) {
+      return box(w, { cap: 'Are you sure?', title: o.title, danger: true, red: o.red, text: o.text, hold: 'yes', how: 'To ' + o.what + ', hold the red button for two seconds. With the keyboard: Tab to it, then hold Enter.',
+        buttons: [['yes', o.button, 'red'], ['no', 'Cancel', 'pri']], def: 'no', esc: 'no' }).then(function (r) { return r === 'yes'; });
     },
     warn: function (s, go) { return box(w, { title: 'Before you continue', text: s, danger: true, buttons: [['no', 'Cancel'], ['ok', go || 'Continue', 'red']], def: 'no', esc: 'no' }).then(function (r) { return r === 'ok'; }); },
     msg: function (title, s) { return box(w, { title: title, text: s }); },

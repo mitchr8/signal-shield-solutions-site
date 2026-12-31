@@ -152,8 +152,7 @@ var full = { icon: 'shield', w: 840, h: 580, run: async function (t) {
 } };
 var repair = { title: 'Secure Boot Repair Wizard', icon: 'shield', w: 820, h: 560, run: async function (t) {
   await t.lines(['w|STAGE 1: DIAGNOSE (changes nothing)', '|  Boot mode                   UEFI', '|  Secure Boot                 Enabled', '|  Windows UEFI CA 2023        present', '|  Enforced version (SVN)      3', 'r|  Boot manager on the disk    version 1', '|', 'r|Problem: boot manager is BELOW the floor (current version 1, minimum 3)', '|That is why this PC refuses to start Windows.', '|'], 260);
-  var a = await t.ask({ title: 'Repair the boot manager?', danger: true, text: 'Stage 2 replaces the boot manager on the Windows EFI partition with the Microsoft-signed one that meets the version floor. The original is backed up first.\n\nType YES to continue.', input: '', buttons: [['no', 'Cancel'], ['ok', 'Continue', 'red']], check: function (v) { return v.toUpperCase() === 'YES' ? '' : 'Type YES, or choose Cancel.'; } });
-  if (a === null) return t.verdict('warn', 'Diagnosed only. Nothing was changed.');
+  if (!await t.holdTo({ title: 'Apply this Secure Boot repair?', red: 'This changes how this computer starts.\nA newer Secure Boot version can’t be taken back.', text: 'Puts Microsoft’s newer boot manager on the disk of the Windows on D:.\nCancel changes nothing.\n\nDetails: the boot manager on the disk is version 1, and this PC asks for 3 or newer. The one it has now is backed up first.', button: 'Hold to apply this repair', what: 'apply it' })) return t.verdict('warn', 'Diagnosed only. Nothing was changed.');
   await t.lines(['w|STAGE 2: REPAIR', '|  Backing up the original boot manager...', 'g|  Backup saved', '|  Writing the Microsoft-signed boot manager...', 'g|  Written, version 9', '|', 'w|STAGE 3: CHECK', 'g|  Signature valid, version 9 is above the floor of 3'], 380);
   t.verdict('ok', 'Repaired. Restart and let Windows start normally.');
 } };
@@ -205,7 +204,12 @@ var cyber = { icon: 'shield', w: 640, h: 440, run: async function (t) {
   t.log('Opening ' + (c === 'demo.capture' ? 'capture' : 'restore') + ' in the demo...'); setTimeout(function () { window.UltusbDemo.tool(c); }, 150);
 } };
 var logs = { icon: 'book', run: async function (t) { t.log('RECENT LOGS', 'w'); t.log(''); for (var i = 0; i < t.state.logs.length; i++) { t.log('  ' + t.state.logs[i]); await t.wait(60); } t.verdict('info', t.state.logs.length + ' entries from this session.'); } };
-var wipe = { icon: 'book', run: async function (t) { var a = await t.ask({ title: 'Delete all logs?', danger: true, text: 'Type DELETE to confirm.', input: '', buttons: [['no', 'Cancel'], ['ok', 'Delete', 'red']], check: function (v) { return v === 'DELETE' ? '' : 'Type DELETE in capitals, or choose Cancel.'; } }); if (a === null) return t.cancel('Cancelled. Logs kept.'); t.state.logs = []; t.log('Logs deleted.'); t.verdict('ok', 'All sample logs were deleted.'); } };
+var wipe = { icon: 'book', run: async function (t) {
+  var n = t.state.logs.length, none = 'There are no log files yet, so there is nothing to delete.', gone = 'All logs are deleted. The empty Logs folder is still there.';
+  if (!n) { await t.msg('Toolkit logs', none); t.verdict('info', none); t.state.logs = []; return; }
+  if (!await t.holdTo({ title: 'Delete all logs?', red: (n === 1 ? '1 log file' : n + ' log files') + ' will be deleted.\nThis can’t be undone.', text: 'Folder: S:\\Logs\n\nThe logs of recovery, deployment and driver work go too. The empty Logs folder stays.', button: 'Hold to delete all logs', what: 'delete them' })) return t.cancel('Cancelled. Logs kept.');
+  await t.msg('Toolkit logs', gone); t.verdict('ok', gone); t.state.logs = [];
+} };
 
 /* the stick's own ISO writer: works from the stick and in Windows */
 var isoDisk = { title: 'Write ISO to a USB stick or disk', icon: 'usb', w: 640, h: 540, run: async function (t) {
