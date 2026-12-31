@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-30T22:41:28.5424563-08:00",
+  "updatedAt": "2026-12-30T22:45:45.6013638-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 59,
+  "progress": 61,
   "title": "00_ALL_5_PLATES_MAIN_NOZZLE.gcode_05_Tilt_mechanisms",
   "projectId": "1648271538",
   "streamPlatform": "cloudflare",
