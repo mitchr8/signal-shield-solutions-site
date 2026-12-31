@@ -134,6 +134,24 @@
       }
       form.dataset.ajaxBound = "true";
 
+      // One optional phone box on every request form, right after the email box, so a call back needs no second mail.
+      const mailField = form.querySelector("input[name='email']")?.closest(".field");
+      if(mailField && !form.querySelector("input[name='phone']")){
+        const mailInput = mailField.querySelector("input");
+        const phoneField = document.createElement("div");
+        phoneField.className = mailField.className;
+        const phoneLabel = document.createElement("label");
+        const phoneInput = document.createElement("input");
+        phoneInput.id = (mailInput.id || "form-email") + "-phone";
+        phoneInput.type = "tel";
+        phoneInput.name = "phone";
+        phoneInput.autocomplete = "tel";
+        phoneInput.maxLength = 30;
+        phoneLabel.htmlFor = phoneInput.id;
+        phoneLabel.textContent = "Phone (optional)";
+        phoneField.append(phoneLabel, phoneInput);
+        mailField.after(phoneField);
+      }
       const trap = document.createElement("input");
       trap.name = "_hp";
       trap.tabIndex = -1;
