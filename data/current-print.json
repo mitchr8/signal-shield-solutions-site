@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30T09:15:08.3271362-08:00",
-  "active": false,
+  "updatedAt": "2026-12-30T18:20:26.4621720-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "FINISH",
-  "progress": 100,
-  "title": "00_LOW_WALL_ALL_5_PLATES.gcode_03_Upper_crossbar",
-  "projectId": "1644938305",
+  "gcodeState": "RUNNING",
+  "progress": 0,
+  "title": "04_Lower_tilt_crossbar.gcode_04_Lower_tilt_crossbar",
+  "projectId": "1647840406",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
