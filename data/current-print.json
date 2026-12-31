@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:01:01.2121509-08:00",
+  "updatedAt": "2026-12-31T12:07:32.0488313-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
@@ -7,7 +7,7 @@
   "title": "07_Headrest_side_hooks.gcode_07_Headrest_side_hooks",
   "projectId": "1651559756",
   "streamPlatform": "cloudflare",
-  "streamPublic": false,
+  "streamPublic": true,
   "youtubeVideoId": "",
   "image": "/print-assets/current-print.png",
   "imageVersion": "5b466c7a1482",
@@ -24,5 +24,5 @@
   "weightGrams": 116.94,
   "estimatedSeconds": 21181,
   "printerModelId": "N6",
-  "note": "The printer is active and the live video feed is still connecting."
+  "note": "Active Bambu print preview paired with the live stream."
 }
