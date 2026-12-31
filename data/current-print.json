@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T20:42:12.3410966-08:00",
+  "updatedAt": "2026-12-30T20:42:29.6906446-08:00",
   "active": true,
   "cameraAvailable": true,
-  "gcodeState": "PREPARE",
+  "gcodeState": "RUNNING",
   "progress": 0,
   "title": "00_ALL_5_PLATES_MAIN_NOZZLE.gcode_05_Tilt_mechanisms",
   "projectId": "1648271538",
