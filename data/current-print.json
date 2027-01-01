@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T02:41:13.9919632-08:00",
+  "updatedAt": "2027-01-01T02:46:18.8519514-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 13,
+  "progress": 15,
   "title": "01_Travel_set.gcode_01_Travel_set",
   "projectId": "1653807573",
   "streamPlatform": "cloudflare",
