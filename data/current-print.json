@@ -1,23 +1,26 @@
 {
-  "updatedAt": "2027-01-01T01:47:44.6834440-08:00",
-  "active": false,
+  "updatedAt": "2027-01-01T01:59:30.1900747-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "FINISH",
-  "progress": 100,
-  "title": "01_Ball_and_loose_jaw.gcode_04_Ball_and_loose_jaw",
-  "projectId": "1653578308",
+  "gcodeState": "RUNNING",
+  "progress": 0,
+  "title": "01_Travel_set.gcode_01_Travel_set",
+  "projectId": "1653807573",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
   "image": "/print-assets/current-print.png",
-  "imageVersion": "758a4e0996ce",
-  "objectCount": 2,
+  "imageVersion": "7444b0100ae5",
+  "objectCount": 5,
   "objects": [
-    "Ball on a four-hole plate",
-    "Ball jaw, loose half"
+    "Mouse side piece",
+    "Fold clip 1",
+    "Fold clip 2",
+    "Fold clip 3",
+    "Fold clip 4"
   ],
-  "weightGrams": 62.97,
-  "estimatedSeconds": 11888,
+  "weightGrams": 159.16,
+  "estimatedSeconds": 16510,
   "printerModelId": "N6",
-  "note": "Latest loaded Bambu Studio project. The live stream will show online during the next active print run."
+  "note": "The printer is active and the live video feed is still connecting."
 }
