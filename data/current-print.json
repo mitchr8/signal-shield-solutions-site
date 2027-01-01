@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T01:44:58.4082519-08:00",
-  "active": true,
+  "updatedAt": "2027-01-01T01:47:44.6834440-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
-  "progress": 99,
+  "gcodeState": "FINISH",
+  "progress": 100,
   "title": "01_Ball_and_loose_jaw.gcode_04_Ball_and_loose_jaw",
   "projectId": "1653578308",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "/print-assets/current-print.png",
   "imageVersion": "758a4e0996ce",
@@ -19,5 +19,5 @@
   "weightGrams": 62.97,
   "estimatedSeconds": 11888,
   "printerModelId": "N6",
-  "note": "Active Bambu print preview paired with the live stream."
+  "note": "Latest loaded Bambu Studio project. The live stream will show online during the next active print run."
 }
