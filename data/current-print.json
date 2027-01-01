@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T16:33:20.8747851-08:00",
+  "updatedAt": "2026-12-31T16:36:55.0198846-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 75,
+  "progress": 76,
   "title": "07_Headrest_side_hooks.gcode_07_Headrest_side_hooks",
   "projectId": "1651559756",
   "streamPlatform": "cloudflare",
