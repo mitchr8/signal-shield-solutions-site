@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T15:50:23.6529697-08:00",
-  "active": true,
+  "updatedAt": "2027-01-01T15:51:18.6992969-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
+  "gcodeState": "FINISH",
   "progress": 100,
   "title": "02_Travel_set_flat.gcode_02_Travel_set_flat",
   "projectId": "1656104597",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Active Bambu print detected. Preview image is not available for this job yet."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
