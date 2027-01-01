@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:32:34.3380096-08:00",
+  "updatedAt": "2026-12-31T18:35:05.7771927-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
@@ -9,17 +9,12 @@
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
-  "image": "/print-assets/current-print.png",
-  "imageVersion": "b70bb3339334",
-  "objectCount": 4,
-  "objects": [
-    "Clip 1",
-    "Clip 1 top piece",
-    "Clip 2",
-    "Clip 2 top piece"
-  ],
-  "weightGrams": 29.15,
-  "estimatedSeconds": 5778,
-  "printerModelId": "N6",
+  "image": "",
+  "imageVersion": "",
+  "objectCount": 0,
+  "objects": [],
+  "weightGrams": null,
+  "estimatedSeconds": null,
+  "printerModelId": "",
   "note": "The printer is active and the live video feed is still connecting."
 }
