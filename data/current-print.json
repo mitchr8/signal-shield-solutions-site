@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T03:00:53.4749833-08:00",
+  "updatedAt": "2027-01-01T03:05:16.5474105-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 20,
+  "progress": 21,
   "title": "01_Travel_set.gcode_01_Travel_set",
   "projectId": "1653807573",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "/print-assets/current-print.png",
   "imageVersion": "7444b0100ae5",
@@ -22,5 +22,5 @@
   "weightGrams": 159.16,
   "estimatedSeconds": 16510,
   "printerModelId": "N6",
-  "note": "Active Bambu print preview paired with the live stream."
+  "note": "The printer is active and the live video feed is still connecting."
 }
