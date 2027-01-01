@@ -134,7 +134,6 @@
       }
       form.dataset.ajaxBound = "true";
 
-      // One optional phone box on every request form, right after the email box, so a call back needs no second mail.
       const mailField = form.querySelector("input[name='email']")?.closest(".field");
       if(mailField && !form.querySelector("input[name='phone']")){
         const mailInput = mailField.querySelector("input");
@@ -593,7 +592,6 @@
   var allItemLis = document.querySelectorAll("main section.section-anchor .feature-list li");
   for(var sb=0; sb<allItemLis.length; sb++){ addSaveButton(allItemLis[sb]); }
 
-  // ---- "New" badges: items stamped data-added="YYYY-MM" this month or last month ----
   var nowD = new Date();
   var nowIdx = nowD.getFullYear() * 12 + nowD.getMonth();
   function isRecent(li){
@@ -791,13 +789,11 @@
       var st = stem(w);
       if(st !== w){ alts.push(st); }
       var syn = SYNONYMS[w] || SYNONYMS[st];
-      // Short abbreviations with a synonym entry ("oth", "mst") match only as whole words.
       if(syn && w.length <= 3){ alts = [" " + w + " "]; }
       if(syn){ alts = alts.concat(syn); }
       if(w === "dd214"){ alts = ["dd 214","dd214","records"]; }
       groups.push({ word: w, alts: alts });
     }
-    // If every word was filler ("help for veterans"), fall back to the raw words.
     if(!groups.length){
       for(var j=0;j<words.length;j++){ if(words[j]){ groups.push({ word: words[j], alts: [words[j]] }); } }
     }
@@ -825,8 +821,6 @@
     return true;
   }
 
-  // Eligibility. data-req = space-separated OR clauses, each a "+"-joined AND list.
-  // Implied tags: a 100% rating is also "any rating"; High Desert residents are California residents.
   var IMPLIES = { "disability-100": ["disability-any"], "local": ["ca-resident"] };
   function expand(checked){
     var out = checked.slice();
@@ -865,7 +859,6 @@
     return out;
   }
 
-  // Wrap matched words in <mark>, touching text nodes only so links stay intact.
   function highlight(li, groups){
     var terms = [];
     for(var g=0;g<groups.length;g++){
@@ -906,7 +899,6 @@
     }
   }
 
-  // ---- State -----------------------------------------------------------------
   var showOpenToAll = false;
 
   function plural(n, one, many){ return n + " " + (n === 1 ? one : many); }
@@ -956,7 +948,6 @@
           show = false;
         }
       }
-      // While searching/filtering, list each benefit once even if it's cross-listed.
       if(show && active){
         if(seen[it.key] === true){ show = false; }
         else { seen[it.key] = true; }
@@ -977,7 +968,6 @@
       }
     }
 
-    // Nothing limited to their exact situation? Show the open-to-all matches instead of a dead end.
     if(anyElig && !openMode && forYouCount === 0 && openCount > 0){ return apply(fromUser, true); }
 
     // Hide empty cards, sections, and cluster dividers.
@@ -986,7 +976,6 @@
       var lisInCard = articles[a].querySelectorAll(".feature-list li");
       if(!lisInCard.length){
         var hideCard = active;
-        // Limited-time deal cards: show them for the deals topic chip and for matching searches.
         if(active && articles[a].classList.contains("deal-card") && !articles[a].classList.contains("deal-expired")){
           var dsec = articles[a].closest("section");
           var dItem = { text: norm(articles[a].textContent), ctx: norm(dsec ? (dsec.querySelector(".eyebrow") || {}).textContent : "") };
@@ -1068,7 +1057,6 @@
     updateDock(active, visibleCount);
   }
 
-  // ---- Shareable URL ---------------------------------------------------------
   function syncUrl(query, eligibility, needs){
     if(!window.history || !history.replaceState){ return; }
     var params = [];
@@ -1100,7 +1088,6 @@
     if(map.all === "1"){ showOpenToAll = true; }
   }
 
-  // ---- Sticky results dock (appears once the finder scrolls off-screen) -------
   var dock = document.createElement("div");
   dock.className = "finder-dock";
   dock.setAttribute("role", "region");
@@ -1140,7 +1127,6 @@
   });
   dock.querySelector(".finder-dock-clear").addEventListener("click", function(){ clearAll(); });
 
-  // ---- Wiring ----------------------------------------------------------------
   function clearAll(){
     var boxes = document.querySelectorAll("#filterGrid input:checked, #needGrid input:checked");
     for(var i=0;i<boxes.length;i++){ boxes[i].checked = false; }
