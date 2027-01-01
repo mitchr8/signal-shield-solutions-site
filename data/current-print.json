@@ -1,20 +1,23 @@
 {
-  "updatedAt": "2026-12-31T22:57:08.3604913-08:00",
-  "active": false,
+  "updatedAt": "2026-12-31T23:57:50.1617318-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "FINISH",
-  "progress": 100,
-  "title": "08_Headrest_pins_and_snap_pegs.gcode_08_Headrest_pins_and_snap_pegs",
-  "projectId": "1653293811",
+  "gcodeState": "PREPARE",
+  "progress": 0,
+  "title": "01_Ball_and_loose_jaw.gcode_04_Ball_and_loose_jaw",
+  "projectId": "1653578308",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
-  "image": "",
-  "imageVersion": "",
-  "objectCount": 0,
-  "objects": [],
-  "weightGrams": null,
-  "estimatedSeconds": null,
-  "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "image": "/print-assets/current-print.png",
+  "imageVersion": "758a4e0996ce",
+  "objectCount": 2,
+  "objects": [
+    "Ball on a four-hole plate",
+    "Ball jaw, loose half"
+  ],
+  "weightGrams": 62.97,
+  "estimatedSeconds": 11888,
+  "printerModelId": "N6",
+  "note": "The printer is active and the live video feed is still connecting."
 }
