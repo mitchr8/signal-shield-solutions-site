@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T21:35:40.5028705-08:00",
+  "updatedAt": "2026-12-31T21:41:11.3344321-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 29,
+  "progress": 34,
   "title": "08_Headrest_pins_and_snap_pegs.gcode_08_Headrest_pins_and_snap_pegs",
   "projectId": "1653293811",
   "streamPlatform": "cloudflare",
