@@ -2517,3 +2517,10 @@ mark.finder-mark{
 @media (max-width:520px){
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* Camera plan demo on the security cameras page */
+.plan-head{margin-bottom:24px}
+.plan-head h2,.plan-head p{max-width:820px}
+.plan-demo{min-height:420px}
+.plan-demo>img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
+.plan-note{margin-top:14px}

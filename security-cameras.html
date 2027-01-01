@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Security Camera Installation in Apple Valley &amp; the High Desert" />
 <meta name="twitter:description" content="Veteran-owned security camera and IP surveillance installation for homes and businesses across the High Desert." />
 <meta name="twitter:image" content="https://signalshieldsolutions.com/logo.png" />
-<link rel="stylesheet" href="styles.css?v=20261009g" />
+<link rel="stylesheet" href="styles.css?v=20261231p" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,7 +84,7 @@
         <p>Veteran-owned camera and IP surveillance installation for homes and businesses across Apple Valley and the High Desert. We plan the coverage, run the install cleanly, and tune the system so the footage and alerts are there when you actually need them.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#contact">Get a camera quote</a>
-          <a class="btn secondary" href="#coverage">How many cameras?</a>
+          <a class="btn secondary" href="#plan">See a sample plan</a>
         </div>
         <div class="hero-process" aria-label="How it works">
           <span><strong>1</strong>Walk the property and plan coverage</span>
@@ -140,6 +140,16 @@
         <strong>Straightforward work and a military discount for those who served</strong>
       </div>
     </div>
+  </section>
+
+  <section class="wrap section-shell section-anchor" id="plan">
+    <div class="section-head reveal plan-head">
+      <div class="eyebrow">Your plan, before you buy</div>
+      <h2>We go above and beyond when we plan your camera setup.</h2>
+      <p>Your quote comes with options that change the price instantly as you tap them. With it you get a mock-up of your own building, mapping out camera placement, dead zones, and even simulations of activity. Here's one to play with.</p>
+    </div>
+    <div id="planDemo" class="plan-demo"><img src="/camera-plan/house.webp?v=ef3aa06f" width="1200" height="800" loading="lazy" decoding="async" alt="3D mock-up of a made-up house showing four numbered cameras, the area each one covers in blue, and the dead zones in red." /></div>
+    <p class="microcopy plan-note">This house is made up. Yours is drawn from measurements or listing photos, so distances are estimates until we check each camera spot with you.</p>
   </section>
 
   <section class="wrap section-shell section-anchor" id="what">
@@ -477,6 +487,16 @@ window.CHAT_CONFIG = {
   detailsPrompt: "Tell us the city, the property, and what you want covered so we can plan and quote it.",
   detailsPlaceholder: "City, property, what to cover"
 };
+</script>
+<script>
+(function(){
+  var box = document.getElementById("planDemo");
+  if(!box || !box.attachShadow) return;
+  function load(){ var s = document.createElement("script"); s.src = "/camera-plan/plan-demo.js?v=ef3aa06f"; document.body.appendChild(s); }
+  if(!("IntersectionObserver" in window)) return load();
+  var near = new IntersectionObserver(function(entries){ if(entries.some(function(e){ return e.isIntersecting; })){ near.disconnect(); load(); } }, { rootMargin: "300px 0px" });
+  near.observe(box);
+})();
 </script>
 <script src="site.js"></script>
 </body>
