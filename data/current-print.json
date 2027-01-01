@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-31T19:14:16.3748123-08:00",
+  "updatedAt": "2026-12-31T19:19:19.9270744-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 52,
+  "progress": 57,
   "title": "01_Slide_clips.gcode_01_Slide_clips",
   "projectId": "1652939527",
   "streamPlatform": "cloudflare",
