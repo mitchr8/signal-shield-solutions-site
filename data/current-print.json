@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:10:23.1300879-08:00",
+  "updatedAt": "2026-12-31T21:11:02.0616179-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
@@ -7,7 +7,7 @@
   "title": "08_Headrest_pins_and_snap_pegs.gcode_08_Headrest_pins_and_snap_pegs",
   "projectId": "1653293811",
   "streamPlatform": "cloudflare",
-  "streamPublic": false,
+  "streamPublic": true,
   "youtubeVideoId": "",
   "image": "/print-assets/current-print.png",
   "imageVersion": "7cad8f84b418",
@@ -27,5 +27,5 @@
   "weightGrams": 24.35,
   "estimatedSeconds": 6618,
   "printerModelId": "N6",
-  "note": "The printer is active and the live video feed is still connecting."
+  "note": "Active Bambu print preview paired with the live stream."
 }
