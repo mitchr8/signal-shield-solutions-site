@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-31T19:58:51.1592772-08:00",
-  "active": true,
+  "updatedAt": "2026-12-31T20:03:39.7092372-08:00",
+  "active": false,
   "cameraAvailable": true,
-  "gcodeState": "RUNNING",
-  "progress": 96,
+  "gcodeState": "FINISH",
+  "progress": 100,
   "title": "01_Slide_clips.gcode_01_Slide_clips",
   "projectId": "1652939527",
   "streamPlatform": "cloudflare",
-  "streamPublic": true,
+  "streamPublic": false,
   "youtubeVideoId": "",
   "image": "",
   "imageVersion": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Active Bambu print detected. Preview image is not available for this job yet."
+  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
 }
