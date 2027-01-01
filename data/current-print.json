@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T01:07:33.2879199-08:00",
+  "updatedAt": "2027-01-01T01:11:35.1477008-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 81,
+  "progress": 83,
   "title": "01_Ball_and_loose_jaw.gcode_04_Ball_and_loose_jaw",
   "projectId": "1653578308",
   "streamPlatform": "cloudflare",
