@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2027-01-01T22:24:26.7588782-08:00",
+  "updatedAt": "2027-01-01T22:29:24.9543708-08:00",
   "active": true,
   "cameraAvailable": true,
   "gcodeState": "RUNNING",
-  "progress": 19,
+  "progress": 24,
   "title": "Oversized dual outlet cover 100-150mm",
   "projectId": "1658098292",
   "streamPlatform": "cloudflare",
