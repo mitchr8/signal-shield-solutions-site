@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T22:02:25.7762950-08:00",
-  "active": false,
+  "updatedAt": "2027-01-01T22:02:39.1259537-08:00",
+  "active": true,
   "cameraAvailable": true,
-  "gcodeState": "SLICING",
-  "progress": 100,
-  "title": "/data/Metadata/plate_1.gcode",
-  "projectId": "1656104597",
+  "gcodeState": "RUNNING",
+  "progress": 0,
+  "title": "Oversized dual outlet cover 100-150mm",
+  "projectId": "1658098292",
   "streamPlatform": "cloudflare",
   "streamPublic": false,
   "youtubeVideoId": "",
@@ -16,5 +16,5 @@
   "weightGrams": null,
   "estimatedSeconds": null,
   "printerModelId": "",
-  "note": "Latest Bambu Studio project detected. Preview image is not available for this job."
+  "note": "The printer is active and the live video feed is still connecting."
 }
